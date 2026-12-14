@@ -1,8 +1,8 @@
 {
-  "generated_at": "2026-12-14T11:58:37.528949Z",
+  "generated_at": "2026-12-14T12:26:30.182181Z",
   "sources": {
     "Bryan (Mac)": {
-      "synced_at": "2026-12-14T11:58:37.528892Z",
+      "synced_at": "2026-12-14T12:26:30.182127Z",
       "sessions": 0,
       "daily_records": 32
     }
@@ -1180,9 +1180,9 @@
     },
     {
       "agent": "all",
-      "cacheCreationTokens": 8456092,
-      "cacheReadTokens": 234461227,
-      "inputTokens": 4700,
+      "cacheCreationTokens": 8900676,
+      "cacheReadTokens": 245222929,
+      "inputTokens": 4904,
       "metadata": {
         "agents": [
           "claude"
@@ -1190,22 +1190,22 @@
       },
       "modelBreakdowns": [
         {
-          "cacheCreation1hTokens": 1585930,
-          "cacheCreationTokens": 8456092,
-          "cacheReadTokens": 234461227,
-          "cost": 127.79467540000012,
-          "inputTokens": 4700,
+          "cacheCreation1hTokens": 1656419,
+          "cacheCreationTokens": 8900676,
+          "cacheReadTokens": 245222929,
+          "cost": 133.6624388000001,
+          "inputTokens": 4904,
           "modelName": "claude-opus-5-5",
-          "outputTokens": 1692269
+          "outputTokens": 1756280
         }
       ],
       "modelsUsed": [
         "claude-opus-5-5"
       ],
-      "outputTokens": 1692269,
+      "outputTokens": 1756280,
       "period": "2026-12-14",
-      "totalCost": 127.79467540000012,
-      "totalTokens": 244614288,
+      "totalCost": 133.6624388000001,
+      "totalTokens": 255884789,
       "_machines": [
         "Bryan (Mac)"
       ]
@@ -1320,9 +1320,9 @@
     },
     {
       "agent": "all",
-      "cacheCreationTokens": 197911303,
-      "cacheReadTokens": 7492054073,
-      "inputTokens": 107408,
+      "cacheCreationTokens": 198355887,
+      "cacheReadTokens": 7502815775,
+      "inputTokens": 107612,
       "metadata": {
         "agents": [
           "claude"
@@ -1330,13 +1330,13 @@
       },
       "modelBreakdowns": [
         {
-          "cacheCreation1hTokens": 10770546,
-          "cacheCreationTokens": 104958106,
-          "cacheReadTokens": 4157744105,
-          "cost": 1813.1316130000039,
-          "inputTokens": 62056,
+          "cacheCreation1hTokens": 10841035,
+          "cacheCreationTokens": 105402690,
+          "cacheReadTokens": 4168505807,
+          "cost": 1818.9993764000037,
+          "inputTokens": 62260,
           "modelName": "claude-opus-5-5",
-          "outputTokens": 21211620
+          "outputTokens": 21275631
         },
         {
           "cacheCreation1hTokens": 8082678,
@@ -1362,26 +1362,26 @@
         "claude-opus-5-5",
         "claude-sonnet-5-5"
       ],
-      "outputTokens": 43593386,
+      "outputTokens": 43657397,
       "period": "2026-12",
-      "totalCost": 2614.950432050006,
-      "totalTokens": 7733666170
+      "totalCost": 2620.818195450006,
+      "totalTokens": 7744936671
     }
   ],
   "projects": {},
   "projects_by_machine": {},
   "totals": {
-    "tokens": 8214247119,
-    "cost": 2777.93,
+    "tokens": 8225517620,
+    "cost": 2783.8,
     "sessions": 0,
     "days_active": 32,
-    "avg_daily_cost": 86.81,
-    "monthly_projection": 2604.31,
-    "annual_projection": 31685.79,
+    "avg_daily_cost": 86.99,
+    "monthly_projection": 2609.81,
+    "annual_projection": 31752.72,
     "peak_day": "",
     "peak_day_cost": 784.31,
     "peak_day_tokens": 1739731316,
-    "tokens_per_dollar": 2956964,
+    "tokens_per_dollar": 2954780,
     "max_plan_for_period": 213.33,
     "usage_multiple": 13.0,
     "model_totals": {
@@ -1394,8 +1394,8 @@
         "cost": 1.6e-05
       },
       "claude-opus-5-5": {
-        "tokens": 4571428915,
-        "cost": 1933.537784800004
+        "tokens": 4582699416,
+        "cost": 1939.4055482000038
       },
       "claude-sonnet-5-5": {
         "tokens": 3642696800,
@@ -1407,10 +1407,10 @@
       }
     },
     "token_types": {
-      "input": 134531,
-      "output": 45189399,
-      "cache_create": 208656466,
-      "cache_read": 7960266723
+      "input": 134735,
+      "output": 45253410,
+      "cache_create": 209101050,
+      "cache_read": 7971028425
     }
   }
 }
