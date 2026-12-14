@@ -1,8 +1,8 @@
 {
-  "generated_at": "2026-12-14T13:02:09.209754Z",
+  "generated_at": "2026-12-14T13:15:17.998578Z",
   "sources": {
-    "Bryan (Mac)": {
-      "synced_at": "2026-12-14T13:02:09.209643Z",
+    "Vraj (Company's PC)": {
+      "synced_at": "2026-12-14T13:15:17.976083Z",
       "sessions": 47,
       "daily_records": 32
     }
@@ -45,7 +45,7 @@
       "totalCost": 0.15149450000000003,
       "totalTokens": 80489,
       "_machines": [
-        "Bryan (Mac)"
+        "Vraj (Company's PC)"
       ]
     },
     {
@@ -77,7 +77,7 @@
       "totalCost": 0.4881778000000001,
       "totalTokens": 636315,
       "_machines": [
-        "Bryan (Mac)"
+        "Vraj (Company's PC)"
       ]
     },
     {
@@ -109,7 +109,7 @@
       "totalCost": 0.16748179999999996,
       "totalTokens": 68625,
       "_machines": [
-        "Bryan (Mac)"
+        "Vraj (Company's PC)"
       ]
     },
     {
@@ -141,7 +141,7 @@
       "totalCost": 0.34063379999999993,
       "totalTokens": 291725,
       "_machines": [
-        "Bryan (Mac)"
+        "Vraj (Company's PC)"
       ]
     },
     {
@@ -173,7 +173,7 @@
       "totalCost": 0.6525969999999999,
       "totalTokens": 214329,
       "_machines": [
-        "Bryan (Mac)"
+        "Vraj (Company's PC)"
       ]
     },
     {
@@ -205,7 +205,7 @@
       "totalCost": 0.36101619999999995,
       "totalTokens": 114502,
       "_machines": [
-        "Bryan (Mac)"
+        "Vraj (Company's PC)"
       ]
     },
     {
@@ -237,7 +237,7 @@
       "totalCost": 0.736132,
       "totalTokens": 237918,
       "_machines": [
-        "Bryan (Mac)"
+        "Vraj (Company's PC)"
       ]
     },
     {
@@ -269,7 +269,7 @@
       "totalCost": 1.3218694,
       "totalTokens": 513709,
       "_machines": [
-        "Bryan (Mac)"
+        "Vraj (Company's PC)"
       ]
     },
     {
@@ -301,7 +301,7 @@
       "totalCost": 0.9050552,
       "totalTokens": 402768,
       "_machines": [
-        "Bryan (Mac)"
+        "Vraj (Company's PC)"
       ]
     },
     {
@@ -333,7 +333,7 @@
       "totalCost": 1.9651442,
       "totalTokens": 587538,
       "_machines": [
-        "Bryan (Mac)"
+        "Vraj (Company's PC)"
       ]
     },
     {
@@ -365,7 +365,7 @@
       "totalCost": 1.182809,
       "totalTokens": 655037,
       "_machines": [
-        "Bryan (Mac)"
+        "Vraj (Company's PC)"
       ]
     },
     {
@@ -397,7 +397,7 @@
       "totalCost": 3.5581658,
       "totalTokens": 6693851,
       "_machines": [
-        "Bryan (Mac)"
+        "Vraj (Company's PC)"
       ]
     },
     {
@@ -439,7 +439,7 @@
       "totalCost": 20.422029400000003,
       "totalTokens": 50712871,
       "_machines": [
-        "Bryan (Mac)"
+        "Vraj (Company's PC)"
       ]
     },
     {
@@ -481,7 +481,7 @@
       "totalCost": 27.983191999999974,
       "totalTokens": 82595317,
       "_machines": [
-        "Bryan (Mac)"
+        "Vraj (Company's PC)"
       ]
     },
     {
@@ -523,7 +523,7 @@
       "totalCost": 19.166728499999994,
       "totalTokens": 43561869,
       "_machines": [
-        "Bryan (Mac)"
+        "Vraj (Company's PC)"
       ]
     },
     {
@@ -565,7 +565,7 @@
       "totalCost": 37.688824700000005,
       "totalTokens": 116144211,
       "_machines": [
-        "Bryan (Mac)"
+        "Vraj (Company's PC)"
       ]
     },
     {
@@ -607,7 +607,7 @@
       "totalCost": 7.6450853999999975,
       "totalTokens": 36491198,
       "_machines": [
-        "Bryan (Mac)"
+        "Vraj (Company's PC)"
       ]
     },
     {
@@ -649,7 +649,7 @@
       "totalCost": 12.086653099999998,
       "totalTokens": 61220659,
       "_machines": [
-        "Bryan (Mac)"
+        "Vraj (Company's PC)"
       ]
     },
     {
@@ -691,7 +691,7 @@
       "totalCost": 12.149466699999996,
       "totalTokens": 44571617,
       "_machines": [
-        "Bryan (Mac)"
+        "Vraj (Company's PC)"
       ]
     },
     {
@@ -733,7 +733,7 @@
       "totalCost": 9.9624732,
       "totalTokens": 30918876,
       "_machines": [
-        "Bryan (Mac)"
+        "Vraj (Company's PC)"
       ]
     },
     {
@@ -775,7 +775,7 @@
       "totalCost": 4.0471935,
       "totalTokens": 3867525,
       "_machines": [
-        "Bryan (Mac)"
+        "Vraj (Company's PC)"
       ]
     },
     {
@@ -817,7 +817,7 @@
       "totalCost": 2.1839483,
       "totalTokens": 1190316,
       "_machines": [
-        "Bryan (Mac)"
+        "Vraj (Company's PC)"
       ]
     },
     {
@@ -859,7 +859,7 @@
       "totalCost": 33.02819290000002,
       "totalTokens": 56000462,
       "_machines": [
-        "Bryan (Mac)"
+        "Vraj (Company's PC)"
       ]
     },
     {
@@ -901,7 +901,7 @@
       "totalCost": 31.307289600000004,
       "totalTokens": 56713908,
       "_machines": [
-        "Bryan (Mac)"
+        "Vraj (Company's PC)"
       ]
     },
     {
@@ -943,7 +943,7 @@
       "totalCost": 182.06974890000015,
       "totalTokens": 681378932,
       "_machines": [
-        "Bryan (Mac)"
+        "Vraj (Company's PC)"
       ]
     },
     {
@@ -985,7 +985,7 @@
       "totalCost": 169.27062719999984,
       "totalTokens": 868855952,
       "_machines": [
-        "Bryan (Mac)"
+        "Vraj (Company's PC)"
       ]
     },
     {
@@ -1017,7 +1017,7 @@
       "totalCost": 344.5049188000008,
       "totalTokens": 1442433784,
       "_machines": [
-        "Bryan (Mac)"
+        "Vraj (Company's PC)"
       ]
     },
     {
@@ -1059,7 +1059,7 @@
       "totalCost": 295.1107067000019,
       "totalTokens": 883945404,
       "_machines": [
-        "Bryan (Mac)"
+        "Vraj (Company's PC)"
       ]
     },
     {
@@ -1111,7 +1111,7 @@
       "totalCost": 784.3060256500027,
       "totalTokens": 1739731316,
       "_machines": [
-        "Bryan (Mac)"
+        "Vraj (Company's PC)"
       ]
     },
     {
@@ -1143,7 +1143,7 @@
       "totalCost": 624.9626052000008,
       "totalTokens": 1720360604,
       "_machines": [
-        "Bryan (Mac)"
+        "Vraj (Company's PC)"
       ]
     },
     {
@@ -1175,14 +1175,14 @@
       "totalCost": 20.41169340000001,
       "totalTokens": 38441204,
       "_machines": [
-        "Bryan (Mac)"
+        "Vraj (Company's PC)"
       ]
     },
     {
       "agent": "all",
-      "cacheCreationTokens": 9594846,
-      "cacheReadTokens": 269561357,
-      "inputTokens": 5412,
+      "cacheCreationTokens": 9747159,
+      "cacheReadTokens": 275716767,
+      "inputTokens": 5540,
       "metadata": {
         "agents": [
           "claude"
@@ -1191,23 +1191,23 @@
       "modelBreakdowns": [
         {
           "cacheCreation1hTokens": 1658147,
-          "cacheCreationTokens": 9594846,
-          "cacheReadTokens": 269561357,
-          "cost": 144.6376504,
-          "inputTokens": 5412,
+          "cacheCreationTokens": 9747159,
+          "cacheReadTokens": 275716767,
+          "cost": 147.1612094,
+          "inputTokens": 5540,
           "modelName": "claude-opus-5-5",
-          "outputTokens": 1887753
+          "outputTokens": 1914273
         }
       ],
       "modelsUsed": [
         "claude-opus-5-5"
       ],
-      "outputTokens": 1887753,
+      "outputTokens": 1914273,
       "period": "2026-12-14",
-      "totalCost": 144.6376504,
-      "totalTokens": 281049368,
+      "totalCost": 147.1612094,
+      "totalTokens": 287383739,
       "_machines": [
-        "Bryan (Mac)"
+        "Vraj (Company's PC)"
       ]
     }
   ],
@@ -1248,8 +1248,8 @@
       "period": "ee340cc3-b360-4602-8e46-513ea63bd709",
       "totalCost": 841.9117762500023,
       "totalTokens": 2030249387,
-      "_machine": "Bryan (Mac)",
-      "project": "Unknown"
+      "_machine": "Vraj (Company's PC)",
+      "project": "Evident Rnd"
     },
     {
       "agent": "claude",
@@ -1287,8 +1287,8 @@
       "period": "05499772-8549-4d2b-9595-151bb3d9566d",
       "totalCost": 603.9488431999946,
       "totalTokens": 1701997374,
-      "_machine": "Bryan (Mac)",
-      "project": "Unknown"
+      "_machine": "Vraj (Company's PC)",
+      "project": "Evident Rnd"
     },
     {
       "agent": "claude",
@@ -1326,8 +1326,8 @@
       "period": "ebb5a57c-592c-463d-8443-55a6a35449cf",
       "totalCost": 507.8671638000004,
       "totalTokens": 2288592889,
-      "_machine": "Bryan (Mac)",
-      "project": "Unknown"
+      "_machine": "Vraj (Company's PC)",
+      "project": "Evident Rnd"
     },
     {
       "agent": "claude",
@@ -1355,37 +1355,37 @@
       "period": "00d7b0e1-d13f-4bec-8b13-610d2c9224c9",
       "totalCost": 412.94556859999943,
       "totalTokens": 1123645848,
-      "_machine": "Bryan (Mac)",
-      "project": "Unknown"
+      "_machine": "Vraj (Company's PC)",
+      "project": "Evident Rnd"
     },
     {
       "agent": "claude",
-      "cacheCreationTokens": 8848679,
-      "cacheReadTokens": 261160133,
-      "inputTokens": 5358,
+      "cacheCreationTokens": 9000992,
+      "cacheReadTokens": 267315543,
+      "inputTokens": 5486,
       "metadata": {
-        "lastActivity": "2026-12-14T13:01:26.144Z"
+        "lastActivity": "2026-12-14T13:15:09.016Z"
       },
       "modelBreakdowns": [
         {
           "cacheCreation1hTokens": 974537,
-          "cacheCreationTokens": 8848679,
-          "cacheReadTokens": 261160133,
-          "cost": 136.89854460000018,
-          "inputTokens": 5358,
+          "cacheCreationTokens": 9000992,
+          "cacheReadTokens": 267315543,
+          "cost": 139.42210360000004,
+          "inputTokens": 5486,
           "modelName": "claude-opus-5-5",
-          "outputTokens": 1873904
+          "outputTokens": 1900424
         }
       ],
       "modelsUsed": [
         "claude-opus-5-5"
       ],
-      "outputTokens": 1873904,
+      "outputTokens": 1900424,
       "period": "c9f2adc5-227c-4524-82a3-40dce1317a13",
-      "totalCost": 136.89854460000018,
-      "totalTokens": 271888074,
-      "_machine": "Bryan (Mac)",
-      "project": "Unknown"
+      "totalCost": 139.42210360000004,
+      "totalTokens": 278222445,
+      "_machine": "Vraj (Company's PC)",
+      "project": "Evident Rnd"
     },
     {
       "agent": "claude",
@@ -1413,8 +1413,8 @@
       "period": "ca420852-3880-4f26-8294-24b28884aeca",
       "totalCost": 61.656228200000086,
       "totalTokens": 224652434,
-      "_machine": "Bryan (Mac)",
-      "project": "Unknown"
+      "_machine": "Vraj (Company's PC)",
+      "project": "Evident Rnd"
     },
     {
       "agent": "claude",
@@ -1452,8 +1452,8 @@
       "period": "9f26e4f1-c581-4072-a57a-955674937a17",
       "totalCost": 44.29470610000001,
       "totalTokens": 133233053,
-      "_machine": "Bryan (Mac)",
-      "project": "Unknown"
+      "_machine": "Vraj (Company's PC)",
+      "project": "Pivotal Revamp"
     },
     {
       "agent": "claude",
@@ -1491,8 +1491,8 @@
       "period": "ebdc1eee-b7fd-4f4e-b216-94e8c8af0c78",
       "totalCost": 36.18795200000003,
       "totalTokens": 105763912,
-      "_machine": "Bryan (Mac)",
-      "project": "Unknown"
+      "_machine": "Vraj (Company's PC)",
+      "project": "Pivotal Revamp"
     },
     {
       "agent": "claude",
@@ -1520,8 +1520,8 @@
       "period": "fb011502-de12-4c72-90eb-1d76c4c5a838",
       "totalCost": 26.600422,
       "totalTokens": 14527203,
-      "_machine": "Bryan (Mac)",
-      "project": "Unknown"
+      "_machine": "Vraj (Company's PC)",
+      "project": "Omnihub Dev Cockpit"
     },
     {
       "agent": "claude",
@@ -1549,8 +1549,8 @@
       "period": "d34c4805-87f2-4390-9158-22985d0f9a15",
       "totalCost": 26.59299020000002,
       "totalTokens": 41351926,
-      "_machine": "Bryan (Mac)",
-      "project": "Unknown"
+      "_machine": "Vraj (Company's PC)",
+      "project": "Evidence R&D"
     },
     {
       "agent": "claude",
@@ -1588,8 +1588,8 @@
       "period": "1c94917e-f44e-4080-bcde-2840fe394181",
       "totalCost": 20.4375306,
       "totalTokens": 59865169,
-      "_machine": "Bryan (Mac)",
-      "project": "Unknown"
+      "_machine": "Vraj (Company's PC)",
+      "project": "Pivotal Revamp"
     },
     {
       "agent": "claude",
@@ -1617,8 +1617,8 @@
       "period": "b54a5f4c-d6e0-494f-8242-6a9a5e475197",
       "totalCost": 13.576187100000002,
       "totalTokens": 69563542,
-      "_machine": "Bryan (Mac)",
-      "project": "Unknown"
+      "_machine": "Vraj (Company's PC)",
+      "project": "Pivotal Revamp"
     },
     {
       "agent": "claude",
@@ -1656,8 +1656,8 @@
       "period": "bd1f0fcc-6bc9-41f5-b6c0-5db81720c7c9",
       "totalCost": 9.322893799999994,
       "totalTokens": 24600571,
-      "_machine": "Bryan (Mac)",
-      "project": "Unknown"
+      "_machine": "Vraj (Company's PC)",
+      "project": "Pivotal Revamp"
     },
     {
       "agent": "claude",
@@ -1685,8 +1685,8 @@
       "period": "103f5165-7f81-41e8-9776-bb4bc3fea175",
       "totalCost": 8.7723162,
       "totalTokens": 41415495,
-      "_machine": "Bryan (Mac)",
-      "project": "Unknown"
+      "_machine": "Vraj (Company's PC)",
+      "project": "Pivotal Revamp"
     },
     {
       "agent": "claude",
@@ -1714,8 +1714,8 @@
       "period": "1c991010-527a-4145-9b19-c61a2974d69c",
       "totalCost": 7.726114800000003,
       "totalTokens": 20193749,
-      "_machine": "Bryan (Mac)",
-      "project": "Unknown"
+      "_machine": "Vraj (Company's PC)",
+      "project": "Pivotal Revamp"
     },
     {
       "agent": "claude",
@@ -1743,8 +1743,8 @@
       "period": "904de65d-e0a1-4d8c-8471-6a4652ae96bd",
       "totalCost": 7.640617899999999,
       "totalTokens": 44226982,
-      "_machine": "Bryan (Mac)",
-      "project": "Unknown"
+      "_machine": "Vraj (Company's PC)",
+      "project": "Pivotal Revamp"
     },
     {
       "agent": "claude",
@@ -1772,8 +1772,8 @@
       "period": "d01a963e-996f-4a96-ae80-cac6a33014a4",
       "totalCost": 6.4587104,
       "totalTokens": 8624293,
-      "_machine": "Bryan (Mac)",
-      "project": "Unknown"
+      "_machine": "Vraj (Company's PC)",
+      "project": "Pivotal Revamp"
     },
     {
       "agent": "claude",
@@ -1801,8 +1801,8 @@
       "period": "6d159009-6356-4e36-a0c1-2342ca6c5cc3",
       "totalCost": 5.5319016,
       "totalTokens": 11566563,
-      "_machine": "Bryan (Mac)",
-      "project": "Unknown"
+      "_machine": "Vraj (Company's PC)",
+      "project": "Pivotal Revamp"
     },
     {
       "agent": "claude",
@@ -1830,8 +1830,8 @@
       "period": "9723a6e8-bece-4e70-9f84-89637ace6ab7",
       "totalCost": 1.9419427000000005,
       "totalTokens": 9103294,
-      "_machine": "Bryan (Mac)",
-      "project": "Unknown"
+      "_machine": "Vraj (Company's PC)",
+      "project": "Pivotal Revamp"
     },
     {
       "agent": "claude",
@@ -1859,8 +1859,8 @@
       "period": "da5a8e8d-dbd4-49e8-a1e9-085dac284487",
       "totalCost": 1.5894198999999998,
       "totalTokens": 5257426,
-      "_machine": "Bryan (Mac)",
-      "project": "Unknown"
+      "_machine": "Vraj (Company's PC)",
+      "project": "Pivotal Revamp"
     },
     {
       "agent": "claude",
@@ -1888,8 +1888,8 @@
       "period": "6cceab07-bf4c-4e37-850d-97450deec8fe",
       "totalCost": 1.4928788,
       "totalTokens": 1922438,
-      "_machine": "Bryan (Mac)",
-      "project": "Unknown"
+      "_machine": "Vraj (Company's PC)",
+      "project": "Pivotal Revamp"
     },
     {
       "agent": "claude",
@@ -1917,8 +1917,8 @@
       "period": "1ee5857c-fad2-4c2c-a4c9-c8493dc99a1b",
       "totalCost": 1.3855984,
       "totalTokens": 4212513,
-      "_machine": "Bryan (Mac)",
-      "project": "Unknown"
+      "_machine": "Vraj (Company's PC)",
+      "project": "Evident Rnd"
     },
     {
       "agent": "claude",
@@ -1946,8 +1946,8 @@
       "period": "f7c8e94b-c00d-42ee-81f4-49866cb18e41",
       "totalCost": 0.7879642000000002,
       "totalTokens": 679831,
-      "_machine": "Bryan (Mac)",
-      "project": "Unknown"
+      "_machine": "Vraj (Company's PC)",
+      "project": "Pivotal Revamp"
     },
     {
       "agent": "claude",
@@ -1975,8 +1975,8 @@
       "period": "04416b9a-eb0b-4a23-a71d-19db4f03cc92",
       "totalCost": 0.7702085999999999,
       "totalTokens": 2861969,
-      "_machine": "Bryan (Mac)",
-      "project": "Unknown"
+      "_machine": "Vraj (Company's PC)",
+      "project": "Pivotal Revamp"
     },
     {
       "agent": "claude",
@@ -2014,8 +2014,8 @@
       "period": "443647a4-b586-42bb-9991-ac3ef412b077",
       "totalCost": 0.7397000999999999,
       "totalTokens": 678415,
-      "_machine": "Bryan (Mac)",
-      "project": "Unknown"
+      "_machine": "Vraj (Company's PC)",
+      "project": "Pivotal Revamp"
     },
     {
       "agent": "claude",
@@ -2043,8 +2043,8 @@
       "period": "88f8ba90-66b3-43fb-91e6-ba397e7bf101",
       "totalCost": 0.6527680999999999,
       "totalTokens": 2085706,
-      "_machine": "Bryan (Mac)",
-      "project": "Unknown"
+      "_machine": "Vraj (Company's PC)",
+      "project": "Pivotal Revamp"
     },
     {
       "agent": "claude",
@@ -2072,8 +2072,8 @@
       "period": "301382ae-d562-4080-8463-f8a6400bac31",
       "totalCost": 0.6220698,
       "totalTokens": 327479,
-      "_machine": "Bryan (Mac)",
-      "project": "Unknown"
+      "_machine": "Vraj (Company's PC)",
+      "project": "Evident Rnd"
     },
     {
       "agent": "claude",
@@ -2101,8 +2101,8 @@
       "period": "a2ec1030-00cc-4d4b-820a-df39fcb36b10",
       "totalCost": 0.6216347999999999,
       "totalTokens": 662798,
-      "_machine": "Bryan (Mac)",
-      "project": "Unknown"
+      "_machine": "Vraj (Company's PC)",
+      "project": "Evident Rnd"
     },
     {
       "agent": "claude",
@@ -2130,8 +2130,8 @@
       "period": "dc760d66-0aa1-49b0-9c0b-b7cad715c9f4",
       "totalCost": 0.5789203999999998,
       "totalTokens": 1778912,
-      "_machine": "Bryan (Mac)",
-      "project": "Unknown"
+      "_machine": "Vraj (Company's PC)",
+      "project": "Pivotal Revamp"
     },
     {
       "agent": "claude",
@@ -2159,8 +2159,8 @@
       "period": "6a9768d0-f20a-44b9-866a-d6e3a38c86f7",
       "totalCost": 0.556416,
       "totalTokens": 1779419,
-      "_machine": "Bryan (Mac)",
-      "project": "Unknown"
+      "_machine": "Vraj (Company's PC)",
+      "project": "Ablefinder Backend"
     },
     {
       "agent": "claude",
@@ -2188,8 +2188,8 @@
       "period": "24eb8ff4-8e34-4eec-bf0d-4065b3fe03ba",
       "totalCost": 0.5323628,
       "totalTokens": 156056,
-      "_machine": "Bryan (Mac)",
-      "project": "Unknown"
+      "_machine": "Vraj (Company's PC)",
+      "project": "Omnihub Dev Cockpit"
     },
     {
       "agent": "claude",
@@ -2217,8 +2217,8 @@
       "period": "34af1083-cfb0-41ee-b0d4-95874a7c4cd3",
       "totalCost": 0.4885472,
       "totalTokens": 258593,
-      "_machine": "Bryan (Mac)",
-      "project": "Unknown"
+      "_machine": "Vraj (Company's PC)",
+      "project": "Evident Rnd"
     },
     {
       "agent": "claude",
@@ -2246,8 +2246,8 @@
       "period": "e0fc3bd3-99fb-43eb-8647-fddb8898ddcc",
       "totalCost": 0.425021,
       "totalTokens": 578398,
-      "_machine": "Bryan (Mac)",
-      "project": "Unknown"
+      "_machine": "Vraj (Company's PC)",
+      "project": "Pivotal Revamp"
     },
     {
       "agent": "claude",
@@ -2275,8 +2275,8 @@
       "period": "5be9aa7f-e0fe-4e8a-bc16-07a350645860",
       "totalCost": 0.4117868,
       "totalTokens": 977706,
-      "_machine": "Bryan (Mac)",
-      "project": "Unknown"
+      "_machine": "Vraj (Company's PC)",
+      "project": "Pivotal Revamp"
     },
     {
       "agent": "claude",
@@ -2304,8 +2304,8 @@
       "period": "780ce32b-6121-411f-987f-990c8e04d717",
       "totalCost": 0.2946353999999999,
       "totalTokens": 145203,
-      "_machine": "Bryan (Mac)",
-      "project": "Unknown"
+      "_machine": "Vraj (Company's PC)",
+      "project": "Evident Rnd"
     },
     {
       "agent": "claude",
@@ -2333,8 +2333,8 @@
       "period": "4ab2ddbe-2900-4e3e-b2be-e43619199f8c",
       "totalCost": 0.2385414,
       "totalTokens": 87020,
-      "_machine": "Bryan (Mac)",
-      "project": "Unknown"
+      "_machine": "Vraj (Company's PC)",
+      "project": "Evident Rnd"
     },
     {
       "agent": "claude",
@@ -2362,8 +2362,8 @@
       "period": "3ca03384-9621-499e-8e56-3a4b966ad25b",
       "totalCost": 0.23790099999999997,
       "totalTokens": 83974,
-      "_machine": "Bryan (Mac)",
-      "project": "Unknown"
+      "_machine": "Vraj (Company's PC)",
+      "project": "Evident Rnd"
     },
     {
       "agent": "claude",
@@ -2391,8 +2391,8 @@
       "period": "1ea9b124-6d6d-4307-872f-a742137cdfae",
       "totalCost": 0.22534079999999998,
       "totalTokens": 83717,
-      "_machine": "Bryan (Mac)",
-      "project": "Unknown"
+      "_machine": "Vraj (Company's PC)",
+      "project": "Evident Rnd"
     },
     {
       "agent": "claude",
@@ -2420,8 +2420,8 @@
       "period": "00e00f6e-9e52-4c23-982b-24a36fb7c51b",
       "totalCost": 0.22490019999999997,
       "totalTokens": 79294,
-      "_machine": "Bryan (Mac)",
-      "project": "Unknown"
+      "_machine": "Vraj (Company's PC)",
+      "project": "Evident Rnd"
     },
     {
       "agent": "claude",
@@ -2449,8 +2449,8 @@
       "period": "109d53db-9e9e-4432-90ab-ebb6b09b547c",
       "totalCost": 0.2248844,
       "totalTokens": 78711,
-      "_machine": "Bryan (Mac)",
-      "project": "Unknown"
+      "_machine": "Vraj (Company's PC)",
+      "project": "Evident Rnd"
     },
     {
       "agent": "claude",
@@ -2478,8 +2478,8 @@
       "period": "778e29ec-f68a-4052-9084-783cadf83f50",
       "totalCost": 0.2241726,
       "totalTokens": 78248,
-      "_machine": "Bryan (Mac)",
-      "project": "Unknown"
+      "_machine": "Vraj (Company's PC)",
+      "project": "Evident Rnd"
     },
     {
       "agent": "claude",
@@ -2507,8 +2507,8 @@
       "period": "399fec2d-3b20-4842-828d-eb5d797fed8a",
       "totalCost": 0.22324909999999998,
       "totalTokens": 209746,
-      "_machine": "Bryan (Mac)",
-      "project": "Unknown"
+      "_machine": "Vraj (Company's PC)",
+      "project": "Pivotal Revamp"
     },
     {
       "agent": "claude",
@@ -2536,8 +2536,8 @@
       "period": "d8ec60bc-5384-4cdf-ba4f-d9a4b25c9934",
       "totalCost": 0.222849,
       "totalTokens": 78335,
-      "_machine": "Bryan (Mac)",
-      "project": "Unknown"
+      "_machine": "Vraj (Company's PC)",
+      "project": "Evident Rnd"
     },
     {
       "agent": "claude",
@@ -2565,8 +2565,8 @@
       "period": "833bdd36-c9a0-49ae-a3ac-132fee49a34d",
       "totalCost": 0.21484769999999997,
       "totalTokens": 153955,
-      "_machine": "Bryan (Mac)",
-      "project": "Unknown"
+      "_machine": "Vraj (Company's PC)",
+      "project": "Pivotal Revamp"
     },
     {
       "agent": "claude",
@@ -2594,8 +2594,8 @@
       "period": "39c2d8f4-7243-4579-a5e7-a1a8246c8424",
       "totalCost": 0.17945339999999999,
       "totalTokens": 72407,
-      "_machine": "Bryan (Mac)",
-      "project": "Unknown"
+      "_machine": "Vraj (Company's PC)",
+      "project": "Evident Rnd"
     },
     {
       "agent": "antigravity",
@@ -2631,7 +2631,7 @@
       "period": "d9e98b79-cf9e-4760-82a0-5ff11c5ec2b2",
       "totalCost": 0.15149450000000003,
       "totalTokens": 80489,
-      "_machine": "Bryan (Mac)",
+      "_machine": "Vraj (Company's PC)",
       "project": "Unknown"
     },
     {
@@ -2660,8 +2660,8 @@
       "period": "9a053fe7-06f8-4c6b-9b0b-d734fdf90c47",
       "totalCost": 0.14565379999999997,
       "totalTokens": 171683,
-      "_machine": "Bryan (Mac)",
-      "project": "Unknown"
+      "_machine": "Vraj (Company's PC)",
+      "project": "Evident Rnd"
     }
   ],
   "monthly": [
@@ -2772,9 +2772,9 @@
     },
     {
       "agent": "all",
-      "cacheCreationTokens": 199050057,
-      "cacheReadTokens": 7527154203,
-      "inputTokens": 108120,
+      "cacheCreationTokens": 199204252,
+      "cacheReadTokens": 7533578399,
+      "inputTokens": 108252,
       "metadata": {
         "agents": [
           "claude"
@@ -2783,12 +2783,12 @@
       "modelBreakdowns": [
         {
           "cacheCreation1hTokens": 10842763,
-          "cacheCreationTokens": 106096860,
-          "cacheReadTokens": 4192844235,
-          "cost": 1829.9745880000037,
-          "inputTokens": 62768,
+          "cacheCreationTokens": 106251055,
+          "cacheReadTokens": 4199268431,
+          "cost": 1832.5695302000036,
+          "inputTokens": 62900,
           "modelName": "claude-opus-5-5",
-          "outputTokens": 21407104
+          "outputTokens": 21434034
         },
         {
           "cacheCreation1hTokens": 8082678,
@@ -2814,40 +2814,90 @@
         "claude-opus-5-5",
         "claude-sonnet-5-5"
       ],
-      "outputTokens": 43788870,
+      "outputTokens": 43815800,
       "period": "2026-12",
-      "totalCost": 2631.793407050006,
-      "totalTokens": 7770101250
+      "totalCost": 2634.388349250006,
+      "totalTokens": 7776706703
     }
   ],
   "projects": {
+    "Evident Rnd": {
+      "tokens": 7653780352,
+      "cost": 2573.087865849998,
+      "sessions": 20
+    },
+    "Pivotal Revamp": {
+      "tokens": 545341125,
+      "cost": 169.77763789999997,
+      "sessions": 22
+    },
+    "Omnihub Dev Cockpit": {
+      "tokens": 14683259,
+      "cost": 27.1327848,
+      "sessions": 2
+    },
+    "Evidence R&D": {
+      "tokens": 41351926,
+      "cost": 26.59299020000002,
+      "sessions": 1
+    },
+    "Ablefinder Backend": {
+      "tokens": 1779419,
+      "cost": 0.556416,
+      "sessions": 1
+    },
     "Unknown": {
-      "tokens": 8250682199,
-      "cost": 2794.7756302499974,
-      "sessions": 47
+      "tokens": 80489,
+      "cost": 0.15149450000000003,
+      "sessions": 1
     }
   },
   "projects_by_machine": {
-    "Bryan (Mac)": {
+    "Vraj (Company's PC)": {
+      "Evident Rnd": {
+        "tokens": 7653780352,
+        "cost": 2573.087865849998,
+        "sessions": 20
+      },
+      "Pivotal Revamp": {
+        "tokens": 545341125,
+        "cost": 169.77763789999997,
+        "sessions": 22
+      },
+      "Omnihub Dev Cockpit": {
+        "tokens": 14683259,
+        "cost": 27.1327848,
+        "sessions": 2
+      },
+      "Evidence R&D": {
+        "tokens": 41351926,
+        "cost": 26.59299020000002,
+        "sessions": 1
+      },
+      "Ablefinder Backend": {
+        "tokens": 1779419,
+        "cost": 0.556416,
+        "sessions": 1
+      },
       "Unknown": {
-        "tokens": 8250682199,
-        "cost": 2794.7756302499974,
-        "sessions": 47
+        "tokens": 80489,
+        "cost": 0.15149450000000003,
+        "sessions": 1
       }
     }
   },
   "totals": {
-    "tokens": 8250682199,
-    "cost": 2794.78,
+    "tokens": 8257016570,
+    "cost": 2797.3,
     "sessions": 47,
     "days_active": 32,
-    "avg_daily_cost": 87.34,
-    "monthly_projection": 2620.1,
-    "annual_projection": 31877.91,
+    "avg_daily_cost": 87.42,
+    "monthly_projection": 2622.47,
+    "annual_projection": 31906.69,
     "peak_day": "",
     "peak_day_cost": 784.31,
     "peak_day_tokens": 1739731316,
-    "tokens_per_dollar": 2952181,
+    "tokens_per_dollar": 2951782,
     "max_plan_for_period": 213.33,
     "usage_multiple": 13.1,
     "model_totals": {
@@ -2860,8 +2910,8 @@
         "cost": 1.6e-05
       },
       "claude-opus-5-5": {
-        "tokens": 4607863995,
-        "cost": 1950.3807598000037
+        "tokens": 4614198366,
+        "cost": 1952.9043188000037
       },
       "claude-sonnet-5-5": {
         "tokens": 3642696800,
@@ -2873,10 +2923,10 @@
       }
     },
     "token_types": {
-      "input": 135243,
-      "output": 45384883,
-      "cache_create": 209795220,
-      "cache_read": 7995366853
+      "input": 135371,
+      "output": 45411403,
+      "cache_create": 209947533,
+      "cache_read": 8001522263
     }
   }
 }
