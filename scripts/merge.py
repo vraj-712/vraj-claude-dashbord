@@ -18,7 +18,7 @@ DATA_DIR = Path(__file__).parent.parent / "data"
 CLAUDE_DIR = Path.home() / ".claude"
 
 # ── Machine labels ──
-MACHINE1_LABEL = "Bryan (Mac)"
+MACHINE1_LABEL = "Vraj (Company's PC)"
 MACHINE2_LABEL = "Bryan (Laptop)"
 
 # ── Keyword lists for content-based project detection ──
@@ -65,6 +65,33 @@ DASHBOARD_KEYWORDS = ['claude-usage-dashboard', 'usage dashboard', 'ccusage', 'm
     'token consumption', 'usage.json']
 
 QIRA_KEYWORDS = ['qira-website', 'qira-hq', 'qira llc', 'qira.ai']
+
+CLAUDE_PROJECTS_DIR = Path.home() / ".claude" / "projects"
+
+
+def get_session_project_path(session_id):
+    """Find the project working directory from Claude Code session logs."""
+    if not session_id:
+        return ""
+
+    matches = CLAUDE_PROJECTS_DIR.glob(f"*/{session_id}.jsonl")
+
+    for file_path in matches:
+        try:
+            with file_path.open("r", encoding="utf-8") as f:
+                for line in f:
+                    try:
+                        record = json.loads(line)
+                    except json.JSONDecodeError:
+                        continue
+
+                    cwd = record.get("cwd")
+                    if cwd:
+                        return cwd
+        except (OSError, UnicodeDecodeError):
+            continue
+
+    return ""
 
 
 def scan_session_content(project_dir):
@@ -170,7 +197,10 @@ def infer_project(session):
         return session["_split_project"]
 
     path = session.get("projectPath", "")
-    sid = session.get("sessionId", "")
+    sid = session.get("sessionId") or session.get("period", "")
+
+    if not path and sid:
+        path = get_session_project_path(sid)
 
     if not path and not sid:
         return "Unknown"
@@ -241,6 +271,15 @@ def infer_project(session):
                 return proj
 
     # Fallback: try to extract a meaningful name from sessionId
+        # Derive project name from actual working directory
+    if path and path != "Unknown Project":
+        project_name = Path(path).name
+
+        if project_name:
+            if "worktree" in path.lower():
+                return f"{project_name.replace('-', ' ').title()} (worktree)"
+
+            return project_name.replace("-", " ").replace("_", " ").title()
     if sid:
         parts = sid.split("-")
         clean = [p for p in parts if p and p.lower() not in (
@@ -383,7 +422,7 @@ def main():
     monthly1 = json.loads((DATA_DIR / "monthly.json").read_text())
 
     daily_list = daily1.get("daily", [])
-    raw_sessions = sessions1.get("sessions", [])
+    raw_sessions = sessions1.get("session", [])
     monthly_list = monthly1.get("monthly", [])
 
     # Tag machine 1 sessions
