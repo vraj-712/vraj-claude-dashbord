@@ -3,845 +3,624 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Claude Code Usage Dashboard — Bryan Leonard</title>
+<title>Claude Code Usage Dashboard — Vraj Patel</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
 <style>
 *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
 :root {
-    --bg: #0a0a0a; --surface: #111111; --elevated: #1a1a1a;
-    --border: #2a2a2a; --text: #ffffff; --text2: #a0a0a0; --text3: #555555;
-    --blue: #3b82f6; --purple: #8b5cf6; --gold: #f59e0b; --green: #22c55e;
-    --red: #ef4444; --pink: #ec4899;
+  --ink: #000; --paper: #fff; --bg: #e9e9e9;
+  --yellow: #ffde59; --pink: #ff90e8; --blue: #5ca9ff; --green: #5be49b;
+  --red: #ff5a4f; --lilac: #b8a2ff; --orange: #ff9f43;
+  --bw: 3px; --sh: 6px 6px 0 var(--ink); --sh-sm: 4px 4px 0 var(--ink);
 }
-body { font-family: 'Inter', system-ui, sans-serif; background: var(--bg); color: var(--text); overflow-x: hidden; }
+html { scroll-behavior: smooth; }
+body { font-family: 'Space Grotesk', system-ui, sans-serif; background: var(--bg); background-image: radial-gradient(var(--ink) 1px, transparent 1px); background-size: 24px 24px; color: var(--ink); overflow-x: hidden; line-height: 1.5; }
+a { color: var(--ink); font-weight: 700; text-decoration-thickness: 2px; text-underline-offset: 3px; }
+a:hover { background: var(--yellow); }
+:focus-visible { outline: 4px solid var(--blue); outline-offset: 3px; }
 .container { max-width: 1400px; margin: 0 auto; padding: 0 24px; }
 
+/* Nav + number switch */
+.top-nav { position: fixed; inset: 0 0 auto 0; z-index: 100; display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 12px 24px; background: var(--paper); border-bottom: var(--bw) solid var(--ink); }
+.nav-brand a { font-size: 18px; text-decoration: none; background: var(--yellow); border: var(--bw) solid var(--ink); padding: 2px 10px; display: inline-block; }
+.nav-links { display: flex; gap: 20px; margin-left: auto; }
+.nav-links a { text-decoration: none; }
+.nav-links a:hover { text-decoration: underline; }
+.num-switch { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 14px; }
+.sw-label { cursor: pointer; padding: 2px 8px; border: 2px solid transparent; font-variant-numeric: tabular-nums; }
+.sw-label.on { background: var(--yellow); border-color: var(--ink); }
+.sw-full .mini { display: none; }
+#num-switch { width: 64px; height: 34px; background: var(--paper); border: var(--bw) solid var(--ink); box-shadow: 3px 3px 0 var(--ink); cursor: pointer; position: relative; flex: none; transition: background .15s; }
+#num-switch .knob { position: absolute; top: 3px; left: 3px; width: 22px; height: 22px; background: var(--ink); transition: transform .15s; }
+#num-switch[aria-checked="true"] { background: var(--green); }
+#num-switch[aria-checked="true"] .knob { transform: translateX(30px); }
+#num-switch:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--ink); }
+
 /* Hero */
-.hero { position: relative; min-height: 100vh; display: flex; align-items: center; justify-content: center; overflow: hidden; }
-#globe-canvas { position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: 0; }
-.hero-content { position: relative; z-index: 1; text-align: center; background: radial-gradient(ellipse at center, rgba(10,10,10,0.92) 0%, rgba(10,10,10,0.75) 40%, rgba(10,10,10,0.4) 65%, transparent 85%); padding: 80px 120px; border-radius: 24px; }
-.hero-label { font-size: 13px; color: #ccc; letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 16px; text-shadow: 0 0 20px rgba(0,0,0,1), 0 0 40px rgba(0,0,0,0.8); }
-.hero-title { font-size: 64px; font-weight: 800; background: linear-gradient(135deg, var(--blue), var(--purple), var(--gold)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; margin-bottom: 8px; filter: drop-shadow(0 0 30px rgba(0,0,0,0.9)); }
-.hero-subtitle { font-size: 20px; color: #ddd; margin-bottom: 48px; text-shadow: 0 0 20px rgba(0,0,0,1), 0 2px 10px rgba(0,0,0,0.9); }
-.hero-stats { display: flex; gap: 48px; justify-content: center; flex-wrap: wrap; }
-.hero-stat { text-align: center; }
-.hero-stat .value { font-size: 48px; font-weight: 800; font-variant-numeric: tabular-nums; text-shadow: 0 0 30px rgba(0,0,0,1), 0 2px 10px rgba(0,0,0,0.9); }
-.hero-stat .label { font-size: 12px; color: #bbb; text-transform: uppercase; letter-spacing: 0.05em; margin-top: 4px; text-shadow: 0 0 15px rgba(0,0,0,1), 0 2px 8px rgba(0,0,0,0.9); }
-.val-tokens { color: var(--blue); }
-.val-cost { color: var(--gold); }
-.val-sessions { color: var(--purple); }
-.val-days { color: var(--green); }
+.hero { position: relative; min-height: 100vh; display: grid; place-items: center; padding: 110px 24px 64px; overflow: hidden; border-bottom: 4px solid var(--ink); }
+#globe-canvas { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0; }
+.hero-content { position: relative; z-index: 1; width: 100%; max-width: 1100px; background: var(--paper); border: 4px solid var(--ink); box-shadow: 12px 12px 0 var(--ink); padding: clamp(24px, 5vw, 56px); }
+.hero-label { display: inline-block; background: var(--pink); border: var(--bw) solid var(--ink); padding: 4px 12px; font-weight: 700; font-size: 14px; }
+.hero-title { display: inline-block; max-width: 100%; overflow-wrap: anywhere; margin: 24px 0 12px; padding: 0 .15em; background: var(--yellow); border: 4px solid var(--ink); box-shadow: 8px 8px 0 var(--ink); font-size: clamp(44px, 11vw, 132px); font-weight: 700; line-height: 1.05; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
+body[data-mode="full"] .hero-title { font-size: clamp(28px, 7.2vw, 92px); }
+.hero-subtitle { font-size: 20px; margin: 16px 0 36px; }
+#hero-multiple { background: var(--red); border: 2px solid var(--ink); padding: 0 8px; font-weight: 700; }
+.hero-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 16px; }
+.hero-stat { border: var(--bw) solid var(--ink); box-shadow: var(--sh-sm); padding: 16px; }
+.hero-stat .value { font-size: clamp(24px, 3.4vw, 40px); font-weight: 700; line-height: 1.1; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+body[data-mode="full"] .hero-stat .value { font-size: clamp(18px, 2.2vw, 28px); }
+.hero-stat .label { font-size: 14px; font-weight: 500; margin-top: 4px; }
+.val-tokens { background: var(--blue); } .val-cost { background: var(--yellow); } .val-sessions { background: var(--pink); } .val-days { background: var(--green); }
+#data-sources { margin-top: 24px; font-size: 13px; }
 
-/* Stats cards */
-.stats-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 16px; padding: 48px 0; }
-.stat-card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 24px; text-align: center; backdrop-filter: blur(10px); }
-.stat-card .icon { font-size: 28px; margin-bottom: 8px; }
-.stat-card .value { font-size: 28px; font-weight: 700; }
-.stat-card .label { font-size: 11px; color: var(--text3); text-transform: uppercase; letter-spacing: 0.05em; margin-top: 4px; }
+/* Notes + sections */
+.note { max-width: 900px; margin: 40px auto; background: var(--paper); border: var(--bw) solid var(--ink); box-shadow: var(--sh); padding: 20px 24px; font-size: 15px; }
+.error-box { max-width: 900px; margin: 24px auto; background: var(--red); border: var(--bw) solid var(--ink); box-shadow: var(--sh); padding: 16px 20px; font-weight: 700; }
+.section { padding: 56px 0 24px; }
+.section-title { display: inline-block; background: var(--yellow); border: var(--bw) solid var(--ink); box-shadow: var(--sh-sm); padding: 2px 14px; font-size: clamp(24px, 3vw, 32px); font-weight: 700; margin-bottom: 12px; }
+.t-pink { background: var(--pink); } .t-blue { background: var(--blue); } .t-green { background: var(--green); } .t-lilac { background: var(--lilac); } .t-orange { background: var(--orange); }
+.section-sub { font-size: 16px; font-weight: 500; }
+.section-note { font-size: 14px; margin: 2px 0 20px; }
 
-/* Section */
-.section { padding: 80px 0; }
-.section-title { font-size: 32px; font-weight: 700; margin-bottom: 8px; }
-.section-sub { font-size: 14px; color: var(--text2); margin-bottom: 32px; }
-
-/* Charts */
-.chart-container { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 24px; margin-bottom: 24px; }
-.chart-row { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+/* Cards + charts */
+.stats-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px; padding: 8px 0 24px; }
+.stat-card { border: var(--bw) solid var(--ink); box-shadow: var(--sh); padding: 20px; background: var(--paper); }
+.stat-card:nth-child(6n+1) { background: var(--yellow); } .stat-card:nth-child(6n+2) { background: var(--pink); } .stat-card:nth-child(6n+3) { background: var(--blue); }
+.stat-card:nth-child(6n+4) { background: var(--green); } .stat-card:nth-child(6n+5) { background: var(--lilac); } .stat-card:nth-child(6n) { background: var(--orange); }
+.stat-card .icon { display: inline-grid; place-items: center; width: 44px; height: 44px; font-size: 22px; background: var(--paper); border: var(--bw) solid var(--ink); margin-bottom: 12px; }
+.stat-card .value { font-size: clamp(22px, 2.4vw, 32px); font-weight: 700; line-height: 1.15; overflow-wrap: anywhere; font-variant-numeric: tabular-nums; }
+body[data-mode="full"] .stat-card .value { font-size: clamp(18px, 1.8vw, 24px); }
+.stat-card .label { font-size: 14px; font-weight: 500; margin-top: 4px; }
+.stat-card .sub { font-size: 13px; margin-top: 6px; }
+.chart-container { background: var(--paper); border: var(--bw) solid var(--ink); box-shadow: var(--sh); padding: 20px; margin-bottom: 28px; }
+.chart-row { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; padding-top: 32px; }
 canvas.chart { width: 100% !important; height: 300px !important; }
 
-/* 3D container */
-.three-container { width: 100%; height: 500px; background: var(--surface); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; position: relative; }
-
-/* Session table */
-.session-table { width: 100%; border-collapse: collapse; }
-.session-table th, .session-table td { text-align: left; padding: 12px 16px; border-bottom: 1px solid var(--border); font-size: 13px; }
-.session-table th { color: var(--text3); font-weight: 600; text-transform: uppercase; font-size: 11px; }
-.session-table tr:hover td { background: var(--elevated); }
-.cost-badge { display: inline-block; padding: 2px 8px; border-radius: 9999px; font-size: 11px; font-weight: 600; }
-.cost-high { background: rgba(239,68,68,0.15); color: var(--red); }
-.cost-med { background: rgba(245,158,11,0.15); color: var(--gold); }
-.cost-low { background: rgba(34,197,94,0.15); color: var(--green); }
-
 /* Heatmap */
-.heatmap { display: grid; grid-template-columns: repeat(7, 1fr); gap: 3px; max-width: 600px; }
-.heatmap-cell { width: 100%; aspect-ratio: 1; border-radius: 3px; cursor: pointer; position: relative; }
-.heatmap-cell:hover::after { content: attr(data-tooltip); position: absolute; bottom: 120%; left: 50%; transform: translateX(-50%); background: var(--elevated); border: 1px solid var(--border); padding: 4px 8px; border-radius: 4px; font-size: 11px; white-space: nowrap; z-index: 10; }
-.heatmap-legend { display: flex; align-items: center; gap: 4px; margin-top: 8px; font-size: 11px; color: var(--text3); }
-.heatmap-legend .cell { width: 12px; height: 12px; border-radius: 2px; }
+.heatmap { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; max-width: 600px; }
+.heatmap-cell { aspect-ratio: 1; border: 2px solid var(--ink); position: relative; }
+.heatmap-cell:hover { outline: 3px solid var(--ink); z-index: 5; }
+.heatmap-cell:hover::after { content: attr(data-tooltip); position: absolute; bottom: 115%; left: 50%; transform: translateX(-50%); background: var(--ink); color: var(--paper); padding: 4px 8px; font-size: 12px; white-space: nowrap; }
+.heatmap-legend { display: flex; align-items: center; gap: 4px; margin-top: 14px; font-size: 13px; font-weight: 500; }
+.heatmap-legend .cell { width: 18px; height: 18px; border: 2px solid var(--ink); }
 
-/* Footer */
-footer { padding: 48px 0; text-align: center; color: var(--text3); font-size: 13px; border-top: 1px solid var(--border); }
-footer a { color: var(--blue); text-decoration: none; }
+/* Machine toggle + table */
+#machine-toggle .seg { display: inline-flex; border: var(--bw) solid var(--ink); box-shadow: var(--sh-sm); background: var(--paper); }
+.machine-btn { padding: 8px 16px; border: 0; border-right: var(--bw) solid var(--ink); background: var(--paper); font: 700 14px inherit; font-family: inherit; cursor: pointer; }
+.machine-btn:last-child { border-right: 0; }
+.machine-btn:hover { background: #fff3b0; }
+.machine-btn.active { background: var(--yellow); }
+.table-wrap { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; }
+th, td { text-align: left; padding: 12px 14px; border-bottom: 2px solid var(--ink); font-size: 14px; }
+th { background: var(--ink); color: var(--paper); font-weight: 700; white-space: nowrap; }
+tbody tr:hover td { background: #fff3b0; }
+tr.me td { background: var(--yellow); font-weight: 700; }
+.cost-badge { display: inline-block; padding: 1px 10px; border: 2px solid var(--ink); font-size: 13px; font-weight: 700; }
+.cost-high { background: var(--red); } .cost-med { background: var(--yellow); } .cost-low { background: var(--green); }
+.btn { background: var(--paper); border: var(--bw) solid var(--ink); box-shadow: var(--sh-sm); padding: 8px 18px; font: 700 14px inherit; font-family: inherit; cursor: pointer; }
+.btn:hover:not(:disabled) { transform: translate(-2px, -2px); box-shadow: 6px 6px 0 var(--ink); background: var(--yellow); }
+.btn:active:not(:disabled) { transform: translate(4px, 4px); box-shadow: 0 0 0 var(--ink); }
+.btn:disabled { opacity: .4; cursor: not-allowed; box-shadow: none; }
+#session-pagination { display: flex; align-items: center; justify-content: center; gap: 16px; margin-top: 20px; flex-wrap: wrap; }
+#page-info { font-weight: 700; font-size: 14px; }
 
 /* Comparison */
+.compare-head { text-align: center; margin-bottom: 28px; padding: 24px; background: var(--yellow); border: var(--bw) solid var(--ink); box-shadow: var(--sh-sm); }
+.compare-head .big { font-size: clamp(30px, 5vw, 48px); font-weight: 700; overflow-wrap: anywhere; }
 .compare-bar { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
-.compare-label { width: 120px; font-size: 13px; color: var(--text2); text-align: right; }
-.compare-track { flex: 1; height: 24px; background: var(--elevated); border-radius: 4px; position: relative; overflow: hidden; }
-.compare-fill { height: 100%; border-radius: 4px; transition: width 1s ease; display: flex; align-items: center; padding-left: 8px; font-size: 11px; font-weight: 600; }
-.compare-value { font-size: 12px; color: var(--text3); width: 80px; }
+.compare-label { width: 130px; font-weight: 700; font-size: 14px; text-align: right; flex: none; }
+.compare-track { flex: 1; height: 32px; background: var(--paper); border: var(--bw) solid var(--ink); }
+.compare-fill { height: 100%; border-right: var(--bw) solid var(--ink); display: flex; align-items: center; padding-left: 8px; font-size: 13px; font-weight: 700; }
+.compare-value { font-size: 14px; font-weight: 700; width: 120px; flex: none; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.where { max-width: 900px; margin: 48px auto; }
+.callout { margin-top: 20px; padding: 16px; background: var(--yellow); border: var(--bw) solid var(--ink); box-shadow: var(--sh-sm); font-size: 14px; }
+.paid { max-width: 900px; margin: 48px auto; }
+.paid-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.paid-card { border: var(--bw) solid var(--ink); box-shadow: var(--sh); padding: 20px; }
+.paid-card h3 { font-size: 20px; margin-bottom: 6px; }
+.paid-card p { font-size: 14px; }
+.meta { max-width: 800px; margin: 48px auto 24px; padding: 16px 20px; background: var(--paper); border: var(--bw) solid var(--ink); font-size: 13px; }
+.sources { max-width: 800px; margin: 0 auto 48px; padding: 0 20px; font-size: 13px; }
+footer { padding: 36px 0; text-align: center; background: var(--ink); color: var(--paper); font-size: 14px; border-top: 4px solid var(--ink); }
+footer a { color: var(--yellow); }
+footer a:hover { background: var(--yellow); color: var(--ink); }
 
-@media (max-width: 768px) {
-    .hero-title { font-size: 36px; }
-    .hero-stats { gap: 24px; }
-    .hero-stat .value { font-size: 32px; }
-    .chart-row { grid-template-columns: 1fr; }
-    .stats-row { grid-template-columns: repeat(2, 1fr); }
+@media (max-width: 900px) { .nav-links { display: none; } .chart-row, .paid-grid { grid-template-columns: 1fr; } }
+@media (max-width: 560px) {
+  .top-nav { padding: 10px 14px; } .nav-brand { display: none; } .num-switch { margin: 0 auto; }
+  .sw-full .long { display: none; } .sw-full .mini { display: inline; }
+  .compare-label { width: 90px; font-size: 12px; } .compare-value { width: 90px; font-size: 12px; }
 }
-.top-nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; display: flex; justify-content: space-between; align-items: center; padding: 16px 32px; background: rgba(10,10,10,0.8); backdrop-filter: blur(12px); border-bottom: 1px solid var(--border); }
-.top-nav .nav-brand { font-size: 14px; font-weight: 700; color: var(--text2); letter-spacing: 0.05em; }
-.top-nav .nav-brand a { color: var(--text2); text-decoration: none; }
-.top-nav .nav-brand a:hover { color: var(--blue); }
-.top-nav .nav-links { display: flex; gap: 24px; }
-.top-nav .nav-links a { color: var(--text3); text-decoration: none; font-size: 13px; transition: color 0.2s; }
-.top-nav .nav-links a:hover { color: var(--text); }
-.machine-btn { padding: 8px 16px; border: none; cursor: pointer; background: transparent; color: var(--text3); font-weight: 500; transition: all 0.2s; font-family: inherit; font-size: 13px; }
-.machine-btn:hover { color: var(--text); background: var(--elevated); }
-.machine-btn.active { background: var(--blue); color: white; font-weight: 600; }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; scroll-behavior: auto !important; } }
 </style>
 </head>
-<body>
+<body data-mode="short">
 
 <nav class="top-nav">
-    <div class="nav-brand"><a href="https://theartofsound.github.io/portfolio/">Bryan Leonard</a></div>
-    <div class="nav-links">
-        <a href="https://theartofsound.github.io/portfolio/">Portfolio</a>
-        <a href="https://theartofsound.github.io/portfolio/#work">Work</a>
-        <a href="https://github.com/TheArtOfSound/claude-usage-dashboard">Source</a>
-    </div>
+  <div class="nav-brand"><a href="https://theartofsound.github.io/portfolio/">Vraj Patel</a></div>
+  <div class="nav-links">
+    <a href="https://theartofsound.github.io/portfolio/">Portfolio</a>
+    <a href="https://theartofsound.github.io/portfolio/#work">Work</a>
+    <a href="https://github.com/TheArtOfSound/claude-usage-dashboard">Source</a>
+  </div>
+  <div class="num-switch" role="group" aria-label="Number format">
+    <span class="sw-label sw-short on" data-set="short">3.2B</span>
+    <button id="num-switch" type="button" role="switch" aria-checked="false" aria-label="Show full numbers"><span class="knob"></span></button>
+    <span class="sw-label sw-full" data-set="full"><span class="long">3,200,000,000</span><span class="mini">Full</span></span>
+  </div>
 </nav>
 
-<!-- Hero with 3D Globe -->
 <section class="hero">
-    <canvas id="globe-canvas"></canvas>
-    <div class="hero-content">
-        <div class="hero-label">Estimated Top 0.01–0.1% of Claude Users by Token Consumption</div>
-        <h1 class="hero-title" id="hero-title">9,302,790,171</h1>
-        <p class="hero-subtitle">Total tokens processed by Bryan Leonard — <span id="hero-multiple" style="color:var(--red);font-weight:700;">32x</span> the Max plan</p>
-        <div class="hero-stats">
-            <div class="hero-stat"><div class="value val-tokens" id="total-tokens">—</div><div class="label">Total Tokens</div></div>
-            <div class="hero-stat"><div class="value val-cost" id="total-cost">—</div><div class="label">Total Cost</div></div>
-            <div class="hero-stat"><div class="value val-sessions" id="total-sessions">—</div><div class="label">Sessions</div></div>
-            <div class="hero-stat"><div class="value val-days" id="total-days">—</div><div class="label">Days Active</div></div>
-        </div>
-        <div id="data-sources" style="margin-top:24px;font-size:12px;color:#64748b;text-shadow:0 0 15px rgba(0,0,0,1);"></div>
+  <canvas id="globe-canvas" aria-hidden="true"></canvas>
+  <div class="hero-content">
+    <div class="hero-label">Estimated Top 0.01–0.1% of Claude Users by Token Consumption</div>
+    <h1 class="hero-title" id="hero-title">9.3B</h1>
+    <p class="hero-subtitle">Total tokens processed by Vraj Patel — <span id="hero-multiple">32x</span> the Max plan</p>
+    <div class="hero-stats">
+      <div class="hero-stat val-tokens"><div class="value" id="total-tokens">—</div><div class="label">Total tokens</div></div>
+      <div class="hero-stat val-cost"><div class="value" id="total-cost">—</div><div class="label">Total cost</div></div>
+      <div class="hero-stat val-sessions"><div class="value" id="total-sessions">—</div><div class="label">Sessions</div></div>
+      <div class="hero-stat val-days"><div class="value" id="total-days">—</div><div class="label">Days active</div></div>
     </div>
+    <div id="data-sources"></div>
+  </div>
 </section>
 
-<!-- Hero Context -->
-<div class="hero-context" style="max-width:800px;margin:32px auto;text-align:center;font-size:14px;color:#94a3b8;line-height:1.8;">
-  Token usage across four simultaneous independent projects: EGC (consciousness research), LOLM (custom language model training), Codey (AI coding platform), and NFET (traffic optimization). Token counts are read from local Claude Code session logs. Cost figures are estimates based on published API pricing — not pulled from invoices. No institutional backing, no team, from Phoenix, Arizona. Data exported via <a href="https://github.com/ryoppippi/ccusage" target="_blank" style="color:#60a5fa;">ccusage</a>, updated manually.
+<div class="container">
+  <div id="load-error" class="error-box" hidden>Couldn't load data/usage.json. Serve this folder over http (for example, npx serve) because browsers block fetch from file://.</div>
+  <div class="note">Token usage across four simultaneous independent projects: EGC (consciousness research), LOLM (custom language model training), Codey (AI coding platform), and NFET (traffic optimization). Token counts are read from local Claude Code session logs. Cost figures are estimates based on published API pricing — not pulled from invoices. No institutional backing, no team, from Phoenix, Arizona. Data exported via <a href="https://github.com/ryoppippi/ccusage" target="_blank" rel="noopener">ccusage</a>, updated manually.</div>
+  <div class="stats-row" id="stats-cards"></div>
 </div>
 
-<!-- Stats Cards -->
-<div class="container">
-    <div class="stats-row" id="stats-cards"></div>
-</div>
+<div class="container"><div class="section">
+  <h2 class="section-title t-blue">Daily usage</h2>
+  <p class="section-sub">Token consumption and cost by day</p>
+  <p class="section-note">What <span class="num" data-v="208" data-p="$">$208</span>/day of AI compute actually looks like</p>
+  <div class="chart-container"><canvas id="daily-chart" class="chart"></canvas></div>
+</div></div>
 
-<!-- Daily Usage Chart -->
-<div class="container">
-    <div class="section">
-        <h2 class="section-title">Daily Usage</h2>
-        <p class="section-sub">Token consumption and cost by day</p>
-        <p style="font-size:13px;color:#64748b;margin-top:4px;margin-bottom:16px;">What $208/day of AI compute actually looks like</p>
-        <div class="chart-container">
-            <canvas id="daily-chart" class="chart"></canvas>
-        </div>
+<div class="container"><div class="chart-row">
+  <div>
+    <h2 class="section-title t-lilac">Model breakdown</h2>
+    <p class="section-sub">Usage by model</p>
+    <p class="section-note">Opus for deep research, Sonnet for building, Haiku for speed</p>
+    <div class="chart-container"><canvas id="model-chart" class="chart"></canvas></div>
+  </div>
+  <div>
+    <h2 class="section-title t-orange">Cost heatmap</h2>
+    <p class="section-sub">Daily spend intensity</p>
+    <p class="section-note">Darker and redder means a bigger day</p>
+    <div class="chart-container">
+      <div class="heatmap" id="heatmap"></div>
+      <div class="heatmap-legend"><span>Less</span>
+        <div class="cell" style="background:#fff"></div><div class="cell" style="background:#fff3b0"></div><div class="cell" style="background:#ffde59"></div><div class="cell" style="background:#ff9f43"></div><div class="cell" style="background:#ff5a4f"></div>
+      <span>More</span></div>
     </div>
+  </div>
+</div></div>
+
+<div class="container"><div class="section">
+  <h2 class="section-title t-pink">Burn rate projection</h2>
+  <p class="section-sub">At current pace, where is this heading?</p>
+  <p class="section-note">At this rate, the projected annual spend exceeds <span class="num" data-v="41000" data-p="$">$41K</span></p>
+  <div class="stats-row" id="burn-rate-cards"></div>
+</div></div>
+
+<div class="container"><div class="section">
+  <h2 class="section-title t-green">Project breakdown</h2>
+  <p class="section-sub">Where the tokens actually went</p>
+  <p class="section-note">Four simultaneous projects, zero institutional backing</p>
+  <div id="machine-toggle" style="display:none;margin-bottom:20px;"><div class="seg"><button class="machine-btn active" data-machine="combined">Combined</button></div></div>
+  <div class="chart-container"><canvas id="project-chart" class="chart"></canvas></div>
+</div></div>
+
+<div class="container"><div class="section">
+  <h2 class="section-title t-orange">Monthly totals</h2>
+  <p class="section-sub">Aggregated by month</p>
+  <div class="chart-container" style="margin-top:20px;"><canvas id="monthly-chart" class="chart"></canvas></div>
+</div></div>
+
+<div class="container"><div class="section">
+  <h2 class="section-title t-blue">Token flow</h2>
+  <p class="section-sub">How tokens move through the system</p>
+  <div class="chart-container" style="margin-top:20px;"><canvas id="flow-chart" class="chart"></canvas></div>
+</div></div>
+
+<div class="container"><div class="section">
+  <h2 class="section-title t-lilac">Session explorer</h2>
+  <p class="section-sub">All sessions ranked by cost</p>
+  <p class="section-note">Every individual Claude session logged</p>
+  <div class="chart-container table-wrap">
+    <table id="session-table">
+      <thead><tr><th>Project</th><th>Tokens</th><th>Cost</th><th>Models</th><th>Last active</th></tr></thead>
+      <tbody></tbody>
+    </table>
+  </div>
+  <div id="session-pagination">
+    <button class="btn" id="prev-page">&larr; Previous</button>
+    <span id="page-info"></span>
+    <button class="btn" id="next-page">Next &rarr;</button>
+  </div>
+</div></div>
+
+<div class="container"><div class="section">
+  <h2 class="section-title t-pink">How this compares</h2>
+  <p class="section-sub">Bryan's usage vs typical Claude Code users — sourced from public data</p>
+  <div class="chart-container" id="comparison" style="margin-top:20px;"></div>
+</div></div>
+
+<div class="where container">
+  <h2 class="section-title">Where this sits</h2>
+  <p class="section-note">Among the most documented heavy Claude users publicly known.</p>
+  <div class="chart-container table-wrap" style="margin-bottom:0;">
+    <table>
+      <thead><tr><th>User</th><th>Tokens</th><th>Period</th><th>Cost</th><th>Source</th></tr></thead>
+      <tbody>
+        <tr class="me"><td>Vraj Patel</td><td><span class="num" data-v="11700000000">11.7B</span></td><td>45 days</td><td><span class="num" data-v="8323" data-p="$">$8.3K</span> est. API equivalent</td><td><a href="https://github.com/ryoppippi/ccusage" target="_blank" rel="noopener">ccusage data</a></td></tr>
+        <tr><td>ksred (ksred.com)</td><td><span class="num" data-v="10000000000">10B</span></td><td>8 months</td><td><span class="num" data-pre="~" data-v="800" data-p="$">~$800</span> sub (<span class="num" data-post="+" data-v="15000" data-p="$">$15K+</span> API equiv)</td><td><a href="https://ksred.com/claude-code-pricing-guide-which-plan-actually-saves-you-money" target="_blank" rel="noopener">ksred.com</a></td></tr>
+        <tr><td>Average developer</td><td><span class="num" data-pre="~" data-v="180000000">~180M</span></td><td>30 days</td><td><span class="num" data-pre="~" data-v="180" data-p="$">~$180</span></td><td><a href="https://docs.anthropic.com/en/docs/claude-code/costs" target="_blank" rel="noopener">Anthropic docs</a></td></tr>
+        <tr><td>90th percentile dev</td><td><span class="num" data-pre="~" data-v="360000000">~360M</span></td><td>30 days</td><td><span class="num" data-pre="~" data-v="360" data-p="$">~$360</span></td><td><a href="https://docs.anthropic.com/en/docs/claude-code/costs" target="_blank" rel="noopener">Anthropic docs</a></td></tr>
+        <tr><td>Multi-agent workflows</td><td>variable</td><td>per day</td><td>$30–50/day</td><td><a href="https://www.reddit.com/r/ClaudeCode/" target="_blank" rel="noopener">r/ClaudeCode</a></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="callout"><strong>Key distinction:</strong> All dollar amounts are <em>estimated API-equivalent costs</em> calculated by applying Anthropic's published per-token pricing to locally logged token counts. Bryan uses the API directly (not a Max subscription). The ksred comparison — the closest publicly documented case — used a $200/month Max subscription. Bryan's estimated <span class="num" data-v="8323" data-p="$">$8.3K</span> represents what this volume of tokens costs at published API rates. Bryan's rate is approximately 8x faster token consumption.</div>
 </div>
 
-<!-- Model Breakdown + Cost Heatmap -->
-<div class="container">
-    <div class="chart-row">
-        <div>
-            <h2 class="section-title">Model Breakdown</h2>
-            <p class="section-sub">Usage by model</p>
-            <p style="font-size:13px;color:#64748b;margin-top:4px;margin-bottom:16px;">Opus for deep research, Sonnet for building, Haiku for speed</p>
-            <div class="chart-container">
-                <canvas id="model-chart" class="chart"></canvas>
-            </div>
-        </div>
-        <div>
-            <h2 class="section-title">Cost Heatmap</h2>
-            <p class="section-sub">Daily spend intensity</p>
-            <div class="chart-container">
-                <div class="heatmap" id="heatmap"></div>
-                <div class="heatmap-legend">
-                    <span>Less</span>
-                    <div class="cell" style="background:#1a1a2e"></div>
-                    <div class="cell" style="background:#16213e"></div>
-                    <div class="cell" style="background:#0f3460"></div>
-                    <div class="cell" style="background:#533483"></div>
-                    <div class="cell" style="background:#e94560"></div>
-                    <span>More</span>
-                </div>
-            </div>
-        </div>
-    </div>
-</div>
-
-<!-- Burn Rate Projection -->
-<div class="container">
-    <div class="section">
-        <h2 class="section-title">Burn Rate Projection</h2>
-        <p class="section-sub">At current pace, where is this heading?</p>
-        <p style="font-size:13px;color:#64748b;margin-top:4px;margin-bottom:16px;">At this rate, the projected annual spend exceeds $41,000</p>
-        <div class="stats-row" id="burn-rate-cards"></div>
-    </div>
-</div>
-
-<!-- Project Breakdown -->
-<div class="container">
-    <div class="section">
-        <h2 class="section-title">Project Breakdown</h2>
-        <p class="section-sub">Where the tokens actually went</p>
-        <p style="font-size:13px;color:#64748b;margin-top:4px;margin-bottom:16px;">Four simultaneous projects, zero institutional backing</p>
-        <div id="machine-toggle" style="display:none;margin-bottom:16px;">
-            <div style="display:inline-flex;background:var(--surface);border:1px solid var(--border);border-radius:8px;overflow:hidden;font-size:13px;">
-                <button class="machine-btn active" data-machine="combined" style="padding:8px 16px;border:none;cursor:pointer;background:var(--blue);color:white;font-weight:600;transition:all 0.2s;">Combined</button>
-            </div>
-        </div>
-        <div class="chart-container">
-            <canvas id="project-chart" class="chart"></canvas>
-        </div>
-    </div>
-</div>
-
-<!-- Monthly -->
-<div class="container">
-    <div class="section">
-        <h2 class="section-title">Monthly Totals</h2>
-        <p class="section-sub">Aggregated by month</p>
-        <div class="chart-container">
-            <canvas id="monthly-chart" class="chart"></canvas>
-        </div>
-    </div>
-</div>
-
-<!-- Token Flow -->
-<div class="container">
-    <div class="section">
-        <h2 class="section-title">Token Flow</h2>
-        <p class="section-sub">How tokens move through the system</p>
-        <div class="chart-container">
-            <canvas id="flow-chart" class="chart"></canvas>
-        </div>
-    </div>
-</div>
-
-<!-- Session Explorer -->
-<div class="container">
-    <div class="section">
-        <h2 class="section-title">Session Explorer</h2>
-        <p class="section-sub">All sessions ranked by cost</p>
-        <p style="font-size:13px;color:#64748b;margin-top:4px;margin-bottom:16px;">Every individual Claude session logged</p>
-        <div class="chart-container" style="overflow-x:auto;">
-            <table class="session-table" id="session-table">
-                <thead><tr><th>Project</th><th>Tokens</th><th>Cost</th><th>Models</th><th>Last Active</th></tr></thead>
-                <tbody></tbody>
-            </table>
-        </div>
-        <div id="session-pagination" style="display:flex;align-items:center;justify-content:center;gap:16px;margin-top:20px;">
-            <button id="prev-page" style="background:var(--elevated);border:1px solid var(--border);color:var(--text2);padding:8px 16px;border-radius:6px;cursor:pointer;font-size:12px;">&larr; Previous</button>
-            <span id="page-info" style="font-size:12px;color:var(--text3);"></span>
-            <button id="next-page" style="background:var(--elevated);border:1px solid var(--border);color:var(--text2);padding:8px 16px;border-radius:6px;cursor:pointer;font-size:12px;">Next &rarr;</button>
-        </div>
-    </div>
-</div>
-
-<!-- Comparison -->
-<div class="container">
-    <div class="section">
-        <h2 class="section-title">How This Compares</h2>
-        <p class="section-sub">Bryan's usage vs typical Claude Code users — sourced from public data</p>
-        <div class="chart-container" id="comparison"></div>
-    </div>
-</div>
-
-<!-- Sourced Comparison Table -->
-<div class="comparison-section" style="max-width:900px;margin:48px auto;padding:40px;">
-  <h2 style="font-family:'Syne',sans-serif;font-size:24px;color:#f5f0e8;margin-bottom:8px;">Where This Sits</h2>
-  <p style="font-size:13px;color:#64748b;margin-bottom:24px;">Among the most documented heavy Claude users publicly known.</p>
-
-  <table style="width:100%;border-collapse:collapse;font-size:13px;">
-    <thead>
-      <tr style="border-bottom:1px solid #1e2d40;">
-        <th style="text-align:left;padding:12px 8px;color:#64748b;font-weight:400;">User</th>
-        <th style="text-align:left;padding:12px 8px;color:#64748b;font-weight:400;">Tokens</th>
-        <th style="text-align:left;padding:12px 8px;color:#64748b;font-weight:400;">Period</th>
-        <th style="text-align:left;padding:12px 8px;color:#64748b;font-weight:400;">Cost</th>
-        <th style="text-align:left;padding:12px 8px;color:#64748b;font-weight:400;">Source</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr style="border-bottom:1px solid #1e2d40;background:rgba(37,99,235,0.08);">
-        <td style="padding:12px 8px;color:#60a5fa;font-weight:600;">Bryan Leonard</td>
-        <td style="padding:12px 8px;color:#f5f0e8;">11.7B</td>
-        <td style="padding:12px 8px;color:#f5f0e8;">45 days</td>
-        <td style="padding:12px 8px;color:#f5f0e8;">$8,323 est. API equivalent</td>
-        <td style="padding:12px 8px;"><a href="https://github.com/ryoppippi/ccusage" target="_blank" style="color:#60a5fa;font-size:11px;">ccusage data</a></td>
-      </tr>
-      <tr style="border-bottom:1px solid #1e2d40;">
-        <td style="padding:12px 8px;color:#94a3b8;">ksred (ksred.com)</td>
-        <td style="padding:12px 8px;color:#94a3b8;">10B</td>
-        <td style="padding:12px 8px;color:#94a3b8;">8 months</td>
-        <td style="padding:12px 8px;color:#94a3b8;">~$800 sub ($15K+ API equiv)</td>
-        <td style="padding:12px 8px;"><a href="https://ksred.com/claude-code-pricing-guide-which-plan-actually-saves-you-money" target="_blank" style="color:#60a5fa;font-size:11px;">ksred.com</a></td>
-      </tr>
-      <tr style="border-bottom:1px solid #1e2d40;">
-        <td style="padding:12px 8px;color:#94a3b8;">Average developer</td>
-        <td style="padding:12px 8px;color:#94a3b8;">~180M</td>
-        <td style="padding:12px 8px;color:#94a3b8;">30 days</td>
-        <td style="padding:12px 8px;color:#94a3b8;">~$180</td>
-        <td style="padding:12px 8px;"><a href="https://docs.anthropic.com/en/docs/claude-code/costs" target="_blank" style="color:#60a5fa;font-size:11px;">Anthropic docs</a></td>
-      </tr>
-      <tr style="border-bottom:1px solid #1e2d40;">
-        <td style="padding:12px 8px;color:#94a3b8;">90th percentile dev</td>
-        <td style="padding:12px 8px;color:#94a3b8;">~360M</td>
-        <td style="padding:12px 8px;color:#94a3b8;">30 days</td>
-        <td style="padding:12px 8px;color:#94a3b8;">~$360</td>
-        <td style="padding:12px 8px;"><a href="https://docs.anthropic.com/en/docs/claude-code/costs" target="_blank" style="color:#60a5fa;font-size:11px;">Anthropic docs</a></td>
-      </tr>
-      <tr style="border-bottom:1px solid #1e2d40;">
-        <td style="padding:12px 8px;color:#94a3b8;">Multi-agent workflows</td>
-        <td style="padding:12px 8px;color:#94a3b8;">variable</td>
-        <td style="padding:12px 8px;color:#94a3b8;">per day</td>
-        <td style="padding:12px 8px;color:#94a3b8;">$30–50/day</td>
-        <td style="padding:12px 8px;"><a href="https://www.reddit.com/r/ClaudeCode/" target="_blank" style="color:#60a5fa;font-size:11px;">r/ClaudeCode</a></td>
-      </tr>
-    </tbody>
-  </table>
-
-  <div style="margin-top:20px;padding:16px;background:rgba(200,168,75,0.08);border:1px solid rgba(200,168,75,0.2);border-radius:8px;font-size:12px;color:#c8a84b;line-height:1.7;">
-    <strong>Key distinction:</strong> All dollar amounts are <em>estimated API-equivalent costs</em> calculated by applying Anthropic's published per-token pricing to locally logged token counts. Bryan uses the API directly (not a Max subscription). The ksred comparison — the closest publicly documented case — used a $200/month Max subscription. Bryan's estimated $8,323 represents what this volume of tokens costs at published API rates. Bryan's rate is approximately 8x faster token consumption.
+<div class="paid container">
+  <h2 class="section-title t-green">What this paid for</h2>
+  <div class="paid-grid" style="margin-top:20px;">
+    <div class="paid-card" style="background:var(--blue)"><h3>EGC Research</h3><p>44+ research subjects · Live empirical study · Pearson r=0.311 · Peer-reviewable dataset on consciousness and expression</p></div>
+    <div class="paid-card" style="background:var(--yellow)"><h3>LOLM</h3><p>Custom language model · 10B-100B parameter target · Google TPU Research Cloud grant · Training infrastructure built from scratch</p></div>
+    <div class="paid-card" style="background:var(--green)"><h3>Codey</h3><p>AI coding intelligence platform · Live on Render · Stripe billing integrated · 9 specification documents</p></div>
+    <div class="paid-card" style="background:var(--pink)"><h3>NFET</h3><p>Traffic optimization system · Kuramoto oscillator modeling · Live AZ-511 data feed · Phoenix metro area</p></div>
   </div>
 </div>
 
-<!-- What This Paid For -->
-<div style="max-width:900px;margin:48px auto;padding:40px;">
-  <h2 style="font-family:'Syne',sans-serif;font-size:24px;color:#f5f0e8;margin-bottom:24px;">What This Paid For</h2>
-  <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;">
-    <div style="background:rgba(37,99,235,0.06);border:1px solid rgba(37,99,235,0.15);border-radius:10px;padding:20px;">
-      <div style="font-size:16px;font-weight:700;color:#60a5fa;margin-bottom:6px;">EGC Research</div>
-      <div style="font-size:12px;color:#94a3b8;line-height:1.6;">44+ research subjects · Live empirical study · Pearson r=0.311 · Peer-reviewable dataset on consciousness and expression</div>
-    </div>
-    <div style="background:rgba(200,168,75,0.06);border:1px solid rgba(200,168,75,0.15);border-radius:10px;padding:20px;">
-      <div style="font-size:16px;font-weight:700;color:#c8a84b;margin-bottom:6px;">LOLM</div>
-      <div style="font-size:12px;color:#94a3b8;line-height:1.6;">Custom language model · 10B-100B parameter target · Google TPU Research Cloud grant · Training infrastructure built from scratch</div>
-    </div>
-    <div style="background:rgba(16,185,129,0.06);border:1px solid rgba(16,185,129,0.15);border-radius:10px;padding:20px;">
-      <div style="font-size:16px;font-weight:700;color:#10b981;margin-bottom:6px;">Codey</div>
-      <div style="font-size:12px;color:#94a3b8;line-height:1.6;">AI coding intelligence platform · Live on Render · Stripe billing integrated · 9 specification documents</div>
-    </div>
-    <div style="background:rgba(6,182,212,0.06);border:1px solid rgba(6,182,212,0.15);border-radius:10px;padding:20px;">
-      <div style="font-size:16px;font-weight:700;color:#06b6d4;margin-bottom:6px;">NFET</div>
-      <div style="font-size:12px;color:#94a3b8;line-height:1.6;">Traffic optimization system · Kuramoto oscillator modeling · Live AZ-511 data feed · Phoenix metro area</div>
-    </div>
-  </div>
+<div class="meta"><strong>How this data is collected:</strong> Token counts exported via <a href="https://github.com/ryoppippi/ccusage" target="_blank" rel="noopener">ccusage</a>, an open-source CLI tool that reads Claude Code's local JSONL session logs from ~/.claude/. Token counts are read directly from session logs and are accurate. Dollar amounts are <em>estimates</em> calculated by applying <a href="https://docs.anthropic.com/en/docs/about-claude/models" target="_blank" rel="noopener">Anthropic's published per-token API pricing</a> to those token counts — they are not pulled from actual invoices. Over 95% of tokens are cache reads ($0.50/M for Opus), which makes the cost estimates approximate but directionally accurate.</div>
+<div class="sources"><strong>Sources:</strong>
+  <a href="https://ksred.com/claude-code-pricing-guide-which-plan-actually-saves-you-money" target="_blank" rel="noopener">ksred.com</a> ·
+  <a href="https://docs.anthropic.com/en/docs/claude-code/costs" target="_blank" rel="noopener">Anthropic docs</a> ·
+  <a href="https://usagebox.com/articles/api-usage-billing-claude-limits" target="_blank" rel="noopener">UsageBox</a> ·
+  <a href="https://www.reddit.com/r/ClaudeCode/" target="_blank" rel="noopener">r/ClaudeCode</a>
 </div>
 
-<footer>
-    <div class="container">
-        <p>Claude Code Usage Dashboard — <a href="https://theartofsound.github.io/portfolio/">Bryan Leonard</a> — <a href="https://github.com/TheArtOfSound">@TheArtOfSound</a></p>
-        <p style="margin-top:8px;"><a href="https://theartofsound.github.io/portfolio/">Portfolio</a> · <a href="https://theartofsound.github.io/portfolio/#work">All Projects</a> · Generated with <a href="https://github.com/ryoppippi/ccusage">ccusage</a> — Last updated: <span id="last-updated">—</span></p>
-    </div>
-</footer>
-
-<div style="max-width:800px;margin:64px auto 32px;padding:24px;border-top:1px solid #1e2d40;font-size:11px;color:#475569;line-height:1.8;">
-  <strong style="color:#64748b;">How this data is collected:</strong> Token counts exported via <a href="https://github.com/ryoppippi/ccusage" target="_blank" style="color:#60a5fa;">ccusage</a>, an open-source CLI tool that reads Claude Code's local JSONL session logs from ~/.claude/. Token counts are read directly from session logs and are accurate. Dollar amounts are <em>estimates</em> calculated by applying <a href="https://docs.anthropic.com/en/docs/about-claude/models" target="_blank" style="color:#60a5fa;">Anthropic's published per-token API pricing</a> to those token counts — they are not pulled from actual invoices. Over 95% of tokens are cache reads ($0.50/M for Opus), which makes the cost estimates approximate but directionally accurate.
-</div>
-<div style="max-width:800px;margin:0 auto 48px;font-size:10px;color:#334155;line-height:2;">
-  <strong>Sources:</strong>
-  <a href="https://ksred.com/claude-code-pricing-guide-which-plan-actually-saves-you-money" target="_blank" style="color:#475569;">ksred.com</a> ·
-  <a href="https://docs.anthropic.com/en/docs/claude-code/costs" target="_blank" style="color:#475569;">Anthropic docs</a> ·
-  <a href="https://usagebox.com/articles/api-usage-billing-claude-limits" target="_blank" style="color:#475569;">UsageBox</a> ·
-  <a href="https://www.reddit.com/r/ClaudeCode/" target="_blank" style="color:#475569;">r/ClaudeCode</a>
-</div>
+<footer><div class="container">
+  <p>Claude Code Usage Dashboard — <a href="https://theartofsound.github.io/portfolio/">Vraj Patel</a> — <a href="https://github.com/TheArtOfSound">@TheArtOfSound</a></p>
+  <p style="margin-top:8px;"><a href="https://theartofsound.github.io/portfolio/">Portfolio</a> · <a href="https://theartofsound.github.io/portfolio/#work">All projects</a> · Generated with <a href="https://github.com/ryoppippi/ccusage">ccusage</a> — Last updated: <span id="last-updated">—</span></p>
+</div></footer>
 
 <script>
-// ── Data Loading ──
-let DATA = null;
+// ── Number format (short 3.2B / full 3,200,000,000) ──
+var STORE_KEY = 'usage-dash-num-mode';
+var NUM_MODE = 'short';
+try { var saved = localStorage.getItem(STORE_KEY); if (saved === 'full' || saved === 'short') NUM_MODE = saved; } catch (e) {}
 
+var SUFFIXES = [[1e3, 'K'], [1e6, 'M'], [1e9, 'B'], [1e12, 'T']];
+function fmt(n, prefix, opts) {
+  prefix = prefix || ''; opts = opts || {};
+  n = Number(n) || 0;
+  var sign = n < 0 ? '-' : '', a = Math.abs(n);
+  if (NUM_MODE === 'full' || a < 1000) {
+    var fd = opts.decimals !== undefined ? opts.decimals : (a < 1000 && !Number.isInteger(a) ? 2 : 0);
+    return sign + prefix + a.toLocaleString('en-US', { maximumFractionDigits: fd });
+  }
+  var i = SUFFIXES.length - 1;
+  while (i > 0 && a < SUFFIXES[i][0]) i--;
+  var r = Math.round(a / SUFFIXES[i][0] * 10) / 10;
+  if (r >= 1000 && i < SUFFIXES.length - 1) { i++; r = Math.round(a / SUFFIXES[i][0] * 10) / 10; }
+  return sign + prefix + r.toFixed(1).replace(/\.0$/, '') + SUFFIXES[i][1];
+}
+function hydrateStatic() {
+  document.querySelectorAll('.num').forEach(function (el) {
+    el.textContent = (el.dataset.pre || '') + fmt(el.dataset.v, el.dataset.p || '') + (el.dataset.post || '');
+  });
+}
+function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+
+function setMode(mode) {
+  NUM_MODE = mode;
+  try { localStorage.setItem(STORE_KEY, mode); } catch (e) {}
+  document.body.dataset.mode = mode;
+  document.getElementById('num-switch').setAttribute('aria-checked', String(mode === 'full'));
+  document.querySelectorAll('.sw-label').forEach(function (l) { l.classList.toggle('on', l.dataset.set === mode); });
+  hydrateStatic();
+  if (DATA) renderAll(false);
+}
+document.getElementById('num-switch').addEventListener('click', function () { setMode(NUM_MODE === 'full' ? 'short' : 'full'); });
+document.querySelectorAll('.sw-label').forEach(function (l) { l.addEventListener('click', function () { setMode(l.dataset.set); }); });
+
+// ── Charts: shared theme ──
+var REDUCED = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+var FIRST_PAINT = true;
+var PALETTE = ['#5ca9ff', '#b8a2ff', '#5be49b', '#ffde59', '#ff90e8', '#ff9f43', '#ff5a4f', '#7dd3fc', '#bef264', '#fda4af', '#c4b5fd', '#fcd34d'];
+Chart.defaults.font.family = "'Space Grotesk', system-ui, sans-serif";
+Chart.defaults.font.weight = 500;
+Chart.defaults.color = '#000';
+Chart.defaults.plugins.tooltip.backgroundColor = '#000';
+Chart.defaults.plugins.tooltip.cornerRadius = 0;
+Chart.defaults.plugins.tooltip.padding = 10;
+Chart.defaults.plugins.tooltip.titleColor = '#fff';
+Chart.defaults.plugins.tooltip.bodyColor = '#fff';
+
+function mk(id, cfg) {
+  var el = document.getElementById(id);
+  var old = Chart.getChart(el);
+  if (old) old.destroy();
+  cfg.options = cfg.options || {};
+  cfg.options.responsive = true; cfg.options.maintainAspectRatio = false;
+  cfg.options.animation = (FIRST_PAINT && !REDUCED) ? { duration: 600 } : false;
+  return new Chart(el, cfg);
+}
+function ax(extra) {
+  var o = { ticks: { color: '#000' }, grid: { color: 'rgba(0,0,0,0.15)' }, border: { color: '#000', width: 2 } };
+  for (var k in (extra || {})) o[k] = extra[k];
+  return o;
+}
+var BAR = { borderColor: '#000', borderWidth: 2, borderRadius: 0 };
+
+// ── Data ──
+var DATA = null;
 async function loadData() {
-    const resp = await fetch('data/usage.json');
+  try {
+    var resp = await fetch('data/usage.json');
+    if (!resp.ok) throw new Error(resp.status);
     DATA = await resp.json();
-    renderAll();
+  } catch (e) {
+    document.getElementById('load-error').hidden = false;
+    return;
+  }
+  renderAll(true);
+  FIRST_PAINT = false;
 }
 
-function renderAll() {
-    renderHero();
-    renderStats();
-    renderBurnRate();
-    renderProjectChart();
-    renderDailyChart();
-    renderModelChart();
-    renderHeatmap();
-    renderMonthly();
-    renderTokenFlow();
-    renderSessions();
-    renderComparison();
-    document.getElementById('last-updated').textContent = DATA.generated_at?.split('T')[0] || 'Unknown';
+function renderAll(animate) {
+  renderHero(animate);
+  renderStats();
+  renderBurnRate();
+  renderProjectChart(currentMachineView);
+  renderDailyChart();
+  renderModelChart();
+  renderHeatmap();
+  renderMonthly();
+  renderTokenFlow();
+  renderSessionPage();
+  renderComparison();
+  document.getElementById('last-updated').textContent = (DATA.generated_at || '').split('T')[0] || 'Unknown';
 }
 
-// ── Animated Counter ──
-function animateCounter(el, target, prefix = '', suffix = '', duration = 2000) {
-    const start = performance.now();
-    const initial = 0;
-    function update(now) {
-        const elapsed = now - start;
-        const progress = Math.min(elapsed / duration, 1);
-        const eased = 1 - Math.pow(1 - progress, 3);
-        const current = Math.floor(initial + (target - initial) * eased);
-        el.textContent = prefix + current.toLocaleString() + suffix;
-        if (progress < 1) requestAnimationFrame(update);
-    }
-    requestAnimationFrame(update);
+// ── Counters ──
+function animateCounter(el, target, prefix, duration) {
+  var start = performance.now(), isInt = Number.isInteger(target);
+  duration = duration || 1800;
+  (function tick(now) {
+    var p = Math.min((now - start) / duration, 1), e = 1 - Math.pow(1 - p, 3);
+    var cur = target * e; if (isInt) cur = Math.floor(cur);
+    el.textContent = fmt(cur, prefix);
+    if (p < 1) requestAnimationFrame(tick);
+  })(start);
 }
 
-// ── Hero ──
-function renderHero() {
-    const t = DATA.totals;
-    animateCounter(document.getElementById('hero-title'), t.tokens);
-    animateCounter(document.getElementById('total-tokens'), t.tokens);
-    animateCounter(document.getElementById('total-cost'), t.cost, '$');
-    animateCounter(document.getElementById('total-sessions'), t.sessions);
-    animateCounter(document.getElementById('total-days'), t.days_active);
-    document.getElementById('hero-multiple').textContent = (t.usage_multiple || 32) + 'x';
-
-    // Data sources indicator
-    const sources = DATA.sources || {};
-    const sourceNames = Object.keys(sources);
-    if (sourceNames.length > 0) {
-        const parts = sourceNames.map(function(name) {
-            var src = sources[name];
-            var syncDate = src.synced_at ? new Date(src.synced_at).toLocaleDateString('en-US', { month: 'short', day: 'numeric' }) : '?';
-            return name + ' (synced ' + syncDate + ')';
-        });
-        document.getElementById('data-sources').innerHTML =
-            '<span style="color:#475569;">Data sources:</span> ' + parts.join(' &middot; ');
-    }
+function renderHero(animate) {
+  var t = DATA.totals;
+  [['hero-title', t.tokens, ''], ['total-tokens', t.tokens, ''], ['total-cost', t.cost, '$'], ['total-sessions', t.sessions, ''], ['total-days', t.days_active, '']].forEach(function (x) {
+    var el = document.getElementById(x[0]);
+    if (animate && !REDUCED) animateCounter(el, x[1], x[2]); else el.textContent = fmt(x[1], x[2]);
+  });
+  document.getElementById('hero-multiple').textContent = (t.usage_multiple || 32) + 'x';
+  var src = DATA.sources || {};
+  var parts = Object.keys(src).map(function (name) {
+    var d = src[name].synced_at ? new Date(src[name].synced_at).toLocaleDateString('en-US', { month: 'short', day: 'numeric' }) : '?';
+    return name + ' (synced ' + d + ')';
+  });
+  document.getElementById('data-sources').textContent = parts.length ? 'Data sources: ' + parts.join(' · ') : '';
 }
 
-// ── Burn Rate ──
-function renderBurnRate() {
-    const t = DATA.totals;
-    const cards = [
-        { icon: '&#128293;', value: '$' + (t.avg_daily_cost || 0).toLocaleString(), label: 'Per Day', color: 'var(--gold)' },
-        { icon: '&#128200;', value: '$' + (t.monthly_projection || 0).toLocaleString(), label: 'Monthly Projection', color: 'var(--red)' },
-        { icon: '&#128640;', value: '$' + (t.annual_projection || 0).toLocaleString(), label: 'Annual Projection', color: '#c8a84b', fontSize: '36px', subtitle: 'Projected annual compute spend at current rate' },
-        { icon: '&#9889;', value: (t.usage_multiple || 0) + 'x', label: 'vs Max Plan ($200/mo)', color: 'var(--purple)' },
-    ];
-    document.getElementById('burn-rate-cards').innerHTML = cards.map(c => `
-        <div class="stat-card">
-            <div class="icon">${c.icon}</div>
-            <div class="value" style="color:${c.color};${c.fontSize ? 'font-size:'+c.fontSize : ''}">${c.value}</div>
-            <div class="label">${c.label}</div>
-            ${c.subtitle ? '<div style="font-size:11px;color:#64748b;margin-top:6px;">'+c.subtitle+'</div>' : ''}
-        </div>
-    `).join('');
+function cardHTML(c) {
+  return '<div class="stat-card"><div class="icon">' + c.icon + '</div><div class="value">' + c.value + '</div><div class="label">' + c.label + '</div>' + (c.sub ? '<div class="sub">' + c.sub + '</div>' : '') + '</div>';
 }
-
-// ── Project Chart (with machine toggle) ──
-var projectChart = null;
-var currentMachineView = 'combined';
-
-function getProjectData(machineFilter) {
-    if (machineFilter === 'combined' || !DATA.projects_by_machine) {
-        return DATA.projects || {};
-    }
-    return DATA.projects_by_machine[machineFilter] || {};
-}
-
-function renderProjectChart(machineFilter) {
-    machineFilter = machineFilter || 'combined';
-    currentMachineView = machineFilter;
-
-    var projects = getProjectData(machineFilter);
-    var sorted = Object.entries(projects)
-        .filter(function(entry) { return entry[1].cost > 1; })
-        .sort(function(a, b) { return b[1].cost - a[1].cost; });
-    var colors = ['#3b82f6','#8b5cf6','#f59e0b','#22c55e','#ef4444','#ec4899','#06b6d4','#84cc16','#f97316','#6366f1','#14b8a6','#a855f7','#eab308','#64748b','#fb7185','#38bdf8'];
-
-    // Destroy existing chart if re-rendering
-    if (projectChart) {
-        projectChart.destroy();
-    }
-
-    projectChart = new Chart(document.getElementById('project-chart'), {
-        type: 'bar',
-        data: {
-            labels: sorted.map(function(entry) { return entry[0]; }),
-            datasets: [{
-                label: 'Cost ($)',
-                data: sorted.map(function(entry) { return entry[1].cost; }),
-                backgroundColor: sorted.map(function(_, i) { return colors[i % colors.length]; }),
-                borderRadius: 4,
-            }]
-        },
-        options: {
-            indexAxis: 'y', responsive: true, maintainAspectRatio: false,
-            plugins: {
-                legend: { display: false },
-                tooltip: { callbacks: {
-                    label: function(ctx) {
-                        var d = sorted[ctx.dataIndex][1];
-                        var tokens = d.tokens > 1e9
-                            ? (d.tokens / 1e9).toFixed(2) + 'B'
-                            : (d.tokens / 1e6).toFixed(0) + 'M';
-                        return '$' + ctx.raw.toFixed(2) + '  ·  ' + tokens + ' tokens  ·  ' + d.sessions + ' sessions';
-                    }
-                }}
-            },
-            scales: {
-                x: { ticks: { color: '#a0a0a0', callback: function(v) { return '$' + v; } }, grid: { color: '#1a1a1a' } },
-                y: { ticks: { color: '#a0a0a0', font: { size: 12 } }, grid: { display: false } },
-            }
-        }
-    });
-
-    // Build machine toggle buttons if multi-machine data exists
-    var byMachine = DATA.projects_by_machine || {};
-    var machineNames = Object.keys(byMachine);
-    if (machineNames.length > 1) {
-        var toggleContainer = document.getElementById('machine-toggle');
-        toggleContainer.style.display = 'block';
-        var btnWrap = toggleContainer.querySelector('div');
-        // Only rebuild buttons if they haven't been built yet
-        if (btnWrap.children.length <= 1) {
-            machineNames.forEach(function(name) {
-                var btn = document.createElement('button');
-                btn.className = 'machine-btn';
-                btn.dataset.machine = name;
-                btn.textContent = name;
-                btnWrap.appendChild(btn);
-            });
-        }
-        // Update active state
-        var buttons = btnWrap.querySelectorAll('.machine-btn');
-        buttons.forEach(function(btn) {
-            btn.classList.toggle('active', btn.dataset.machine === machineFilter);
-            btn.onclick = function() { renderProjectChart(btn.dataset.machine); };
-        });
-    }
-}
-
-// ── Stats Cards ──
 function renderStats() {
-    const t = DATA.totals;
-    const cards = [
-        { icon: '&#9889;', value: '$' + t.avg_daily_cost?.toLocaleString(), label: 'Avg Daily Cost', color: 'var(--gold)' },
-        { icon: '&#128200;', value: t.peak_day || '—', label: 'Peak Day', color: 'var(--red)' },
-        { icon: '&#128176;', value: '$' + (t.peak_day_cost || 0).toLocaleString(), label: 'Peak Day Cost', color: 'var(--red)' },
-        { icon: '&#129302;', value: Object.keys(t.model_totals || {}).length, label: 'Models Used', color: 'var(--purple)' },
-        { icon: '&#128202;', value: (t.tokens_per_dollar || 0).toLocaleString(), label: 'Tokens per Dollar', color: 'var(--blue)' },
-        { icon: '&#127919;', value: ((t.tokens || 0) / 1e9).toFixed(1) + 'B', label: 'Total Tokens', color: 'var(--blue)' },
-    ];
-    const container = document.getElementById('stats-cards');
-    container.innerHTML = cards.map(c => `
-        <div class="stat-card">
-            <div class="icon">${c.icon}</div>
-            <div class="value" style="color:${c.color}">${c.value}</div>
-            <div class="label">${c.label}</div>
-        </div>
-    `).join('');
+  var t = DATA.totals;
+  document.getElementById('stats-cards').innerHTML = [
+    { icon: '&#9889;', value: fmt(t.avg_daily_cost, '$'), label: 'Avg daily cost' },
+    { icon: '&#128200;', value: esc(t.peak_day || '—'), label: 'Peak day' },
+    { icon: '&#128176;', value: fmt(t.peak_day_cost, '$'), label: 'Peak day cost' },
+    { icon: '&#129302;', value: Object.keys(t.model_totals || {}).length, label: 'Models used' },
+    { icon: '&#128202;', value: fmt(t.tokens_per_dollar), label: 'Tokens per dollar' },
+    { icon: '&#127919;', value: fmt(t.tokens), label: 'Total tokens' }
+  ].map(cardHTML).join('');
+}
+function renderBurnRate() {
+  var t = DATA.totals;
+  document.getElementById('burn-rate-cards').innerHTML = [
+    { icon: '&#128293;', value: fmt(t.avg_daily_cost, '$'), label: 'Per day' },
+    { icon: '&#128200;', value: fmt(t.monthly_projection, '$'), label: 'Monthly projection' },
+    { icon: '&#128640;', value: fmt(t.annual_projection, '$'), label: 'Annual projection', sub: 'Projected annual compute spend at current rate' },
+    { icon: '&#9889;', value: (t.usage_multiple || 0) + 'x', label: 'vs Max plan ($200/mo)' }
+  ].map(cardHTML).join('');
 }
 
-// ── Daily Chart ──
-function renderDailyChart() {
-    const daily = DATA.daily || [];
-    new Chart(document.getElementById('daily-chart'), {
-        type: 'bar',
-        data: {
-            labels: daily.map(d => d.date),
-            datasets: [
-                { label: 'Cost ($)', data: daily.map(d => d.totalCost), backgroundColor: 'rgba(245,158,11,0.6)', yAxisID: 'y' },
-                { label: 'Tokens (M)', data: daily.map(d => d.totalTokens / 1e6), backgroundColor: 'rgba(59,130,246,0.3)', yAxisID: 'y1' },
-            ]
-        },
-        options: {
-            responsive: true, maintainAspectRatio: false,
-            plugins: { legend: { labels: { color: '#a0a0a0' } } },
-            scales: {
-                x: { ticks: { color: '#555', maxRotation: 45 }, grid: { color: '#1a1a1a' } },
-                y: { position: 'left', ticks: { color: '#f59e0b', callback: v => '$' + v }, grid: { color: '#1a1a1a' } },
-                y1: { position: 'right', ticks: { color: '#3b82f6', callback: v => v + 'M' }, grid: { display: false } },
-            }
-        }
-    });
-}
-
-// ── Model Chart ──
-function renderModelChart() {
-    const models = DATA.totals?.model_totals || {};
-    const names = Object.keys(models);
-    const colors = ['#3b82f6', '#8b5cf6', '#22c55e', '#f59e0b'];
-    new Chart(document.getElementById('model-chart'), {
-        type: 'doughnut',
-        data: {
-            labels: names.map(n => n.replace('claude-', '').replace('-20251001', '')),
-            datasets: [{ data: names.map(n => models[n].cost), backgroundColor: colors }]
-        },
-        options: {
-            responsive: true, maintainAspectRatio: false,
-            plugins: {
-                legend: { position: 'bottom', labels: { color: '#a0a0a0', padding: 16 } },
-                tooltip: { callbacks: { label: ctx => ctx.label + ': $' + ctx.raw.toFixed(2) } }
-            }
-        }
-    });
-}
-
-// ── Heatmap ──
-function renderHeatmap() {
-    const daily = DATA.daily || [];
-    const maxCost = Math.max(...daily.map(d => d.totalCost));
-    const heatmap = document.getElementById('heatmap');
-    const colors = ['#0a0a0a', '#1a1a2e', '#16213e', '#0f3460', '#533483', '#e94560'];
-
-    daily.forEach(d => {
-        const intensity = d.totalCost / maxCost;
-        const colorIdx = Math.min(Math.floor(intensity * colors.length), colors.length - 1);
-        const cell = document.createElement('div');
-        cell.className = 'heatmap-cell';
-        cell.style.background = colors[colorIdx];
-        cell.dataset.tooltip = d.date + ': $' + d.totalCost.toFixed(0);
-        heatmap.appendChild(cell);
-    });
-}
-
-// ── Monthly Chart ──
-function renderMonthly() {
-    const monthly = DATA.monthly || [];
-    new Chart(document.getElementById('monthly-chart'), {
-        type: 'bar',
-        data: {
-            labels: monthly.map(m => m.month),
-            datasets: [
-                { label: 'Cost ($)', data: monthly.map(m => m.totalCost), backgroundColor: 'rgba(139,92,246,0.7)' },
-            ]
-        },
-        options: {
-            responsive: true, maintainAspectRatio: false,
-            plugins: { legend: { labels: { color: '#a0a0a0' } } },
-            scales: {
-                x: { ticks: { color: '#a0a0a0' }, grid: { color: '#1a1a1a' } },
-                y: { ticks: { color: '#a0a0a0', callback: v => '$' + v }, grid: { color: '#1a1a1a' } },
-            }
-        }
-    });
-}
-
-// ── Token Flow ──
-function renderTokenFlow() {
-    const daily = DATA.daily || [];
-    let input = 0, output = 0, cacheCreate = 0, cacheRead = 0;
-    daily.forEach(d => {
-        input += d.inputTokens || 0;
-        output += d.outputTokens || 0;
-        cacheCreate += d.cacheCreationTokens || 0;
-        cacheRead += d.cacheReadTokens || 0;
-    });
-    new Chart(document.getElementById('flow-chart'), {
-        type: 'bar',
-        data: {
-            labels: ['Input', 'Output', 'Cache Create', 'Cache Read'],
-            datasets: [{
-                label: 'Tokens',
-                data: [input, output, cacheCreate, cacheRead],
-                backgroundColor: ['#3b82f6', '#22c55e', '#8b5cf6', '#f59e0b'],
-            }]
-        },
-        options: {
-            indexAxis: 'y', responsive: true, maintainAspectRatio: false,
-            plugins: { legend: { display: false } },
-            scales: {
-                x: { ticks: { color: '#a0a0a0', callback: v => (v/1e9).toFixed(1) + 'B' }, grid: { color: '#1a1a1a' } },
-                y: { ticks: { color: '#a0a0a0' }, grid: { display: false } },
-            }
-        }
-    });
-}
-
-// ── Sessions Table (paginated) ──
-var SESSION_PAGE = 0;
-var SESSIONS_PER_PAGE = 15;
-var SORTED_SESSIONS = [];
-
-function renderSessions() {
-    SORTED_SESSIONS = (DATA.sessions || []).sort(function(a, b) { return b.totalCost - a.totalCost; });
-    var hasMachines = Object.keys(DATA.sources || {}).length > 1;
-    var thead = document.querySelector('#session-table thead tr');
-
-    // Add Machine column header if multi-machine
-    if (hasMachines && !document.getElementById('th-machine')) {
-        var th = document.createElement('th');
-        th.id = 'th-machine';
-        th.textContent = 'Machine';
-        thead.insertBefore(th, thead.children[1]);
+// ── Project chart (machine toggle) ──
+var currentMachineView = 'combined';
+function renderProjectChart(view) {
+  view = view || 'combined'; currentMachineView = view;
+  var projects = (view === 'combined' || !DATA.projects_by_machine) ? (DATA.projects || {}) : (DATA.projects_by_machine[view] || {});
+  var sorted = Object.entries(projects).filter(function (e) { return e[1].cost > 1; }).sort(function (a, b) { return b[1].cost - a[1].cost; });
+  mk('project-chart', {
+    type: 'bar',
+    data: { labels: sorted.map(function (e) { return e[0]; }), datasets: [Object.assign({ label: 'Cost ($)', data: sorted.map(function (e) { return e[1].cost; }), backgroundColor: sorted.map(function (_, i) { return PALETTE[i % PALETTE.length]; }) }, BAR)] },
+    options: {
+      indexAxis: 'y',
+      plugins: { legend: { display: false }, tooltip: { callbacks: { label: function (c) { var d = sorted[c.dataIndex][1]; return fmt(c.raw, '$', { decimals: 2 }) + '  ·  ' + fmt(d.tokens) + ' tokens  ·  ' + d.sessions + ' sessions'; } } } },
+      scales: { x: ax({ ticks: { color: '#000', callback: function (v) { return fmt(v, '$'); } } }), y: ax({ grid: { display: false } }) }
     }
-
-    renderSessionPage();
-
-    // Pagination controls
-    document.getElementById('prev-page').addEventListener('click', function() {
-        if (SESSION_PAGE > 0) { SESSION_PAGE--; renderSessionPage(); }
+  });
+  var byMachine = DATA.projects_by_machine || {}, names = Object.keys(byMachine);
+  if (names.length > 1) {
+    var box = document.getElementById('machine-toggle'), wrap = box.querySelector('.seg');
+    box.style.display = 'block';
+    if (wrap.children.length <= 1) names.forEach(function (n) {
+      var b = document.createElement('button'); b.className = 'machine-btn'; b.dataset.machine = n; b.textContent = n; wrap.appendChild(b);
     });
-    document.getElementById('next-page').addEventListener('click', function() {
-        var maxPage = Math.ceil(SORTED_SESSIONS.length / SESSIONS_PER_PAGE) - 1;
-        if (SESSION_PAGE < maxPage) { SESSION_PAGE++; renderSessionPage(); }
+    wrap.querySelectorAll('.machine-btn').forEach(function (b) {
+      b.classList.toggle('active', b.dataset.machine === view);
+      b.onclick = function () { renderProjectChart(b.dataset.machine); };
     });
+  }
 }
 
+function renderDailyChart() {
+  var daily = DATA.daily || [];
+  mk('daily-chart', {
+    type: 'bar',
+    data: { labels: daily.map(function (d) { return d.date; }), datasets: [
+      Object.assign({ label: 'Cost ($)', data: daily.map(function (d) { return d.totalCost; }), backgroundColor: '#ffde59', yAxisID: 'y' }, BAR, { borderWidth: 1 }),
+      Object.assign({ label: 'Tokens', data: daily.map(function (d) { return d.totalTokens; }), backgroundColor: '#5ca9ff', yAxisID: 'y1' }, BAR, { borderWidth: 1 })
+    ] },
+    options: {
+      plugins: { legend: { labels: { boxWidth: 16, boxHeight: 16 } }, tooltip: { callbacks: { label: function (c) { return c.dataset.label + ': ' + (c.dataset.yAxisID === 'y' ? fmt(c.raw, '$', { decimals: 2 }) : fmt(c.raw)); } } } },
+      scales: {
+        x: ax({ ticks: { color: '#000', maxRotation: 45 } }),
+        y: ax({ position: 'left', ticks: { color: '#000', callback: function (v) { return fmt(v, '$'); } } }),
+        y1: ax({ position: 'right', grid: { display: false }, ticks: { color: '#000', callback: function (v) { return fmt(v); } } })
+      }
+    }
+  });
+}
+
+function renderModelChart() {
+  var models = (DATA.totals || {}).model_totals || {}, names = Object.keys(models);
+  mk('model-chart', {
+    type: 'doughnut',
+    data: { labels: names.map(function (n) { return n.replace(/^claude-/, '').replace(/-\d{8}$/, ''); }), datasets: [{ data: names.map(function (n) { return models[n].cost; }), backgroundColor: PALETTE, borderColor: '#000', borderWidth: 3 }] },
+    options: { plugins: { legend: { position: 'bottom', labels: { padding: 16, boxWidth: 16, boxHeight: 16 } }, tooltip: { callbacks: { label: function (c) { return c.label + ': ' + fmt(c.raw, '$', { decimals: 2 }); } } } } }
+  });
+}
+
+function renderHeatmap() {
+  var daily = DATA.daily || [], el = document.getElementById('heatmap');
+  var colors = ['#ffffff', '#fff3b0', '#ffde59', '#ff9f43', '#ff5a4f'];
+  var max = Math.max.apply(null, daily.map(function (d) { return d.totalCost; })) || 1;
+  el.innerHTML = '';
+  daily.forEach(function (d) {
+    var c = document.createElement('div');
+    c.className = 'heatmap-cell';
+    c.style.background = colors[Math.min(Math.floor(d.totalCost / max * colors.length), colors.length - 1)];
+    c.dataset.tooltip = d.date + ': ' + fmt(d.totalCost, '$');
+    el.appendChild(c);
+  });
+}
+
+function renderMonthly() {
+  var m = DATA.monthly || [];
+  mk('monthly-chart', {
+    type: 'bar',
+    data: { labels: m.map(function (x) { return x.month; }), datasets: [Object.assign({ label: 'Cost ($)', data: m.map(function (x) { return x.totalCost; }), backgroundColor: '#b8a2ff' }, BAR)] },
+    options: {
+      plugins: { legend: { labels: { boxWidth: 16, boxHeight: 16 } }, tooltip: { callbacks: { label: function (c) { return fmt(c.raw, '$', { decimals: 2 }); } } } },
+      scales: { x: ax(), y: ax({ ticks: { color: '#000', callback: function (v) { return fmt(v, '$'); } } }) }
+    }
+  });
+}
+
+function renderTokenFlow() {
+  var s = [0, 0, 0, 0];
+  (DATA.daily || []).forEach(function (d) { s[0] += d.inputTokens || 0; s[1] += d.outputTokens || 0; s[2] += d.cacheCreationTokens || 0; s[3] += d.cacheReadTokens || 0; });
+  mk('flow-chart', {
+    type: 'bar',
+    data: { labels: ['Input', 'Output', 'Cache create', 'Cache read'], datasets: [Object.assign({ label: 'Tokens', data: s, backgroundColor: ['#5ca9ff', '#5be49b', '#b8a2ff', '#ffde59'] }, BAR)] },
+    options: {
+      indexAxis: 'y',
+      plugins: { legend: { display: false }, tooltip: { callbacks: { label: function (c) { return fmt(c.raw) + ' tokens'; } } } },
+      scales: { x: ax({ ticks: { color: '#000', maxTicksLimit: 5, callback: function (v) { return fmt(v); } } }), y: ax({ grid: { display: false } }) }
+    }
+  });
+}
+
+// ── Sessions (paginated; listeners bound once) ──
+var SESSION_PAGE = 0, PER_PAGE = 15;
+function sortedSessions() { return (DATA.sessions || []).slice().sort(function (a, b) { return b.totalCost - a.totalCost; }); }
 function renderSessionPage() {
-    var hasMachines = Object.keys(DATA.sources || {}).length > 1;
-    var tbody = document.querySelector('#session-table tbody');
-    var start = SESSION_PAGE * SESSIONS_PER_PAGE;
-    var end = Math.min(start + SESSIONS_PER_PAGE, SORTED_SESSIONS.length);
-    var page = SORTED_SESSIONS.slice(start, end);
-    var totalPages = Math.ceil(SORTED_SESSIONS.length / SESSIONS_PER_PAGE);
-
-    tbody.innerHTML = page.map(function(s) {
-        var cost = s.totalCost || 0;
-        var badge = cost > 500 ? 'cost-high' : cost > 50 ? 'cost-med' : 'cost-low';
-        var name = s.project || s.projectPath || (s.sessionId || '').substring(0, 20) + '...';
-        var machineCol = hasMachines
-            ? '<td style="font-size:11px;color:var(--text2);">' + (s._machine || '?') + '</td>'
-            : '';
-        return '<tr>' +
-            '<td style="font-family:monospace;font-size:12px;">' + name + '</td>' +
-            machineCol +
-            '<td>' + (s.totalTokens || 0).toLocaleString() + '</td>' +
-            '<td><span class="cost-badge ' + badge + '">$' + cost.toFixed(2) + '</span></td>' +
-            '<td style="font-size:11px;color:var(--text3);">' + (s.modelsUsed || []).join(', ').replace(/claude-/g, '').replace(/-20251001/g, '') + '</td>' +
-            '<td style="font-size:11px;color:var(--text3);">' + ((s.lastActivity || '').split('T')[0]) + '</td>' +
-        '</tr>';
-    }).join('');
-
-    // Update pagination info
-    document.getElementById('page-info').textContent = 'Page ' + (SESSION_PAGE + 1) + ' of ' + totalPages + ' (' + SORTED_SESSIONS.length + ' sessions)';
-    document.getElementById('prev-page').disabled = SESSION_PAGE === 0;
-    document.getElementById('next-page').disabled = SESSION_PAGE >= totalPages - 1;
-    document.getElementById('prev-page').style.opacity = SESSION_PAGE === 0 ? '0.4' : '1';
-    document.getElementById('next-page').style.opacity = SESSION_PAGE >= totalPages - 1 ? '0.4' : '1';
+  var all = sortedSessions(), hasM = Object.keys(DATA.sources || {}).length > 1;
+  var head = document.querySelector('#session-table thead tr');
+  if (hasM && !document.getElementById('th-machine')) {
+    var th = document.createElement('th'); th.id = 'th-machine'; th.textContent = 'Machine'; head.insertBefore(th, head.children[1]);
+  }
+  var pages = Math.max(1, Math.ceil(all.length / PER_PAGE));
+  SESSION_PAGE = Math.min(SESSION_PAGE, pages - 1);
+  document.querySelector('#session-table tbody').innerHTML = all.slice(SESSION_PAGE * PER_PAGE, (SESSION_PAGE + 1) * PER_PAGE).map(function (s) {
+    var cost = s.totalCost || 0, badge = cost > 500 ? 'cost-high' : cost > 50 ? 'cost-med' : 'cost-low';
+    var name = s.project || s.projectPath || (s.sessionId || '').substring(0, 20) + '...';
+    return '<tr><td>' + esc(name) + '</td>' + (hasM ? '<td>' + esc(s._machine || '?') + '</td>' : '') +
+      '<td>' + fmt(s.totalTokens) + '</td><td><span class="cost-badge ' + badge + '">' + fmt(cost, '$', { decimals: 2 }) + '</span></td>' +
+      '<td>' + esc((s.modelsUsed || []).join(', ').replace(/claude-/g, '').replace(/-\d{8}/g, '')) + '</td>' +
+      '<td>' + esc((s.lastActivity || '').split('T')[0]) + '</td></tr>';
+  }).join('');
+  document.getElementById('page-info').textContent = 'Page ' + (SESSION_PAGE + 1) + ' of ' + pages + ' (' + all.length + ' sessions)';
+  document.getElementById('prev-page').disabled = SESSION_PAGE === 0;
+  document.getElementById('next-page').disabled = SESSION_PAGE >= pages - 1;
 }
+document.getElementById('prev-page').addEventListener('click', function () { if (SESSION_PAGE > 0) { SESSION_PAGE--; renderSessionPage(); } });
+document.getElementById('next-page').addEventListener('click', function () { SESSION_PAGE++; renderSessionPage(); });
 
 // ── Comparison ──
 function renderComparison() {
-    const t = DATA.totals || {};
-    const cost = t.cost || 0;
-    const days = t.days_active || 33;
-    const maxPlanForPeriod = Math.round((days / 30) * 200);
-    const multiple = t.usage_multiple || Math.round(cost / maxPlanForPeriod);
-    const container = document.getElementById('comparison');
-
-    // Header with the headline number
-    const headline = document.createElement('div');
-    headline.style.cssText = 'text-align:center;margin-bottom:32px;padding:24px;background:var(--surface);border:1px solid var(--border);border-radius:12px;';
-    headline.innerHTML = `
-        <div style="font-size:14px;color:var(--text3);margin-bottom:8px;">Claude Max plan cost for ${days} days</div>
-        <div style="font-size:36px;font-weight:800;color:var(--text2);">$${maxPlanForPeriod.toLocaleString()}</div>
-        <div style="font-size:14px;color:var(--text3);margin:12px 0 8px;">Bryan's estimated API-equivalent cost</div>
-        <div style="font-size:48px;font-weight:800;color:var(--red);">$${cost.toLocaleString()}</div>
-        <div style="margin-top:12px;font-size:24px;font-weight:700;color:var(--gold);">${multiple}x the Max plan</div>
-        <div style="margin-top:8px;font-size:13px;color:var(--text3);">Estimated top 0.1% of all Claude users by token consumption</div>
-    `;
-    container.appendChild(headline);
-
-    const items = [
-        { label: 'Free Tier', value: 0, max: cost, color: 'var(--green)' },
-        { label: 'Pro ($20/mo)', value: Math.round((days/30)*20), max: cost, color: 'var(--blue)' },
-        { label: 'Max ($200/mo)', value: maxPlanForPeriod, max: cost, color: 'var(--purple)' },
-        { label: 'Bryan Leonard', value: cost, max: cost, color: 'var(--red)' },
-    ];
-
-    container.innerHTML = items.map(item => {
-        const pct = Math.min(100, (item.value / item.max) * 100);
-        return `<div class="compare-bar">
-            <div class="compare-label">${item.label}</div>
-            <div class="compare-track">
-                <div class="compare-fill" style="width:${pct}%;background:${item.color};">
-                    ${pct > 10 ? '$' + item.value.toLocaleString() : ''}
-                </div>
-            </div>
-            <div class="compare-value">$${item.value.toLocaleString()}</div>
-        </div>`;
+  var t = DATA.totals || {}, cost = t.cost || 0, days = t.days_active || 33;
+  var maxPlan = Math.round(days / 30 * 200), multiple = t.usage_multiple || Math.round(cost / maxPlan);
+  var items = [
+    { label: 'Free tier', value: 0, color: 'var(--green)' },
+    { label: 'Pro ($20/mo)', value: Math.round(days / 30 * 20), color: 'var(--blue)' },
+    { label: 'Max ($200/mo)', value: maxPlan, color: 'var(--lilac)' },
+    { label: 'Vraj Patel', value: cost, color: 'var(--red)' }
+  ];
+  document.getElementById('comparison').innerHTML =
+    '<div class="compare-head"><div>Claude Max plan cost for ' + days + ' days</div><div class="big">' + fmt(maxPlan, '$') + '</div>' +
+    '<div style="margin-top:12px;">Bryan\'s estimated API-equivalent cost</div><div class="big">' + fmt(cost, '$') + '</div>' +
+    '<div style="margin-top:12px;font-size:24px;font-weight:700;">' + multiple + 'x the Max plan</div>' +
+    '<div style="margin-top:8px;font-size:14px;">Estimated top 0.1% of all Claude users by token consumption</div></div>' +
+    items.map(function (it) {
+      var pct = cost ? Math.min(100, it.value / cost * 100) : 0;
+      return '<div class="compare-bar"><div class="compare-label">' + it.label + '</div><div class="compare-track"><div class="compare-fill" style="width:' + pct + '%;background:' + it.color + ';' + (pct ? '' : 'border-right:0;') + '">' + (pct > 14 ? fmt(it.value, '$') : '') + '</div></div><div class="compare-value">' + fmt(it.value, '$') + '</div></div>';
     }).join('');
 }
 
-// ── 3D Particle Globe ──
+// ── Particle globe ──
 function initGlobe() {
-    const canvas = document.getElementById('globe-canvas');
-    const scene = new THREE.Scene();
-    const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
-    const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
-    renderer.setSize(window.innerWidth, window.innerHeight);
+  if (typeof THREE === 'undefined') return;
+  try {
+    var canvas = document.getElementById('globe-canvas'), host = canvas.parentElement;
+    var scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(75, 1, 0.1, 1000);
+    var renderer = new THREE.WebGLRenderer({ canvas: canvas, alpha: true, antialias: true });
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-
-    // Particles
-    const count = 5000;
-    const positions = new Float32Array(count * 3);
-    const colors = new Float32Array(count * 3);
-    const palette = [
-        [0.23, 0.51, 0.96], // blue (input)
-        [0.13, 0.77, 0.37], // green (output)
-        [0.55, 0.36, 0.96], // purple (cache create)
-        [0.96, 0.62, 0.04], // gold (cache read)
-    ];
-
-    for (let i = 0; i < count; i++) {
-        const theta = Math.random() * Math.PI * 2;
-        const phi = Math.acos(2 * Math.random() - 1);
-        const r = 3 + Math.random() * 0.5;
-        positions[i * 3] = r * Math.sin(phi) * Math.cos(theta);
-        positions[i * 3 + 1] = r * Math.sin(phi) * Math.sin(theta);
-        positions[i * 3 + 2] = r * Math.cos(phi);
-        const c = palette[Math.floor(Math.random() * palette.length)];
-        colors[i * 3] = c[0];
-        colors[i * 3 + 1] = c[1];
-        colors[i * 3 + 2] = c[2];
+    function size() { var w = host.clientWidth, h = host.clientHeight; renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix(); }
+    size(); window.addEventListener('resize', size);
+    var count = 3500, pos = new Float32Array(count * 3), col = new Float32Array(count * 3);
+    var pal = [[0, 0, 0], [0.2, 0.5, 1], [1, 0.3, 0.8], [1, 0.55, 0.1]];
+    for (var i = 0; i < count; i++) {
+      var th = Math.random() * Math.PI * 2, ph = Math.acos(2 * Math.random() - 1), r = 3 + Math.random() * 0.5, c = pal[i % pal.length];
+      pos[i * 3] = r * Math.sin(ph) * Math.cos(th); pos[i * 3 + 1] = r * Math.sin(ph) * Math.sin(th); pos[i * 3 + 2] = r * Math.cos(ph);
+      col[i * 3] = c[0]; col[i * 3 + 1] = c[1]; col[i * 3 + 2] = c[2];
     }
-
-    const geometry = new THREE.BufferGeometry();
-    geometry.setAttribute('position', new THREE.BufferAttribute(positions, 3));
-    geometry.setAttribute('color', new THREE.BufferAttribute(colors, 3));
-
-    const material = new THREE.PointsMaterial({
-        size: 0.03, vertexColors: true, transparent: true, opacity: 0.8,
-        blending: THREE.AdditiveBlending, depthWrite: false,
-    });
-    const particles = new THREE.Points(geometry, material);
-    scene.add(particles);
-
-    camera.position.z = 6;
-
-    function animate() {
-        requestAnimationFrame(animate);
-        particles.rotation.y += 0.001;
-        particles.rotation.x += 0.0003;
-        renderer.render(scene, camera);
-    }
-    animate();
-
-    window.addEventListener('resize', () => {
-        camera.aspect = window.innerWidth / window.innerHeight;
-        camera.updateProjectionMatrix();
-        renderer.setSize(window.innerWidth, window.innerHeight);
-    });
+    var geo = new THREE.BufferGeometry();
+    geo.setAttribute('position', new THREE.BufferAttribute(pos, 3)); geo.setAttribute('color', new THREE.BufferAttribute(col, 3));
+    var pts = new THREE.Points(geo, new THREE.PointsMaterial({ size: 0.06, vertexColors: true, depthWrite: false }));
+    scene.add(pts); camera.position.z = 6;
+    (function loop() { if (!REDUCED) { pts.rotation.y += 0.001; pts.rotation.x += 0.0003; } renderer.render(scene, camera); if (!REDUCED) requestAnimationFrame(loop); })();
+  } catch (e) { /* WebGL unavailable: hero still works without the globe */ }
 }
 
 // ── Init ──
+document.body.dataset.mode = NUM_MODE;
+document.getElementById('num-switch').setAttribute('aria-checked', String(NUM_MODE === 'full'));
+document.querySelectorAll('.sw-label').forEach(function (l) { l.classList.toggle('on', l.dataset.set === NUM_MODE); });
+hydrateStatic();
 initGlobe();
-if (document.readyState === 'complete' || document.readyState === 'interactive') {
-    loadData();
-} else {
-    window.addEventListener('DOMContentLoaded', loadData);
-}
-// Fallback: if counters haven't fired after 3s (e.g. hero already in viewport), retry
-setTimeout(() => {
-    if (document.getElementById('total-tokens').textContent === '—' && DATA) {
-        renderHero();
-    }
-}, 3000);
+loadData();
 </script>
 </body>
 </html>
