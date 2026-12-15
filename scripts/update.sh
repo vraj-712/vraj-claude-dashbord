@@ -6,7 +6,7 @@
 #   bash scripts/update.sh --machine2 data/m2           # merge with second machine
 #   bash scripts/update.sh --machine2 /path/to/exports  # absolute path
 set -e
-
+export PATH="/home/vrajpatel/.nvm/versions/node/v22.22.2/bin:$PATH"
 # Parse args — pass everything through to merge.py
 MERGE_ARGS=""
 while [[ $# -gt 0 ]]; do
