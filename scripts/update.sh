@@ -7,8 +7,6 @@
 #   bash scripts/update.sh --machine2 /path/to/exports  # absolute path
 set -e
 
-cd "$(dirname "$0")/.."
-
 # Parse args — pass everything through to merge.py
 MERGE_ARGS=""
 while [[ $# -gt 0 ]]; do
