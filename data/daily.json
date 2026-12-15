@@ -1118,9 +1118,9 @@
     },
     {
       "agent": "all",
-      "cacheCreationTokens": 961438,
-      "cacheReadTokens": 21751083,
-      "inputTokens": 468,
+      "cacheCreationTokens": 1150222,
+      "cacheReadTokens": 23734601,
+      "inputTokens": 550,
       "metadata": {
         "agents": [
           "claude"
@@ -1128,40 +1128,40 @@
       },
       "modelBreakdowns": [
         {
-          "cacheCreation1hTokens": 441135,
-          "cacheCreationTokens": 441135,
-          "cacheReadTokens": 5979749,
-          "cost": 5.2914778,
-          "inputTokens": 142,
+          "cacheCreation1hTokens": 472258,
+          "cacheCreationTokens": 472258,
+          "cacheReadTokens": 7046897,
+          "cost": 5.9931714,
+          "inputTokens": 172,
           "modelName": "claude-opus-5-5",
-          "outputTokens": 28294
+          "outputTokens": 40252
         },
         {
           "cacheCreation1hTokens": 520303,
-          "cacheCreationTokens": 520303,
-          "cacheReadTokens": 15771334,
-          "cost": 4.305577400000001,
-          "inputTokens": 326,
+          "cacheCreationTokens": 677964,
+          "cacheReadTokens": 16687704,
+          "cost": 4.9361409000000025,
+          "inputTokens": 378,
           "modelName": "claude-sonnet-5-5",
-          "outputTokens": 64658
+          "outputTokens": 79125
         }
       ],
       "modelsUsed": [
         "claude-opus-5-5",
         "claude-sonnet-5-5"
       ],
-      "outputTokens": 92952,
+      "outputTokens": 119377,
       "period": "2026-12-15",
-      "totalCost": 9.597055199999993,
-      "totalTokens": 22805941
+      "totalCost": 10.929312300000003,
+      "totalTokens": 25004750
     }
   ],
   "totals": {
-    "cacheCreationTokens": 212842586,
-    "cacheReadTokens": 8086673221,
-    "inputTokens": 137219,
-    "outputTokens": 45883229,
-    "totalCost": 2833.7317578500056,
-    "totalTokens": 8345536255
+    "cacheCreationTokens": 213031370,
+    "cacheReadTokens": 8088656739,
+    "inputTokens": 137301,
+    "outputTokens": 45909654,
+    "totalCost": 2835.0640149500055,
+    "totalTokens": 8347735064
   }
 }
