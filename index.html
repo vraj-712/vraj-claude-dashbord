@@ -126,6 +126,7 @@ footer { padding: 20px 24px; text-align: center; background: var(--ink); color: 
   <div class="nav-links">
     <a href="#overview">Overview</a>
     <a href="#usage">Usage</a>
+    <a href="#mix">Mix</a>
     <a href="#projects">Projects</a>
     <a href="#sessions">Sessions</a>
   </div>
@@ -160,6 +161,11 @@ footer { padding: 20px 24px; text-align: center; background: var(--ink); color: 
     <div class="panel-body"><canvas id="daily-chart" class="chart"></canvas></div>
   </section>
 
+  <section class="panel" id="mix">
+    <div class="panel-head h-green"><h2>Daily token mix</h2><p>Each day's share of input, output, cache write, and cache read</p></div>
+    <div class="panel-body"><canvas id="mix-chart" class="chart"></canvas></div>
+  </section>
+
   <div class="grid-2">
     <section class="panel">
       <div class="panel-head h-lilac"><h2>Model breakdown</h2><p>Cost by model</p></div>
@@ -182,6 +188,14 @@ footer { padding: 20px 24px; text-align: center; background: var(--ink); color: 
         <span>More</span></div>
       </div>
     </section>
+    <section class="panel">
+      <div class="panel-head h-blue"><h2>Agent breakdown</h2><p>Cost by coding agent from the session export</p></div>
+      <div class="panel-body"><canvas id="agent-chart" class="chart"></canvas></div>
+    </section>
+    <section class="panel">
+      <div class="panel-head h-lilac"><h2>Cache write TTL</h2><p>5-minute writes versus 1-hour writes. 1-hour writes are already inside the cache-write total.</p></div>
+      <div class="panel-body"><canvas id="cache-ttl-chart" class="chart"></canvas></div>
+    </section>
   </div>
 
   <h2 class="group-title" id="projects">Projects</h2>
@@ -203,7 +217,7 @@ footer { padding: 20px 24px; text-align: center; background: var(--ink); color: 
     <div class="panel-head h-lilac"><h2>Session explorer</h2><p>All sessions ranked by cost</p></div>
     <div class="table-wrap">
       <table id="session-table">
-        <thead><tr><th>Project</th><th>Tokens</th><th>Cost</th><th>Models</th><th>Last active</th></tr></thead>
+        <thead><tr><th>Project</th><th>Agent</th><th>Input</th><th>Output</th><th>Cache write</th><th>Cache 1h</th><th>Cache read</th><th>Tokens</th><th>Cost</th><th>Models</th><th>Last active</th></tr></thead>
         <tbody></tbody>
       </table>
     </div>
@@ -240,6 +254,20 @@ function fmt(n, prefix, opts) {
 }
 function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
 function dayKey(d) { return d.period || d.date || ''; }
+function activityStamp(s) { return (s && (s.lastActivity || (s.metadata && s.metadata.lastActivity))) || ''; }
+function activityLabel(iso) {
+  if (!iso) return '—';
+  var d = new Date(iso);
+  if (isNaN(d.getTime())) return String(iso).split('T')[0];
+  return d.toLocaleString('en-US', { month: 'short', day: 'numeric', year: 'numeric', hour: 'numeric', minute: '2-digit' });
+}
+function cache1h(row) {
+  if (row && row.cacheCreation1hTokens) return row.cacheCreation1hTokens;
+  var n = 0;
+  ((row && row.modelBreakdowns) || []).forEach(function (mb) { n += mb.cacheCreation1hTokens || 0; });
+  return n;
+}
+function shortModels(list) { return (list || []).join(', ').replace(/claude-/g, '').replace(/-\d{8}/g, ''); }
 
 function setMode(mode) {
   NUM_MODE = mode;
@@ -300,10 +328,13 @@ function renderAll(animate) {
   renderOverview(animate);
   renderStats();
   renderDailyChart();
+  renderDailyMix();
   renderModelChart();
   renderTokenFlow();
   renderMonthly();
   renderHeatmap();
+  renderAgentChart();
+  renderCacheTtl();
   renderProjectChart(currentMachineView);
   renderComparison();
   renderSessionPage();
@@ -343,7 +374,11 @@ function renderStats() {
     ['Monthly projection', fmt(t.monthly_projection, '$')],
     ['Annual projection', fmt(t.annual_projection, '$')],
     ['Usage vs Max plan ($200/mo)', (t.usage_multiple || 0) + 'x'],
-    ['Models used', Object.keys(t.model_totals || {}).length]
+    ['Models used', Object.keys(t.model_totals || {}).length],
+    ['Last activity', esc(activityLabel(t.last_activity))],
+    ['Cache hit rate', (t.cache_hit_rate || 0) + '%'],
+    ['5-minute cache writes', fmt((t.token_types || {}).cache_create_5m)],
+    ['1-hour cache writes', fmt((t.token_types || {}).cache_create_1h)]
   ];
   document.getElementById('stats-cards').innerHTML = cards.map(function (c) {
     return '<div class="kpi"><div class="label">' + c[0] + '</div><div class="value">' + c[1] + '</div></div>';
@@ -367,6 +402,49 @@ function renderDailyChart() {
         y1: ax({ position: 'right', grid: { display: false }, ticks: { color: '#000', callback: function (v) { return fmt(v); } } })
       }
     }
+  });
+}
+function renderDailyMix() {
+  var daily = DATA.daily || [];
+  function pct(d, key) {
+    var total = (d.inputTokens || 0) + (d.outputTokens || 0) + (d.cacheCreationTokens || 0) + (d.cacheReadTokens || 0);
+    return total ? (d[key] || 0) / total * 100 : 0;
+  }
+  mk('mix-chart', {
+    type: 'bar',
+    data: { labels: daily.map(dayKey), datasets: [
+      Object.assign({ label: 'Input', data: daily.map(function (d) { return pct(d, 'inputTokens'); }), backgroundColor: '#5ca9ff' }, BAR),
+      Object.assign({ label: 'Output', data: daily.map(function (d) { return pct(d, 'outputTokens'); }), backgroundColor: '#5be49b' }, BAR),
+      Object.assign({ label: 'Cache write', data: daily.map(function (d) { return pct(d, 'cacheCreationTokens'); }), backgroundColor: '#b8a2ff' }, BAR),
+      Object.assign({ label: 'Cache read', data: daily.map(function (d) { return pct(d, 'cacheReadTokens'); }), backgroundColor: '#ffde59' }, BAR)
+    ] },
+    options: {
+      plugins: { legend: LEGEND, tooltip: { callbacks: { label: function (c) { return c.dataset.label + ': ' + Number(c.raw).toFixed(1) + '%'; } } } },
+      scales: {
+        x: ax({ stacked: true, ticks: { color: '#000', maxRotation: 45 } }),
+        y: ax({ stacked: true, max: 100, ticks: { color: '#000', callback: function (v) { return v + '%'; } } })
+      }
+    }
+  });
+}
+function renderAgentChart() {
+  var agents = (DATA.totals || {}).agents || {}, names = Object.keys(agents);
+  mk('agent-chart', {
+    type: 'bar',
+    data: { labels: names, datasets: [Object.assign({ label: 'Cost ($)', data: names.map(function (n) { return agents[n].cost; }), backgroundColor: names.map(function (_, i) { return PALETTE[i % PALETTE.length]; }) }, BAR)] },
+    options: {
+      plugins: { legend: { display: false }, tooltip: { callbacks: { label: function (c) { var d = agents[names[c.dataIndex]]; return fmt(c.raw, '$', { decimals: 2 }) + '  ·  ' + d.sessions + ' sessions  ·  ' + fmt(d.tokens) + ' tokens'; } } } },
+      scales: { x: ax(), y: ax({ ticks: { color: '#000', callback: function (v) { return fmt(v, '$'); } } }) }
+    }
+  });
+}
+function renderCacheTtl() {
+  var types = (DATA.totals || {}).token_types || {};
+  var values = [types.cache_create_5m || 0, types.cache_create_1h || 0];
+  mk('cache-ttl-chart', {
+    type: 'doughnut',
+    data: { labels: ['5-minute writes', '1-hour writes'], datasets: [{ data: values, backgroundColor: ['#b8a2ff', '#ff9f43'], borderColor: '#000', borderWidth: 3 }] },
+    options: { plugins: { legend: { position: 'bottom', labels: { padding: 14, boxWidth: 16, boxHeight: 16 } }, tooltip: { callbacks: { label: function (c) { return c.label + ': ' + fmt(c.raw) + ' tokens'; } } } } }
   });
 }
 function renderModelChart() {
@@ -475,10 +553,17 @@ function renderSessionPage() {
   document.querySelector('#session-table tbody').innerHTML = all.slice(SESSION_PAGE * PER_PAGE, (SESSION_PAGE + 1) * PER_PAGE).map(function (s) {
     var cost = s.totalCost || 0, badge = cost > 500 ? 'cost-high' : cost > 50 ? 'cost-med' : 'cost-low';
     var name = s.project || s.projectPath || (s.sessionId || '').substring(0, 20) + '...';
+    var active = activityStamp(s);
     return '<tr><td>' + esc(name) + '</td>' + (hasM ? '<td>' + esc(s._machine || '?') + '</td>' : '') +
+      '<td>' + esc(s.agent || '—') + '</td>' +
+      '<td class="num-cell">' + fmt(s.inputTokens) + '</td>' +
+      '<td class="num-cell">' + fmt(s.outputTokens) + '</td>' +
+      '<td class="num-cell">' + fmt(s.cacheCreationTokens) + '</td>' +
+      '<td class="num-cell">' + fmt(cache1h(s)) + '</td>' +
+      '<td class="num-cell">' + fmt(s.cacheReadTokens) + '</td>' +
       '<td class="num-cell">' + fmt(s.totalTokens) + '</td><td><span class="cost-badge ' + badge + '">' + fmt(cost, '$', { decimals: 2 }) + '</span></td>' +
-      '<td>' + esc((s.modelsUsed || []).join(', ').replace(/claude-/g, '').replace(/-\d{8}/g, '')) + '</td>' +
-      '<td class="num-cell">' + esc((s.lastActivity || '').split('T')[0]) + '</td></tr>';
+      '<td>' + esc(shortModels(s.modelsUsed)) + '</td>' +
+      '<td class="num-cell" title="' + esc(active) + '">' + esc(activityLabel(active)) + '</td></tr>';
   }).join('');
   document.getElementById('page-info').textContent = 'Page ' + (SESSION_PAGE + 1) + ' of ' + pages + ' (' + all.length + ' sessions)';
   document.getElementById('prev-page').disabled = SESSION_PAGE === 0;

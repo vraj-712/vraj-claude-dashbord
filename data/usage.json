@@ -1,8 +1,8 @@
 {
-  "generated_at": "2026-12-16T06:20:06.679327Z",
+  "generated_at": "2026-12-16T06:27:01.686740Z",
   "sources": {
     "Vraj (Company's PC)": {
-      "synced_at": "2026-12-16T06:20:06.654632Z",
+      "synced_at": "2026-12-16T06:27:01.663736Z",
       "sessions": 50,
       "daily_records": 34
     }
@@ -44,6 +44,8 @@
       "period": "2026-07-13",
       "totalCost": 0.15149450000000003,
       "totalTokens": 80489,
+      "date": "2026-07-13",
+      "cacheCreation1hTokens": 0,
       "_machines": [
         "Vraj (Company's PC)"
       ]
@@ -76,6 +78,8 @@
       "period": "2026-10-22",
       "totalCost": 0.4881778000000001,
       "totalTokens": 636315,
+      "date": "2026-10-22",
+      "cacheCreation1hTokens": 0,
       "_machines": [
         "Vraj (Company's PC)"
       ]
@@ -108,6 +112,8 @@
       "period": "2026-10-26",
       "totalCost": 0.16748179999999996,
       "totalTokens": 68625,
+      "date": "2026-10-26",
+      "cacheCreation1hTokens": 19086,
       "_machines": [
         "Vraj (Company's PC)"
       ]
@@ -140,6 +146,8 @@
       "period": "2026-10-27",
       "totalCost": 0.34063379999999993,
       "totalTokens": 291725,
+      "date": "2026-10-27",
+      "cacheCreation1hTokens": 34528,
       "_machines": [
         "Vraj (Company's PC)"
       ]
@@ -172,6 +180,8 @@
       "period": "2026-10-28",
       "totalCost": 0.6525969999999999,
       "totalTokens": 214329,
+      "date": "2026-10-28",
+      "cacheCreation1hTokens": 76895,
       "_machines": [
         "Vraj (Company's PC)"
       ]
@@ -204,6 +214,8 @@
       "period": "2026-10-29",
       "totalCost": 0.36101619999999995,
       "totalTokens": 114502,
+      "date": "2026-10-29",
+      "cacheCreation1hTokens": 42704,
       "_machines": [
         "Vraj (Company's PC)"
       ]
@@ -236,6 +248,8 @@
       "period": "2026-10-30",
       "totalCost": 0.736132,
       "totalTokens": 237918,
+      "date": "2026-10-30",
+      "cacheCreation1hTokens": 87048,
       "_machines": [
         "Vraj (Company's PC)"
       ]
@@ -268,6 +282,8 @@
       "period": "2026-11-02",
       "totalCost": 1.3218694,
       "totalTokens": 513709,
+      "date": "2026-11-02",
+      "cacheCreation1hTokens": 150838,
       "_machines": [
         "Vraj (Company's PC)"
       ]
@@ -300,6 +316,8 @@
       "period": "2026-11-03",
       "totalCost": 0.9050552,
       "totalTokens": 402768,
+      "date": "2026-11-03",
+      "cacheCreation1hTokens": 104012,
       "_machines": [
         "Vraj (Company's PC)"
       ]
@@ -332,6 +350,8 @@
       "period": "2026-11-04",
       "totalCost": 1.9651442,
       "totalTokens": 587538,
+      "date": "2026-11-04",
+      "cacheCreation1hTokens": 234381,
       "_machines": [
         "Vraj (Company's PC)"
       ]
@@ -364,6 +384,8 @@
       "period": "2026-11-05",
       "totalCost": 1.182809,
       "totalTokens": 655037,
+      "date": "2026-11-05",
+      "cacheCreation1hTokens": 132222,
       "_machines": [
         "Vraj (Company's PC)"
       ]
@@ -396,6 +418,8 @@
       "period": "2026-11-06",
       "totalCost": 3.5581658,
       "totalTokens": 6693851,
+      "date": "2026-11-06",
+      "cacheCreation1hTokens": 193023,
       "_machines": [
         "Vraj (Company's PC)"
       ]
@@ -438,6 +462,8 @@
       "period": "2026-11-16",
       "totalCost": 20.422029400000003,
       "totalTokens": 50712871,
+      "date": "2026-11-16",
+      "cacheCreation1hTokens": 674216,
       "_machines": [
         "Vraj (Company's PC)"
       ]
@@ -480,6 +506,8 @@
       "period": "2026-11-18",
       "totalCost": 27.983191999999974,
       "totalTokens": 82595317,
+      "date": "2026-11-18",
+      "cacheCreation1hTokens": 638005,
       "_machines": [
         "Vraj (Company's PC)"
       ]
@@ -522,6 +550,8 @@
       "period": "2026-11-19",
       "totalCost": 19.166728499999994,
       "totalTokens": 43561869,
+      "date": "2026-11-19",
+      "cacheCreation1hTokens": 741102,
       "_machines": [
         "Vraj (Company's PC)"
       ]
@@ -564,6 +594,8 @@
       "period": "2026-11-20",
       "totalCost": 37.688824700000005,
       "totalTokens": 116144211,
+      "date": "2026-11-20",
+      "cacheCreation1hTokens": 1356302,
       "_machines": [
         "Vraj (Company's PC)"
       ]
@@ -606,6 +638,8 @@
       "period": "2026-11-24",
       "totalCost": 7.6450853999999975,
       "totalTokens": 36491198,
+      "date": "2026-11-24",
+      "cacheCreation1hTokens": 504358,
       "_machines": [
         "Vraj (Company's PC)"
       ]
@@ -648,6 +682,8 @@
       "period": "2026-11-25",
       "totalCost": 12.086653099999998,
       "totalTokens": 61220659,
+      "date": "2026-11-25",
+      "cacheCreation1hTokens": 996059,
       "_machines": [
         "Vraj (Company's PC)"
       ]
@@ -690,6 +726,8 @@
       "period": "2026-11-26",
       "totalCost": 12.149466699999996,
       "totalTokens": 44571617,
+      "date": "2026-11-26",
+      "cacheCreation1hTokens": 1165431,
       "_machines": [
         "Vraj (Company's PC)"
       ]
@@ -732,6 +770,8 @@
       "period": "2026-11-27",
       "totalCost": 9.9624732,
       "totalTokens": 30918876,
+      "date": "2026-11-27",
+      "cacheCreation1hTokens": 1052234,
       "_machines": [
         "Vraj (Company's PC)"
       ]
@@ -774,6 +814,8 @@
       "period": "2026-11-30",
       "totalCost": 4.0471935,
       "totalTokens": 3867525,
+      "date": "2026-11-30",
+      "cacheCreation1hTokens": 453536,
       "_machines": [
         "Vraj (Company's PC)"
       ]
@@ -816,6 +858,8 @@
       "period": "2026-12-01",
       "totalCost": 2.1839483,
       "totalTokens": 1190316,
+      "date": "2026-12-01",
+      "cacheCreation1hTokens": 304800,
       "_machines": [
         "Vraj (Company's PC)"
       ]
@@ -858,6 +902,8 @@
       "period": "2026-12-02",
       "totalCost": 33.02819290000002,
       "totalTokens": 56000462,
+      "date": "2026-12-02",
+      "cacheCreation1hTokens": 709197,
       "_machines": [
         "Vraj (Company's PC)"
       ]
@@ -900,6 +946,8 @@
       "period": "2026-12-03",
       "totalCost": 31.307289600000004,
       "totalTokens": 56713908,
+      "date": "2026-12-03",
+      "cacheCreation1hTokens": 1272064,
       "_machines": [
         "Vraj (Company's PC)"
       ]
@@ -942,6 +990,8 @@
       "period": "2026-12-04",
       "totalCost": 182.06974890000015,
       "totalTokens": 681378932,
+      "date": "2026-12-04",
+      "cacheCreation1hTokens": 3830797,
       "_machines": [
         "Vraj (Company's PC)"
       ]
@@ -984,6 +1034,8 @@
       "period": "2026-12-07",
       "totalCost": 169.27062719999984,
       "totalTokens": 868855952,
+      "date": "2026-12-07",
+      "cacheCreation1hTokens": 1502214,
       "_machines": [
         "Vraj (Company's PC)"
       ]
@@ -1016,6 +1068,8 @@
       "period": "2026-12-08",
       "totalCost": 344.5049188000008,
       "totalTokens": 1442433784,
+      "date": "2026-12-08",
+      "cacheCreation1hTokens": 1621641,
       "_machines": [
         "Vraj (Company's PC)"
       ]
@@ -1058,6 +1112,8 @@
       "period": "2026-12-09",
       "totalCost": 295.1107067000019,
       "totalTokens": 883945404,
+      "date": "2026-12-09",
+      "cacheCreation1hTokens": 1865186,
       "_machines": [
         "Vraj (Company's PC)"
       ]
@@ -1110,6 +1166,8 @@
       "period": "2026-12-10",
       "totalCost": 784.3060256500027,
       "totalTokens": 1739731316,
+      "date": "2026-12-10",
+      "cacheCreation1hTokens": 1909965,
       "_machines": [
         "Vraj (Company's PC)"
       ]
@@ -1142,6 +1200,8 @@
       "period": "2026-12-11",
       "totalCost": 624.9626052000008,
       "totalTokens": 1720360604,
+      "date": "2026-12-11",
+      "cacheCreation1hTokens": 3607031,
       "_machines": [
         "Vraj (Company's PC)"
       ]
@@ -1174,6 +1234,8 @@
       "period": "2026-12-12",
       "totalCost": 20.41169340000001,
       "totalTokens": 38441204,
+      "date": "2026-12-12",
+      "cacheCreation1hTokens": 644399,
       "_machines": [
         "Vraj (Company's PC)"
       ]
@@ -1216,6 +1278,8 @@
       "period": "2026-12-14",
       "totalCost": 173.99672279999976,
       "totalTokens": 353097483,
+      "date": "2026-12-14",
+      "cacheCreation1hTokens": 2049260,
       "_machines": [
         "Vraj (Company's PC)"
       ]
@@ -1258,15 +1322,17 @@
       "period": "2026-12-15",
       "totalCost": 106.17392450000003,
       "totalTokens": 258634174,
+      "date": "2026-12-15",
+      "cacheCreation1hTokens": 3379949,
       "_machines": [
         "Vraj (Company's PC)"
       ]
     },
     {
       "agent": "all",
-      "cacheCreationTokens": 4697723,
-      "cacheReadTokens": 117253521,
-      "inputTokens": 2632,
+      "cacheCreationTokens": 4834502,
+      "cacheReadTokens": 118762451,
+      "inputTokens": 2666,
       "metadata": {
         "agents": [
           "claude"
@@ -1274,13 +1340,13 @@
       },
       "modelBreakdowns": [
         {
-          "cacheCreation1hTokens": 2019240,
-          "cacheCreationTokens": 2019240,
-          "cacheReadTokens": 45565287,
-          "cost": 31.397633400000014,
-          "inputTokens": 994,
+          "cacheCreation1hTokens": 2156019,
+          "cacheCreationTokens": 2156019,
+          "cacheReadTokens": 47074217,
+          "cost": 33.061027400000015,
+          "inputTokens": 1028,
           "modelName": "claude-opus-5-5",
-          "outputTokens": 306334
+          "outputTokens": 319696
         },
         {
           "cacheCreation1hTokens": 0,
@@ -1296,10 +1362,12 @@
         "claude-opus-5-5",
         "claude-sonnet-5-5"
       ],
-      "outputTokens": 793150,
+      "outputTokens": 806512,
       "period": "2026-12-16",
-      "totalCost": 50.13410030000003,
-      "totalTokens": 122747026,
+      "totalCost": 51.79749430000002,
+      "totalTokens": 124406131,
+      "date": "2026-12-16",
+      "cacheCreation1hTokens": 2156019,
       "_machines": [
         "Vraj (Company's PC)"
       ]
@@ -1342,6 +1410,9 @@
       "period": "ee340cc3-b360-4602-8e46-513ea63bd709",
       "totalCost": 841.9117762500023,
       "totalTokens": 2030249387,
+      "sessionId": "ee340cc3-b360-4602-8e46-513ea63bd709",
+      "lastActivity": "2026-12-11T07:04:04.794Z",
+      "cacheCreation1hTokens": 3535258,
       "_machine": "Vraj (Company's PC)",
       "project": "Evident Rnd"
     },
@@ -1381,6 +1452,9 @@
       "period": "05499772-8549-4d2b-9595-151bb3d9566d",
       "totalCost": 603.9488431999946,
       "totalTokens": 1701997374,
+      "sessionId": "05499772-8549-4d2b-9595-151bb3d9566d",
+      "lastActivity": "2026-12-10T03:00:37.118Z",
+      "cacheCreation1hTokens": 2240599,
       "_machine": "Vraj (Company's PC)",
       "project": "Evident Rnd"
     },
@@ -1420,6 +1494,9 @@
       "period": "ebb5a57c-592c-463d-8443-55a6a35449cf",
       "totalCost": 507.8671638000004,
       "totalTokens": 2288592889,
+      "sessionId": "ebb5a57c-592c-463d-8443-55a6a35449cf",
+      "lastActivity": "2026-12-08T06:44:46.861Z",
+      "cacheCreation1hTokens": 5710676,
       "_machine": "Vraj (Company's PC)",
       "project": "Evident Rnd"
     },
@@ -1449,6 +1526,9 @@
       "period": "00d7b0e1-d13f-4bec-8b13-610d2c9224c9",
       "totalCost": 412.94556859999943,
       "totalTokens": 1123645848,
+      "sessionId": "00d7b0e1-d13f-4bec-8b13-610d2c9224c9",
+      "lastActivity": "2026-12-14T04:23:04.907Z",
+      "cacheCreation1hTokens": 2762462,
       "_machine": "Vraj (Company's PC)",
       "project": "Evident Rnd"
     },
@@ -1488,26 +1568,29 @@
       "period": "c9f2adc5-227c-4524-82a3-40dce1317a13",
       "totalCost": 177.82424789999976,
       "totalTokens": 369821158,
+      "sessionId": "c9f2adc5-227c-4524-82a3-40dce1317a13",
+      "lastActivity": "2026-12-16T06:18:23.866Z",
+      "cacheCreation1hTokens": 1695774,
       "_machine": "Vraj (Company's PC)",
       "project": "Evident Rnd"
     },
     {
       "agent": "claude",
-      "cacheCreationTokens": 13073589,
-      "cacheReadTokens": 312537431,
-      "inputTokens": 6956,
+      "cacheCreationTokens": 13210368,
+      "cacheReadTokens": 314046361,
+      "inputTokens": 6990,
       "metadata": {
-        "lastActivity": "2026-12-16T06:18:37.167Z"
+        "lastActivity": "2026-12-16T06:25:20.211Z"
       },
       "modelBreakdowns": [
         {
-          "cacheCreation1hTokens": 4180215,
-          "cacheCreationTokens": 4879572,
-          "cacheReadTokens": 152214134,
-          "cost": 86.24623979999991,
-          "inputTokens": 2902,
+          "cacheCreation1hTokens": 4316994,
+          "cacheCreationTokens": 5016351,
+          "cacheReadTokens": 153723064,
+          "cost": 87.90963379999992,
+          "inputTokens": 2936,
           "modelName": "claude-opus-5-5",
-          "outputTokens": 942665
+          "outputTokens": 956027
         },
         {
           "cacheCreation1hTokens": 0,
@@ -1523,10 +1606,13 @@
         "claude-opus-5-5",
         "claude-sonnet-5-5"
       ],
-      "outputTokens": 2331697,
+      "outputTokens": 2345059,
       "period": "33f6f7b2-0430-4658-8264-8b0e849d4dd9",
-      "totalCost": 136.6620399999998,
-      "totalTokens": 327949673,
+      "totalCost": 138.32543399999986,
+      "totalTokens": 329608778,
+      "sessionId": "33f6f7b2-0430-4658-8264-8b0e849d4dd9",
+      "lastActivity": "2026-12-16T06:25:20.211Z",
+      "cacheCreation1hTokens": 4316994,
       "_machine": "Vraj (Company's PC)",
       "project": "Evident Rnd"
     },
@@ -1556,6 +1642,9 @@
       "period": "ca420852-3880-4f26-8294-24b28884aeca",
       "totalCost": 61.656228200000086,
       "totalTokens": 224652434,
+      "sessionId": "ca420852-3880-4f26-8294-24b28884aeca",
+      "lastActivity": "2026-12-08T11:07:15.653Z",
+      "cacheCreation1hTokens": 261789,
       "_machine": "Vraj (Company's PC)",
       "project": "Evident Rnd"
     },
@@ -1595,6 +1684,9 @@
       "period": "9f26e4f1-c581-4072-a57a-955674937a17",
       "totalCost": 44.29470610000001,
       "totalTokens": 133233053,
+      "sessionId": "9f26e4f1-c581-4072-a57a-955674937a17",
+      "lastActivity": "2026-11-20T10:45:34.296Z",
+      "cacheCreation1hTokens": 1182475,
       "_machine": "Vraj (Company's PC)",
       "project": "Pivotal Revamp"
     },
@@ -1634,6 +1726,9 @@
       "period": "ebdc1eee-b7fd-4f4e-b216-94e8c8af0c78",
       "totalCost": 36.18795200000003,
       "totalTokens": 105763912,
+      "sessionId": "ebdc1eee-b7fd-4f4e-b216-94e8c8af0c78",
+      "lastActivity": "2026-11-19T05:57:01.855Z",
+      "cacheCreation1hTokens": 1027763,
       "_machine": "Vraj (Company's PC)",
       "project": "Pivotal Revamp"
     },
@@ -1663,6 +1758,9 @@
       "period": "fb011502-de12-4c72-90eb-1d76c4c5a838",
       "totalCost": 26.600422,
       "totalTokens": 14527203,
+      "sessionId": "fb011502-de12-4c72-90eb-1d76c4c5a838",
+      "lastActivity": "2026-12-03T10:23:40.244Z",
+      "cacheCreation1hTokens": 2895884,
       "_machine": "Vraj (Company's PC)",
       "project": "Omnihub Dev Cockpit"
     },
@@ -1692,6 +1790,9 @@
       "period": "d34c4805-87f2-4390-9158-22985d0f9a15",
       "totalCost": 26.59299020000002,
       "totalTokens": 41351926,
+      "sessionId": "d34c4805-87f2-4390-9158-22985d0f9a15",
+      "lastActivity": "2026-12-02T12:50:09.011Z",
+      "cacheCreation1hTokens": 105836,
       "_machine": "Vraj (Company's PC)",
       "project": "Evidence R&D"
     },
@@ -1731,6 +1832,9 @@
       "period": "1c94917e-f44e-4080-bcde-2840fe394181",
       "totalCost": 20.4375306,
       "totalTokens": 59865169,
+      "sessionId": "1c94917e-f44e-4080-bcde-2840fe394181",
+      "lastActivity": "2026-12-04T13:36:24.546Z",
+      "cacheCreation1hTokens": 1393649,
       "_machine": "Vraj (Company's PC)",
       "project": "Pivotal Revamp"
     },
@@ -1760,6 +1864,9 @@
       "period": "b54a5f4c-d6e0-494f-8242-6a9a5e475197",
       "totalCost": 13.576187100000002,
       "totalTokens": 69563542,
+      "sessionId": "b54a5f4c-d6e0-494f-8242-6a9a5e475197",
+      "lastActivity": "2026-11-27T13:43:54.171Z",
+      "cacheCreation1hTokens": 1121578,
       "_machine": "Vraj (Company's PC)",
       "project": "Pivotal Revamp"
     },
@@ -1799,6 +1906,9 @@
       "period": "bd1f0fcc-6bc9-41f5-b6c0-5db81720c7c9",
       "totalCost": 9.322893799999994,
       "totalTokens": 24600571,
+      "sessionId": "bd1f0fcc-6bc9-41f5-b6c0-5db81720c7c9",
+      "lastActivity": "2026-11-16T09:56:11.473Z",
+      "cacheCreation1hTokens": 197785,
       "_machine": "Vraj (Company's PC)",
       "project": "Pivotal Revamp"
     },
@@ -1828,6 +1938,9 @@
       "period": "103f5165-7f81-41e8-9776-bb4bc3fea175",
       "totalCost": 8.7723162,
       "totalTokens": 41415495,
+      "sessionId": "103f5165-7f81-41e8-9776-bb4bc3fea175",
+      "lastActivity": "2026-11-26T12:35:48.004Z",
+      "cacheCreation1hTokens": 871269,
       "_machine": "Vraj (Company's PC)",
       "project": "Pivotal Revamp"
     },
@@ -1857,6 +1970,9 @@
       "period": "1c991010-527a-4145-9b19-c61a2974d69c",
       "totalCost": 7.726114800000003,
       "totalTokens": 20193749,
+      "sessionId": "1c991010-527a-4145-9b19-c61a2974d69c",
+      "lastActivity": "2026-11-16T07:15:26.390Z",
+      "cacheCreation1hTokens": 240592,
       "_machine": "Vraj (Company's PC)",
       "project": "Pivotal Revamp"
     },
@@ -1886,6 +2002,9 @@
       "period": "904de65d-e0a1-4d8c-8471-6a4652ae96bd",
       "totalCost": 7.640617899999999,
       "totalTokens": 44226982,
+      "sessionId": "904de65d-e0a1-4d8c-8471-6a4652ae96bd",
+      "lastActivity": "2026-11-25T12:44:14.070Z",
+      "cacheCreation1hTokens": 484454,
       "_machine": "Vraj (Company's PC)",
       "project": "Pivotal Revamp"
     },
@@ -1915,6 +2034,9 @@
       "period": "db88a36e-653b-486d-85f9-31e8d70d8b90",
       "totalCost": 6.757895099999997,
       "totalTokens": 26692287,
+      "sessionId": "db88a36e-653b-486d-85f9-31e8d70d8b90",
+      "lastActivity": "2026-12-15T09:17:16.651Z",
+      "cacheCreation1hTokens": 748422,
       "_machine": "Vraj (Company's PC)",
       "project": "Evident Rnd"
     },
@@ -1944,6 +2066,9 @@
       "period": "d01a963e-996f-4a96-ae80-cac6a33014a4",
       "totalCost": 6.4587104,
       "totalTokens": 8624293,
+      "sessionId": "d01a963e-996f-4a96-ae80-cac6a33014a4",
+      "lastActivity": "2026-12-03T10:23:54.983Z",
+      "cacheCreation1hTokens": 464964,
       "_machine": "Vraj (Company's PC)",
       "project": "Pivotal Revamp"
     },
@@ -1973,6 +2098,9 @@
       "period": "6d159009-6356-4e36-a0c1-2342ca6c5cc3",
       "totalCost": 5.5319016,
       "totalTokens": 11566563,
+      "sessionId": "6d159009-6356-4e36-a0c1-2342ca6c5cc3",
+      "lastActivity": "2026-11-16T06:26:00.312Z",
+      "cacheCreation1hTokens": 279634,
       "_machine": "Vraj (Company's PC)",
       "project": "Pivotal Revamp"
     },
@@ -2012,6 +2140,9 @@
       "period": "1ee5857c-fad2-4c2c-a4c9-c8493dc99a1b",
       "totalCost": 2.3494332,
       "totalTokens": 4980691,
+      "sessionId": "1ee5857c-fad2-4c2c-a4c9-c8493dc99a1b",
+      "lastActivity": "2026-12-15T04:51:49.382Z",
+      "cacheCreation1hTokens": 245358,
       "_machine": "Vraj (Company's PC)",
       "project": "Evident Rnd"
     },
@@ -2041,6 +2172,9 @@
       "period": "9723a6e8-bece-4e70-9f84-89637ace6ab7",
       "totalCost": 1.9419427000000005,
       "totalTokens": 9103294,
+      "sessionId": "9723a6e8-bece-4e70-9f84-89637ace6ab7",
+      "lastActivity": "2026-12-09T06:45:14.494Z",
+      "cacheCreation1hTokens": 145964,
       "_machine": "Vraj (Company's PC)",
       "project": "Pivotal Revamp"
     },
@@ -2070,6 +2204,9 @@
       "period": "da5a8e8d-dbd4-49e8-a1e9-085dac284487",
       "totalCost": 1.5894198999999998,
       "totalTokens": 5257426,
+      "sessionId": "da5a8e8d-dbd4-49e8-a1e9-085dac284487",
+      "lastActivity": "2026-11-27T06:20:55.486Z",
+      "cacheCreation1hTokens": 193253,
       "_machine": "Vraj (Company's PC)",
       "project": "Pivotal Revamp"
     },
@@ -2099,6 +2236,9 @@
       "period": "6cceab07-bf4c-4e37-850d-97450deec8fe",
       "totalCost": 1.4928788,
       "totalTokens": 1922438,
+      "sessionId": "6cceab07-bf4c-4e37-850d-97450deec8fe",
+      "lastActivity": "2026-12-02T14:17:03.563Z",
+      "cacheCreation1hTokens": 93950,
       "_machine": "Vraj (Company's PC)",
       "project": "Pivotal Revamp"
     },
@@ -2128,6 +2268,9 @@
       "period": "f7c8e94b-c00d-42ee-81f4-49866cb18e41",
       "totalCost": 0.7879642000000002,
       "totalTokens": 679831,
+      "sessionId": "f7c8e94b-c00d-42ee-81f4-49866cb18e41",
+      "lastActivity": "2026-11-02T05:25:37.569Z",
+      "cacheCreation1hTokens": 52161,
       "_machine": "Vraj (Company's PC)",
       "project": "Pivotal Revamp"
     },
@@ -2157,6 +2300,9 @@
       "period": "04416b9a-eb0b-4a23-a71d-19db4f03cc92",
       "totalCost": 0.7702085999999999,
       "totalTokens": 2861969,
+      "sessionId": "04416b9a-eb0b-4a23-a71d-19db4f03cc92",
+      "lastActivity": "2026-11-27T12:31:35.434Z",
+      "cacheCreation1hTokens": 71861,
       "_machine": "Vraj (Company's PC)",
       "project": "Pivotal Revamp"
     },
@@ -2196,6 +2342,9 @@
       "period": "443647a4-b586-42bb-9991-ac3ef412b077",
       "totalCost": 0.7397000999999999,
       "totalTokens": 678415,
+      "sessionId": "443647a4-b586-42bb-9991-ac3ef412b077",
+      "lastActivity": "2026-11-20T13:01:52.241Z",
+      "cacheCreation1hTokens": 92672,
       "_machine": "Vraj (Company's PC)",
       "project": "Pivotal Revamp"
     },
@@ -2225,6 +2374,9 @@
       "period": "88f8ba90-66b3-43fb-91e6-ba397e7bf101",
       "totalCost": 0.6527680999999999,
       "totalTokens": 2085706,
+      "sessionId": "88f8ba90-66b3-43fb-91e6-ba397e7bf101",
+      "lastActivity": "2026-11-30T08:58:03.824Z",
+      "cacheCreation1hTokens": 73087,
       "_machine": "Vraj (Company's PC)",
       "project": "Pivotal Revamp"
     },
@@ -2254,6 +2406,9 @@
       "period": "301382ae-d562-4080-8463-f8a6400bac31",
       "totalCost": 0.6220698,
       "totalTokens": 327479,
+      "sessionId": "301382ae-d562-4080-8463-f8a6400bac31",
+      "lastActivity": "2026-12-10T06:17:43.039Z",
+      "cacheCreation1hTokens": 149705,
       "_machine": "Vraj (Company's PC)",
       "project": "Evident Rnd"
     },
@@ -2283,6 +2438,9 @@
       "period": "a2ec1030-00cc-4d4b-820a-df39fcb36b10",
       "totalCost": 0.6216347999999999,
       "totalTokens": 662798,
+      "sessionId": "a2ec1030-00cc-4d4b-820a-df39fcb36b10",
+      "lastActivity": "2026-12-10T11:54:04.369Z",
+      "cacheCreation1hTokens": 56530,
       "_machine": "Vraj (Company's PC)",
       "project": "Evident Rnd"
     },
@@ -2312,6 +2470,9 @@
       "period": "dc760d66-0aa1-49b0-9c0b-b7cad715c9f4",
       "totalCost": 0.5789203999999998,
       "totalTokens": 1778912,
+      "sessionId": "dc760d66-0aa1-49b0-9c0b-b7cad715c9f4",
+      "lastActivity": "2026-11-24T05:20:49.925Z",
+      "cacheCreation1hTokens": 75836,
       "_machine": "Vraj (Company's PC)",
       "project": "Pivotal Revamp"
     },
@@ -2341,6 +2502,9 @@
       "period": "6a9768d0-f20a-44b9-866a-d6e3a38c86f7",
       "totalCost": 0.556416,
       "totalTokens": 1779419,
+      "sessionId": "6a9768d0-f20a-44b9-866a-d6e3a38c86f7",
+      "lastActivity": "2026-11-20T06:58:38.141Z",
+      "cacheCreation1hTokens": 64421,
       "_machine": "Vraj (Company's PC)",
       "project": "Ablefinder Backend"
     },
@@ -2370,6 +2534,9 @@
       "period": "24eb8ff4-8e34-4eec-bf0d-4065b3fe03ba",
       "totalCost": 0.5323628,
       "totalTokens": 156056,
+      "sessionId": "24eb8ff4-8e34-4eec-bf0d-4065b3fe03ba",
+      "lastActivity": "2026-11-25T05:01:01.547Z",
+      "cacheCreation1hTokens": 62972,
       "_machine": "Vraj (Company's PC)",
       "project": "Omnihub Dev Cockpit"
     },
@@ -2399,6 +2566,9 @@
       "period": "34af1083-cfb0-41ee-b0d4-95874a7c4cd3",
       "totalCost": 0.4885472,
       "totalTokens": 258593,
+      "sessionId": "34af1083-cfb0-41ee-b0d4-95874a7c4cd3",
+      "lastActivity": "2026-12-07T13:18:35.551Z",
+      "cacheCreation1hTokens": 54159,
       "_machine": "Vraj (Company's PC)",
       "project": "Evident Rnd"
     },
@@ -2428,6 +2598,9 @@
       "period": "e0fc3bd3-99fb-43eb-8647-fddb8898ddcc",
       "totalCost": 0.425021,
       "totalTokens": 578398,
+      "sessionId": "e0fc3bd3-99fb-43eb-8647-fddb8898ddcc",
+      "lastActivity": "2026-12-01T10:33:08.498Z",
+      "cacheCreation1hTokens": 78130,
       "_machine": "Vraj (Company's PC)",
       "project": "Pivotal Revamp"
     },
@@ -2457,6 +2630,9 @@
       "period": "5be9aa7f-e0fe-4e8a-bc16-07a350645860",
       "totalCost": 0.4117868,
       "totalTokens": 977706,
+      "sessionId": "5be9aa7f-e0fe-4e8a-bc16-07a350645860",
+      "lastActivity": "2026-11-26T11:56:48.200Z",
+      "cacheCreation1hTokens": 62590,
       "_machine": "Vraj (Company's PC)",
       "project": "Pivotal Revamp"
     },
@@ -2486,6 +2662,9 @@
       "period": "41467bde-3b9b-402c-be68-30aeca467bac",
       "totalCost": 0.35762399999999994,
       "totalTokens": 86093,
+      "sessionId": "41467bde-3b9b-402c-be68-30aeca467bac",
+      "lastActivity": "2026-12-15T09:17:09.668Z",
+      "cacheCreation1hTokens": 43028,
       "_machine": "Vraj (Company's PC)",
       "project": "Evident Rnd"
     },
@@ -2515,6 +2694,9 @@
       "period": "780ce32b-6121-411f-987f-990c8e04d717",
       "totalCost": 0.2946353999999999,
       "totalTokens": 145203,
+      "sessionId": "780ce32b-6121-411f-987f-990c8e04d717",
+      "lastActivity": "2026-12-10T06:14:38.783Z",
+      "cacheCreation1hTokens": 32682,
       "_machine": "Vraj (Company's PC)",
       "project": "Evident Rnd"
     },
@@ -2544,6 +2726,9 @@
       "period": "4ab2ddbe-2900-4e3e-b2be-e43619199f8c",
       "totalCost": 0.2385414,
       "totalTokens": 87020,
+      "sessionId": "4ab2ddbe-2900-4e3e-b2be-e43619199f8c",
+      "lastActivity": "2026-12-07T07:53:37.977Z",
+      "cacheCreation1hTokens": 27722,
       "_machine": "Vraj (Company's PC)",
       "project": "Evident Rnd"
     },
@@ -2573,6 +2758,9 @@
       "period": "3ca03384-9621-499e-8e56-3a4b966ad25b",
       "totalCost": 0.23790099999999997,
       "totalTokens": 83974,
+      "sessionId": "3ca03384-9621-499e-8e56-3a4b966ad25b",
+      "lastActivity": "2026-12-10T15:11:04.153Z",
+      "cacheCreation1hTokens": 27718,
       "_machine": "Vraj (Company's PC)",
       "project": "Evident Rnd"
     },
@@ -2602,6 +2790,9 @@
       "period": "1ea9b124-6d6d-4307-872f-a742137cdfae",
       "totalCost": 0.22534079999999998,
       "totalTokens": 83717,
+      "sessionId": "1ea9b124-6d6d-4307-872f-a742137cdfae",
+      "lastActivity": "2026-12-04T05:10:59.457Z",
+      "cacheCreation1hTokens": 26127,
       "_machine": "Vraj (Company's PC)",
       "project": "Evident Rnd"
     },
@@ -2631,6 +2822,9 @@
       "period": "00e00f6e-9e52-4c23-982b-24a36fb7c51b",
       "totalCost": 0.22490019999999997,
       "totalTokens": 79294,
+      "sessionId": "00e00f6e-9e52-4c23-982b-24a36fb7c51b",
+      "lastActivity": "2026-12-14T07:20:09.801Z",
+      "cacheCreation1hTokens": 26189,
       "_machine": "Vraj (Company's PC)",
       "project": "Evident Rnd"
     },
@@ -2660,6 +2854,9 @@
       "period": "109d53db-9e9e-4432-90ab-ebb6b09b547c",
       "totalCost": 0.2248844,
       "totalTokens": 78711,
+      "sessionId": "109d53db-9e9e-4432-90ab-ebb6b09b547c",
+      "lastActivity": "2026-12-10T11:29:44.081Z",
+      "cacheCreation1hTokens": 26207,
       "_machine": "Vraj (Company's PC)",
       "project": "Evident Rnd"
     },
@@ -2689,6 +2886,9 @@
       "period": "778e29ec-f68a-4052-9084-783cadf83f50",
       "totalCost": 0.2241726,
       "totalTokens": 78248,
+      "sessionId": "778e29ec-f68a-4052-9084-783cadf83f50",
+      "lastActivity": "2026-12-11T10:07:55.175Z",
+      "cacheCreation1hTokens": 26120,
       "_machine": "Vraj (Company's PC)",
       "project": "Evident Rnd"
     },
@@ -2718,6 +2918,9 @@
       "period": "399fec2d-3b20-4842-828d-eb5d797fed8a",
       "totalCost": 0.22324909999999998,
       "totalTokens": 209746,
+      "sessionId": "399fec2d-3b20-4842-828d-eb5d797fed8a",
+      "lastActivity": "2026-12-01T12:19:44.490Z",
+      "cacheCreation1hTokens": 40714,
       "_machine": "Vraj (Company's PC)",
       "project": "Pivotal Revamp"
     },
@@ -2747,6 +2950,9 @@
       "period": "d8ec60bc-5384-4cdf-ba4f-d9a4b25c9934",
       "totalCost": 0.222849,
       "totalTokens": 78335,
+      "sessionId": "d8ec60bc-5384-4cdf-ba4f-d9a4b25c9934",
+      "lastActivity": "2026-12-11T07:04:22.854Z",
+      "cacheCreation1hTokens": 25943,
       "_machine": "Vraj (Company's PC)",
       "project": "Evident Rnd"
     },
@@ -2776,6 +2982,9 @@
       "period": "833bdd36-c9a0-49ae-a3ac-132fee49a34d",
       "totalCost": 0.21484769999999997,
       "totalTokens": 153955,
+      "sessionId": "833bdd36-c9a0-49ae-a3ac-132fee49a34d",
+      "lastActivity": "2026-11-27T09:18:30.581Z",
+      "cacheCreation1hTokens": 46373,
       "_machine": "Vraj (Company's PC)",
       "project": "Pivotal Revamp"
     },
@@ -2805,6 +3014,9 @@
       "period": "39c2d8f4-7243-4579-a5e7-a1a8246c8424",
       "totalCost": 0.17945339999999999,
       "totalTokens": 72407,
+      "sessionId": "39c2d8f4-7243-4579-a5e7-a1a8246c8424",
+      "lastActivity": "2026-12-04T06:36:04.726Z",
+      "cacheCreation1hTokens": 20534,
       "_machine": "Vraj (Company's PC)",
       "project": "Evident Rnd"
     },
@@ -2842,6 +3054,9 @@
       "period": "d9e98b79-cf9e-4760-82a0-5ff11c5ec2b2",
       "totalCost": 0.15149450000000003,
       "totalTokens": 80489,
+      "sessionId": "d9e98b79-cf9e-4760-82a0-5ff11c5ec2b2",
+      "lastActivity": "2026-07-13T09:49:18.753Z",
+      "cacheCreation1hTokens": 0,
       "_machine": "Vraj (Company's PC)",
       "project": "Unknown"
     },
@@ -2871,6 +3086,9 @@
       "period": "9a053fe7-06f8-4c6b-9b0b-d734fdf90c47",
       "totalCost": 0.14565379999999997,
       "totalTokens": 171683,
+      "sessionId": "9a053fe7-06f8-4c6b-9b0b-d734fdf90c47",
+      "lastActivity": "2026-12-09T12:09:39.705Z",
+      "cacheCreation1hTokens": 28639,
       "_machine": "Vraj (Company's PC)",
       "project": "Evident Rnd"
     }
@@ -2911,7 +3129,9 @@
       "outputTokens": 597,
       "period": "2026-07",
       "totalCost": 0.15149450000000003,
-      "totalTokens": 80489
+      "totalTokens": 80489,
+      "month": "2026-07",
+      "cacheCreation1hTokens": 0
     },
     {
       "agent": "all",
@@ -2940,7 +3160,9 @@
       "outputTokens": 3992,
       "period": "2026-10",
       "totalCost": 2.7460386,
-      "totalTokens": 1563414
+      "totalTokens": 1563414,
+      "month": "2026-10",
+      "cacheCreation1hTokens": 260261
     },
     {
       "agent": "all",
@@ -2979,13 +3201,15 @@
       "outputTokens": 1591424,
       "period": "2026-11",
       "totalCost": 160.0846901,
-      "totalTokens": 478937046
+      "totalTokens": 478937046,
+      "month": "2026-11",
+      "cacheCreation1hTokens": 8395719
     },
     {
       "agent": "all",
-      "cacheCreationTokens": 215428548,
-      "cacheReadTokens": 7961268690,
-      "inputTokens": 117848,
+      "cacheCreationTokens": 215565327,
+      "cacheReadTokens": 7962777620,
+      "inputTokens": 117882,
       "metadata": {
         "agents": [
           "claude"
@@ -2993,13 +3217,13 @@
       },
       "modelBreakdowns": [
         {
-          "cacheCreation1hTokens": 15884643,
-          "cacheCreationTokens": 113123416,
-          "cacheReadTokens": 4436586415,
-          "cost": 1956.6514320000035,
-          "inputTokens": 67690,
+          "cacheCreation1hTokens": 16021422,
+          "cacheCreationTokens": 113260195,
+          "cacheReadTokens": 4438095345,
+          "cost": 1958.3148260000037,
+          "inputTokens": 67724,
           "modelName": "claude-opus-5-5",
-          "outputTokens": 22789619
+          "outputTokens": 22802981
         },
         {
           "cacheCreation1hTokens": 8831100,
@@ -3025,16 +3249,18 @@
         "claude-opus-5-5",
         "claude-sonnet-5-5"
       ],
-      "outputTokens": 46715479,
+      "outputTokens": 46728841,
       "period": "2026-12",
-      "totalCost": 2817.4605042500057,
-      "totalTokens": 8223530565
+      "totalCost": 2819.1238982500054,
+      "totalTokens": 8225189670,
+      "month": "2026-12",
+      "cacheCreation1hTokens": 24852522
     }
   ],
   "projects": {
     "Evident Rnd": {
-      "tokens": 8100875296,
-      "cost": 2756.2314040499973,
+      "tokens": 8102534401,
+      "cost": 2757.8947980499975,
       "sessions": 23
     },
     "Pivotal Revamp": {
@@ -3066,8 +3292,8 @@
   "projects_by_machine": {
     "Vraj (Company's PC)": {
       "Evident Rnd": {
-        "tokens": 8100875296,
-        "cost": 2756.2314040499973,
+        "tokens": 8102534401,
+        "cost": 2757.8947980499975,
         "sessions": 23
       },
       "Pivotal Revamp": {
@@ -3098,19 +3324,21 @@
     }
   },
   "totals": {
-    "tokens": 8704111514,
-    "cost": 2980.44,
+    "tokens": 8705770619,
+    "cost": 2982.11,
     "sessions": 50,
     "days_active": 34,
-    "avg_daily_cost": 87.66,
-    "monthly_projection": 2629.8,
-    "annual_projection": 31995.93,
-    "peak_day": "",
+    "avg_daily_cost": 87.71,
+    "monthly_projection": 2631.27,
+    "annual_projection": 32013.79,
+    "peak_day": "2026-12-10",
     "peak_day_cost": 784.31,
     "peak_day_tokens": 1739731316,
-    "tokens_per_dollar": 2920409,
+    "last_activity": "2026-12-16T06:25:20.211Z",
+    "cache_hit_rate": 97.4,
+    "tokens_per_dollar": 2919336,
     "max_plan_for_period": 226.67,
-    "usage_multiple": 13.1,
+    "usage_multiple": 13.2,
     "model_totals": {
       "claude-opus-4-6": {
         "tokens": 80445,
@@ -3121,8 +3349,8 @@
         "cost": 1.6e-05
       },
       "claude-opus-5-5": {
-        "tokens": 4860020168,
-        "cost": 2077.0576038000036
+        "tokens": 4861679273,
+        "cost": 2078.7209978000033
       },
       "claude-sonnet-5-5": {
         "tokens": 3843969942,
@@ -3133,11 +3361,27 @@
         "cost": 0.029565450000000004
       }
     },
+    "agents": {
+      "claude": {
+        "tokens": 8705690130,
+        "cost": 2981.954626949997,
+        "sessions": 49,
+        "cacheCreation1hTokens": 33508502
+      },
+      "antigravity": {
+        "tokens": 80489,
+        "cost": 0.15149450000000003,
+        "sessions": 1,
+        "cacheCreation1hTokens": 0
+      }
+    },
     "token_types": {
-      "input": 144971,
-      "output": 48311492,
-      "cache_create": 226173711,
-      "cache_read": 8429481340
+      "input": 145005,
+      "output": 48324854,
+      "cache_create": 226310490,
+      "cache_create_5m": 192801988,
+      "cache_create_1h": 33508502,
+      "cache_read": 8430990270
     }
   }
 }

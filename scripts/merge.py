@@ -183,6 +183,7 @@ def split_session(session, proportions):
         virtual["inputTokens"] = int(session.get("inputTokens", 0) * pct)
         virtual["outputTokens"] = int(session.get("outputTokens", 0) * pct)
         virtual["cacheCreationTokens"] = int(session.get("cacheCreationTokens", 0) * pct)
+        virtual["cacheCreation1hTokens"] = int(session.get("cacheCreation1hTokens", 0) * pct)
         virtual["cacheReadTokens"] = int(session.get("cacheReadTokens", 0) * pct)
         virtual["_split_project"] = proj_names.get(key, key)
         virtual["_split_pct"] = round(pct * 100, 1)
@@ -296,6 +297,47 @@ def infer_project(session):
 
 # ── Multi-machine merging helpers ──
 
+TOKEN_SUM_KEYS = (
+    "inputTokens", "outputTokens", "cacheCreationTokens",
+    "cacheCreation1hTokens", "cacheReadTokens", "totalTokens",
+)
+MODEL_SUM_KEYS = (
+    "inputTokens", "outputTokens", "cacheCreationTokens",
+    "cacheCreation1hTokens", "cacheReadTokens", "cost",
+)
+
+
+def period_of(row):
+    """ccusage uses `period` for the day, month, or session id."""
+    return row.get("period") or row.get("date") or row.get("month") or ""
+
+
+def cache_1h_tokens(row):
+    """1-hour cache writes live on model rows; they are a subset of cacheCreationTokens."""
+    explicit = row.get("cacheCreation1hTokens") or 0
+    if explicit:
+        return explicit
+    return sum((mb.get("cacheCreation1hTokens") or 0) for mb in row.get("modelBreakdowns") or [])
+
+
+def normalize_usage_row(row, kind):
+    """Copy ccusage fields onto the names the dashboard reads."""
+    row = dict(row)
+    period = period_of(row)
+    row["period"] = period
+    if kind == "daily":
+        row["date"] = period
+    elif kind == "monthly":
+        row["month"] = period
+    elif kind == "session":
+        row["sessionId"] = row.get("sessionId") or period
+        meta = row.get("metadata") if isinstance(row.get("metadata"), dict) else {}
+        row["lastActivity"] = row.get("lastActivity") or meta.get("lastActivity") or ""
+        row["agent"] = row.get("agent") or "unknown"
+    row["cacheCreation1hTokens"] = cache_1h_tokens(row)
+    return row
+
+
 def load_json_safe(path):
     """Load a JSON file, return empty structure on failure."""
     p = Path(path)
@@ -308,41 +350,61 @@ def load_json_safe(path):
         return {}
 
 
+def _merge_model_breakdowns(existing, incoming):
+    mb_map = {}
+    for mb in existing.get("modelBreakdowns", []):
+        mb_map[mb["modelName"]] = dict(mb)
+    for mb in incoming.get("modelBreakdowns", []):
+        name = mb["modelName"]
+        if name in mb_map:
+            for k in MODEL_SUM_KEYS:
+                mb_map[name][k] = mb_map[name].get(k, 0) + mb.get(k, 0)
+        else:
+            mb_map[name] = dict(mb)
+    existing["modelBreakdowns"] = list(mb_map.values())
+
+
+def _merge_agents(existing, incoming):
+    meta = existing.get("metadata") if isinstance(existing.get("metadata"), dict) else {}
+    other = incoming.get("metadata") if isinstance(incoming.get("metadata"), dict) else {}
+    agents = set(meta.get("agents") or [])
+    agents.update(other.get("agents") or [])
+    if agents:
+        meta = dict(meta)
+        meta["agents"] = sorted(agents)
+        existing["metadata"] = meta
+
+
 def merge_daily(daily1, daily2):
     """Merge two daily lists. Same date -> sum the numbers. Different dates -> union."""
     by_date = {}
     for d in daily1:
-        by_date[d["date"]] = dict(d)
+        by_date[period_of(d)] = dict(d)
 
     for d in daily2:
-        date = d["date"]
+        date = period_of(d)
         if date in by_date:
             existing = by_date[date]
-            for key in ("inputTokens", "outputTokens", "cacheCreationTokens",
-                        "cacheReadTokens", "totalTokens"):
+            for key in TOKEN_SUM_KEYS:
                 existing[key] = existing.get(key, 0) + d.get(key, 0)
             existing["totalCost"] = existing.get("totalCost", 0) + d.get("totalCost", 0)
-            # Merge modelsUsed
             models = set(existing.get("modelsUsed", []))
             models.update(d.get("modelsUsed", []))
             existing["modelsUsed"] = sorted(models)
-            # Merge modelBreakdowns
-            mb_map = {}
-            for mb in existing.get("modelBreakdowns", []):
-                mb_map[mb["modelName"]] = dict(mb)
-            for mb in d.get("modelBreakdowns", []):
-                name = mb["modelName"]
-                if name in mb_map:
-                    for k in ("inputTokens", "outputTokens", "cacheCreationTokens",
-                              "cacheReadTokens", "cost"):
-                        mb_map[name][k] = mb_map[name].get(k, 0) + mb.get(k, 0)
-                else:
-                    mb_map[name] = dict(mb)
-            existing["modelBreakdowns"] = list(mb_map.values())
+            _merge_model_breakdowns(existing, d)
+            _merge_agents(existing, d)
+            machines = list(existing.get("_machines") or [])
+            for machine in d.get("_machines") or []:
+                if machine not in machines:
+                    machines.append(machine)
+            existing["_machines"] = machines
+            existing["cacheCreation1hTokens"] = cache_1h_tokens(existing)
+            existing["date"] = date
+            existing["period"] = date
         else:
             by_date[date] = dict(d)
 
-    return sorted(by_date.values(), key=lambda x: x["date"])
+    return sorted(by_date.values(), key=lambda x: period_of(x))
 
 
 def merge_sessions(sessions1, sessions2):
@@ -390,23 +452,27 @@ def merge_monthly(monthly1, monthly2):
     """Merge two monthly lists. Same month -> sum. Different months -> union."""
     by_month = {}
     for m in monthly1:
-        by_month[m["month"]] = dict(m)
+        by_month[period_of(m)] = dict(m)
 
     for m in monthly2:
-        month = m["month"]
+        month = period_of(m)
         if month in by_month:
             existing = by_month[month]
-            for key in ("inputTokens", "outputTokens", "cacheCreationTokens",
-                        "cacheReadTokens", "totalTokens"):
+            for key in TOKEN_SUM_KEYS:
                 existing[key] = existing.get(key, 0) + m.get(key, 0)
             existing["totalCost"] = existing.get("totalCost", 0) + m.get("totalCost", 0)
             models = set(existing.get("modelsUsed", []))
             models.update(m.get("modelsUsed", []))
             existing["modelsUsed"] = sorted(models)
+            _merge_model_breakdowns(existing, m)
+            _merge_agents(existing, m)
+            existing["cacheCreation1hTokens"] = cache_1h_tokens(existing)
+            existing["month"] = month
+            existing["period"] = month
         else:
             by_month[month] = dict(m)
 
-    return sorted(by_month.values(), key=lambda x: x["month"])
+    return sorted(by_month.values(), key=lambda x: period_of(x))
 
 
 def main():
@@ -421,9 +487,12 @@ def main():
     sessions1 = json.loads((DATA_DIR / "sessions.json").read_text())
     monthly1 = json.loads((DATA_DIR / "monthly.json").read_text())
 
-    daily_list = daily1.get("daily", [])
-    raw_sessions = sessions1.get("session", [])
-    monthly_list = monthly1.get("monthly", [])
+    daily_list = [normalize_usage_row(d, "daily") for d in daily1.get("daily", [])]
+    raw_sessions = [
+        normalize_usage_row(s, "session")
+        for s in (sessions1.get("session") or sessions1.get("sessions") or [])
+    ]
+    monthly_list = [normalize_usage_row(m, "monthly") for m in monthly1.get("monthly", [])]
 
     # Tag machine 1 sessions
     for s in raw_sessions:
@@ -470,7 +539,7 @@ def main():
 
         if daily2_path:
             d2 = load_json_safe(daily2_path)
-            d2_list = d2.get("daily", [])
+            d2_list = [normalize_usage_row(d, "daily") for d in d2.get("daily", [])]
             # Tag machine 2 daily
             for d in d2_list:
                 d.setdefault("_machines", [MACHINE2_LABEL])
@@ -487,7 +556,10 @@ def main():
 
         if sessions2_path:
             s2 = load_json_safe(sessions2_path)
-            s2_list = s2.get("sessions", [])
+            s2_list = [
+                normalize_usage_row(s, "session")
+                for s in (s2.get("session") or s2.get("sessions") or [])
+            ]
             for s in s2_list:
                 s["_machine"] = MACHINE2_LABEL
             before = len(raw_sessions)
@@ -498,7 +570,7 @@ def main():
 
         if monthly2_path:
             m2 = load_json_safe(monthly2_path)
-            m2_list = m2.get("monthly", [])
+            m2_list = [normalize_usage_row(m, "monthly") for m in m2.get("monthly", [])]
             monthly_list = merge_monthly(monthly_list, m2_list)
             print(f"  Monthly: merged {len(m2_list)} records from machine 2")
         else:
@@ -548,6 +620,7 @@ def main():
     num_sessions = len(session_list)
 
     peak = max(daily_list, key=lambda d: d.get("totalCost", 0)) if daily_list else {}
+    last_activity = max((s.get("lastActivity") or "" for s in session_list), default="")
 
     # Model totals
     model_totals = {}
@@ -567,6 +640,21 @@ def main():
     output_total = sum(d.get("outputTokens", 0) for d in daily_list)
     cache_create_total = sum(d.get("cacheCreationTokens", 0) for d in daily_list)
     cache_read_total = sum(d.get("cacheReadTokens", 0) for d in daily_list)
+    cache_1h_total = sum(d.get("cacheCreation1hTokens", 0) for d in daily_list)
+    cache_5m_total = max(0, cache_create_total - cache_1h_total)
+    context_tokens = input_total + cache_create_total + cache_read_total
+    cache_hit_rate = (cache_read_total / context_tokens * 100) if context_tokens else 0
+
+    agents = {}
+    for s in session_list:
+        name = s.get("agent") or "unknown"
+        bucket = agents.setdefault(name, {
+            "tokens": 0, "cost": 0, "sessions": 0, "cacheCreation1hTokens": 0,
+        })
+        bucket["tokens"] += s.get("totalTokens", 0)
+        bucket["cost"] += s.get("totalCost", 0)
+        bucket["sessions"] += 1
+        bucket["cacheCreation1hTokens"] += s.get("cacheCreation1hTokens", 0)
 
     # Burn rate
     avg_daily = total_cost / max(days_active, 1)
@@ -652,17 +740,22 @@ def main():
             "avg_daily_cost": round(avg_daily, 2),
             "monthly_projection": round(monthly_projection, 2),
             "annual_projection": round(annual_projection, 2),
-            "peak_day": peak.get("date", ""),
+            "peak_day": period_of(peak),
             "peak_day_cost": round(peak.get("totalCost", 0), 2),
             "peak_day_tokens": peak.get("totalTokens", 0),
+            "last_activity": last_activity,
+            "cache_hit_rate": round(cache_hit_rate, 1),
             "tokens_per_dollar": round(total_tokens / max(total_cost, 1)),
             "max_plan_for_period": round(max_plan_for_period, 2),
             "usage_multiple": round(usage_multiple, 1),
             "model_totals": model_totals,
+            "agents": agents,
             "token_types": {
                 "input": input_total,
                 "output": output_total,
                 "cache_create": cache_create_total,
+                "cache_create_5m": cache_5m_total,
+                "cache_create_1h": cache_1h_total,
                 "cache_read": cache_read_total,
             },
         },
