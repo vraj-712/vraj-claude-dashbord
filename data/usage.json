@@ -1,8 +1,8 @@
 {
-  "generated_at": "2026-12-16T00:20:04.318455Z",
+  "generated_at": "2026-12-16T01:20:10.149249Z",
   "sources": {
     "Vraj (Company's PC)": {
-      "synced_at": "2026-12-16T00:20:04.290489Z",
+      "synced_at": "2026-12-16T01:20:10.109824Z",
       "sessions": 50,
       "daily_records": 34
     }
@@ -1264,9 +1264,9 @@
     },
     {
       "agent": "all",
-      "cacheCreationTokens": 1635559,
-      "cacheReadTokens": 52950696,
-      "inputTokens": 1228,
+      "cacheCreationTokens": 2811428,
+      "cacheReadTokens": 94423151,
+      "inputTokens": 2078,
       "metadata": {
         "agents": [
           "claude"
@@ -1274,32 +1274,32 @@
       },
       "modelBreakdowns": [
         {
-          "cacheCreation1hTokens": 330998,
-          "cacheCreationTokens": 330998,
-          "cacheReadTokens": 22127900,
-          "cost": 8.896812000000002,
-          "inputTokens": 452,
-          "modelName": "claude-opus-5-5",
-          "outputTokens": 91072
+          "cacheCreation1hTokens": 0,
+          "cacheCreationTokens": 2474217,
+          "cacheReadTokens": 70420056,
+          "cost": 17.92765809999999,
+          "inputTokens": 1590,
+          "modelName": "claude-sonnet-5-5",
+          "outputTokens": 469693
         },
         {
-          "cacheCreation1hTokens": 0,
-          "cacheCreationTokens": 1304561,
-          "cacheReadTokens": 30822796,
-          "cost": 8.685164100000001,
-          "inputTokens": 776,
-          "modelName": "claude-sonnet-5-5",
-          "outputTokens": 233993
+          "cacheCreation1hTokens": 337211,
+          "cacheCreationTokens": 337211,
+          "cacheReadTokens": 24003095,
+          "cost": 9.405219000000002,
+          "inputTokens": 488,
+          "modelName": "claude-opus-5-5",
+          "outputTokens": 95248
         }
       ],
       "modelsUsed": [
         "claude-opus-5-5",
         "claude-sonnet-5-5"
       ],
-      "outputTokens": 325065,
+      "outputTokens": 564941,
       "period": "2026-12-16",
-      "totalCost": 17.58197609999998,
-      "totalTokens": 54912548,
+      "totalCost": 27.3328771,
+      "totalTokens": 97801598,
       "_machines": [
         "Vraj (Company's PC)"
       ]
@@ -1454,21 +1454,21 @@
     },
     {
       "agent": "claude",
-      "cacheCreationTokens": 11107879,
-      "cacheReadTokens": 347729009,
-      "inputTokens": 7286,
+      "cacheCreationTokens": 11114092,
+      "cacheReadTokens": 349604204,
+      "inputTokens": 7322,
       "metadata": {
-        "lastActivity": "2026-12-16T00:18:23.532Z"
+        "lastActivity": "2026-12-16T01:18:20.396Z"
       },
       "modelBreakdowns": [
         {
-          "cacheCreation1hTokens": 1538922,
-          "cacheCreationTokens": 10698383,
-          "cacheReadTokens": 343505230,
-          "cost": 172.4151309999997,
-          "inputTokens": 7116,
+          "cacheCreation1hTokens": 1545135,
+          "cacheCreationTokens": 10704596,
+          "cacheReadTokens": 345380425,
+          "cost": 172.9235379999997,
+          "inputTokens": 7152,
           "modelName": "claude-opus-5-5",
-          "outputTokens": 2278847
+          "outputTokens": 2283023
         },
         {
           "cacheCreation1hTokens": 0,
@@ -1484,20 +1484,20 @@
         "claude-opus-5-5",
         "claude-sonnet-5-5"
       ],
-      "outputTokens": 2315857,
+      "outputTokens": 2320033,
       "period": "c9f2adc5-227c-4524-82a3-40dce1317a13",
-      "totalCost": 174.23168889999977,
-      "totalTokens": 361160031,
+      "totalCost": 174.74009589999977,
+      "totalTokens": 363045651,
       "_machine": "Vraj (Company's PC)",
       "project": "Evident Rnd"
     },
     {
       "agent": "claude",
-      "cacheCreationTokens": 10168277,
-      "cacheReadTokens": 256706521,
-      "inputTokens": 5792,
+      "cacheCreationTokens": 11337933,
+      "cacheReadTokens": 296303781,
+      "inputTokens": 6606,
       "metadata": {
-        "lastActivity": "2026-12-16T00:19:59.789Z"
+        "lastActivity": "2026-12-16T01:18:12.591Z"
       },
       "modelBreakdowns": [
         {
@@ -1511,22 +1511,22 @@
         },
         {
           "cacheCreation1hTokens": 0,
-          "cacheCreationTokens": 6820095,
-          "cacheReadTokens": 119457859,
-          "cost": 40.36449739999995,
-          "inputTokens": 3192,
+          "cacheCreationTokens": 7989751,
+          "cacheReadTokens": 159055119,
+          "cost": 49.6069914,
+          "inputTokens": 4006,
           "modelName": "claude-sonnet-5-5",
-          "outputTokens": 1136209
+          "outputTokens": 1371909
         }
       ],
       "modelsUsed": [
         "claude-opus-5-5",
         "claude-sonnet-5-5"
       ],
-      "outputTokens": 1895732,
+      "outputTokens": 2131432,
       "period": "33f6f7b2-0430-4658-8264-8b0e849d4dd9",
-      "totalCost": 107.70247479999978,
-      "totalTokens": 268776322,
+      "totalCost": 116.9449687999997,
+      "totalTokens": 309779752,
       "_machine": "Vraj (Company's PC)",
       "project": "Evident Rnd"
     },
@@ -2983,9 +2983,9 @@
     },
     {
       "agent": "all",
-      "cacheCreationTokens": 212370369,
-      "cacheReadTokens": 7897009483,
-      "inputTokens": 116446,
+      "cacheCreationTokens": 213542253,
+      "cacheReadTokens": 7938438320,
+      "inputTokens": 117294,
       "metadata": {
         "agents": [
           "claude"
@@ -2993,22 +2993,22 @@
       },
       "modelBreakdowns": [
         {
-          "cacheCreation1hTokens": 14196401,
-          "cacheCreationTokens": 111435174,
-          "cacheReadTokens": 4413149028,
-          "cost": 1934.1506106000036,
-          "inputTokens": 67148,
+          "cacheCreation1hTokens": 14202614,
+          "cacheCreationTokens": 111441387,
+          "cacheReadTokens": 4415024223,
+          "cost": 1934.6590176000036,
+          "inputTokens": 67184,
           "modelName": "claude-opus-5-5",
-          "outputTokens": 22574357
+          "outputTokens": 22578533
         },
         {
           "cacheCreation1hTokens": 8831100,
-          "cacheCreationTokens": 100914866,
-          "cacheReadTokens": 3483840313,
-          "cost": 850.7449323000003,
-          "inputTokens": 49278,
+          "cacheCreationTokens": 102080537,
+          "cacheReadTokens": 3523393955,
+          "cost": 859.9706980000003,
+          "inputTokens": 50090,
           "modelName": "claude-sonnet-5-5",
-          "outputTokens": 23672853
+          "outputTokens": 23908313
         },
         {
           "cacheCreation1hTokens": 0,
@@ -3025,16 +3025,16 @@
         "claude-opus-5-5",
         "claude-sonnet-5-5"
       ],
-      "outputTokens": 46247634,
+      "outputTokens": 46487270,
       "period": "2026-12",
-      "totalCost": 2784.9251083500053,
-      "totalTokens": 8155743932
+      "totalCost": 2794.6592810500056,
+      "totalTokens": 8198585137
     }
   ],
   "projects": {
     "Evident Rnd": {
-      "tokens": 8033040818,
-      "cost": 2723.679279849998,
+      "tokens": 8075929868,
+      "cost": 2733.430180849997,
       "sessions": 23
     },
     "Pivotal Revamp": {
@@ -3066,8 +3066,8 @@
   "projects_by_machine": {
     "Vraj (Company's PC)": {
       "Evident Rnd": {
-        "tokens": 8033040818,
-        "cost": 2723.679279849998,
+        "tokens": 8075929868,
+        "cost": 2733.430180849997,
         "sessions": 23
       },
       "Pivotal Revamp": {
@@ -3098,17 +3098,17 @@
     }
   },
   "totals": {
-    "tokens": 8636277036,
-    "cost": 2947.89,
+    "tokens": 8679166086,
+    "cost": 2957.64,
     "sessions": 50,
     "days_active": 34,
-    "avg_daily_cost": 86.7,
-    "monthly_projection": 2601.08,
-    "annual_projection": 31646.47,
+    "avg_daily_cost": 86.99,
+    "monthly_projection": 2609.68,
+    "annual_projection": 31751.15,
     "peak_day": "",
     "peak_day_cost": 784.31,
     "peak_day_tokens": 1739731316,
-    "tokens_per_dollar": 2929646,
+    "tokens_per_dollar": 2934489,
     "max_plan_for_period": 226.67,
     "usage_multiple": 13.0,
     "model_totals": {
@@ -3121,12 +3121,12 @@
         "cost": 1.6e-05
       },
       "claude-opus-5-5": {
-        "tokens": 4834678735,
-        "cost": 2054.5567824000036
+        "tokens": 4836564355,
+        "cost": 2055.0651894000034
       },
       "claude-sonnet-5-5": {
-        "tokens": 3801476897,
-        "cost": 893.1527609000002
+        "tokens": 3842480327,
+        "cost": 902.3952549000003
       },
       "claude-haiku-4-5-20251001": {
         "tokens": 40915,
@@ -3134,10 +3134,10 @@
       }
     },
     "token_types": {
-      "input": 143567,
-      "output": 47843407,
-      "cache_create": 223111547,
-      "cache_read": 8365178515
+      "input": 144417,
+      "output": 48083283,
+      "cache_create": 224287416,
+      "cache_read": 8406650970
     }
   }
 }
