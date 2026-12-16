@@ -159,7 +159,8 @@ if ! git diff --quiet -- data/ || ! git diff --cached --quiet -- data/ || [[ -n 
     if git diff --cached --quiet; then
         log "No changes to commit after staging."
     else
-        git commit -m "Update usage data $(date +%Y-%m-%d %H:%M:%S)"
+        TIMESTAMP=$(/usr/bin/date '+%Y-%m-%d %H:%M:%S')
+        git commit -m "Update usage data $TIMESTAMP"
         log "Git commit created successfully."
     fi
 
