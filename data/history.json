@@ -15,6 +15,14 @@
       "sessions": 52,
       "days_active": 35,
       "snapshot_key": "usage/snapshots/2026/12/17/052017/usage.json"
+    },
+    {
+      "generated_at": "2026-12-17T06:20:21.230372Z",
+      "tokens": 8773189914,
+      "cost": 3043.07,
+      "sessions": 55,
+      "days_active": 35,
+      "snapshot_key": "usage/snapshots/2026/12/17/062021/usage.json"
     }
   ]
 }

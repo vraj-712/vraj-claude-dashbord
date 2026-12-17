@@ -1186,9 +1186,9 @@
     },
     {
       "agent": "all",
-      "cacheCreationTokens": 98864,
-      "cacheReadTokens": 1577080,
-      "inputTokens": 60,
+      "cacheCreationTokens": 306014,
+      "cacheReadTokens": 6728294,
+      "inputTokens": 182,
       "metadata": {
         "agents": [
           "claude"
@@ -1196,40 +1196,40 @@
       },
       "modelBreakdowns": [
         {
-          "cacheCreation1hTokens": 68470,
-          "cacheCreationTokens": 68470,
-          "cacheReadTokens": 1518192,
-          "cost": 0.5302812,
-          "inputTokens": 56,
+          "cacheCreation1hTokens": 204327,
+          "cacheCreationTokens": 204327,
+          "cacheReadTokens": 6569353,
+          "cost": 1.9237733,
+          "inputTokens": 170,
           "modelName": "claude-sonnet-5-5",
-          "outputTokens": 10447
+          "outputTokens": 44919
         },
         {
-          "cacheCreation1hTokens": 30394,
-          "cacheCreationTokens": 30394,
-          "cacheReadTokens": 58888,
-          "cost": 0.2602056,
-          "inputTokens": 4,
+          "cacheCreation1hTokens": 101687,
+          "cacheCreationTokens": 101687,
+          "cacheReadTokens": 158941,
+          "cost": 0.8600722000000001,
+          "inputTokens": 12,
           "modelName": "claude-opus-5-5",
-          "outputTokens": 263
+          "outputTokens": 737
         }
       ],
       "modelsUsed": [
         "claude-opus-5-5",
         "claude-sonnet-5-5"
       ],
-      "outputTokens": 10710,
+      "outputTokens": 45656,
       "period": "2026-12-17",
-      "totalCost": 0.7904868,
-      "totalTokens": 1686714
+      "totalCost": 2.7838454999999986,
+      "totalTokens": 7080146
     }
   ],
   "totals": {
-    "cacheCreationTokens": 234109700,
-    "cacheReadTokens": 8484709927,
-    "inputTokens": 146355,
-    "outputTokens": 48830500,
-    "totalCost": 3041.0734441500053,
-    "totalTokens": 8767796482
+    "cacheCreationTokens": 234316850,
+    "cacheReadTokens": 8489861141,
+    "inputTokens": 146477,
+    "outputTokens": 48865446,
+    "totalCost": 3043.0668028500054,
+    "totalTokens": 8773189914
   }
 }
