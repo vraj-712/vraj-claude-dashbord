@@ -1,0 +1,20 @@
+{
+  "snapshots": [
+    {
+      "generated_at": "2026-12-16T14:20:09.530452Z",
+      "tokens": 8786807454,
+      "cost": 3048.57,
+      "sessions": 51,
+      "days_active": 34,
+      "snapshot_key": "usage/snapshots/2026/12/16/142009/usage.json"
+    },
+    {
+      "generated_at": "2026-12-17T05:20:17.570872Z",
+      "tokens": 8767796482,
+      "cost": 3041.07,
+      "sessions": 52,
+      "days_active": 35,
+      "snapshot_key": "usage/snapshots/2026/12/17/052017/usage.json"
+    }
+  ]
+}
