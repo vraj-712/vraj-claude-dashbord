@@ -844,24 +844,45 @@ def main():
         bucket["cacheCreation1hTokens"] += s.get("cacheCreation1hTokens", 0)
 
     accounts = {}
+    acct_proj_cost = {}
     for d in daily_list:
+        dkey = period_of(d)
         for ab in d.get("accountBreakdowns") or []:
             aname = ab["account"]
             bucket = accounts.setdefault(aname, {
                 "accountId": ab.get("accountId", ""),
+                "organizationId": "",
+                "first_seen": dkey,
+                "last_seen": dkey,
+                "top_projects": [],
                 "tokens": 0, "cost": 0.0, "sessions": 0, "days_active": 0, "cacheCreation1hTokens": 0,
             })
             bucket["tokens"] += ab.get("totalTokens", 0)
             bucket["cost"] += ab.get("totalCost", 0.0)
             bucket["days_active"] += 1
             bucket["cacheCreation1hTokens"] += ab.get("cacheCreation1hTokens", 0)
+            if dkey and (not bucket["first_seen"] or dkey < bucket["first_seen"]):
+                bucket["first_seen"] = dkey
+            if dkey and (not bucket["last_seen"] or dkey > bucket["last_seen"]):
+                bucket["last_seen"] = dkey
     for s in session_list:
         aname = s.get("account") or "Unknown"
+        sdate = (s.get("lastActivity") or "")[:10]
         bucket = accounts.setdefault(aname, {
             "accountId": s.get("accountId", ""),
+            "organizationId": s.get("organizationId", ""),
+            "first_seen": sdate,
+            "last_seen": sdate,
+            "top_projects": [],
             "tokens": 0, "cost": 0.0, "sessions": 0, "days_active": 0, "cacheCreation1hTokens": 0,
         })
         bucket["sessions"] += 1
+        if s.get("organizationId") and not bucket["organizationId"]:
+            bucket["organizationId"] = s["organizationId"]
+        if sdate and (not bucket["first_seen"] or sdate < bucket["first_seen"]):
+            bucket["first_seen"] = sdate
+        if sdate and (not bucket["last_seen"] or sdate > bucket["last_seen"]):
+            bucket["last_seen"] = sdate
 
     # Burn rate
     avg_daily = total_cost / max(days_active, 1)
@@ -929,7 +950,17 @@ def main():
 
     # Add canonical project name + machine to each session
     for s in session_list:
-        s["project"] = canonical(infer_project(s))
+        proj = canonical(infer_project(s))
+        s["project"] = proj
+        aname = s.get("account") or "Unknown"
+        p_map = acct_proj_cost.setdefault(aname, {})
+        p_map[proj] = p_map.get(proj, 0.0) + float(s.get("totalCost") or 0)
+
+    for aname, bucket in accounts.items():
+        p_map = acct_proj_cost.get(aname) or {}
+        bucket["top_projects"] = [
+            p for p, _ in sorted(p_map.items(), key=lambda x: x[1], reverse=True)[:3]
+        ]
 
     usage = {
         "generated_at": datetime.now(timezone.utc).isoformat().replace("+00:00", "Z"),
