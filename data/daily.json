@@ -1225,9 +1225,9 @@
     },
     {
       "agent": "all",
-      "cacheCreationTokens": 6102366,
-      "cacheReadTokens": 266747072,
-      "inputTokens": 82688,
+      "cacheCreationTokens": 8173182,
+      "cacheReadTokens": 332768340,
+      "inputTokens": 296124,
       "metadata": {
         "agents": [
           "antigravity",
@@ -1236,39 +1236,39 @@
       },
       "modelBreakdowns": [
         {
-          "cacheCreation1hTokens": 1990969,
-          "cacheCreationTokens": 6102366,
-          "cacheReadTokens": 266226892,
-          "cost": 54.9471157,
-          "inputTokens": 2244,
+          "cacheCreation1hTokens": 2061037,
+          "cacheCreationTokens": 8173182,
+          "cacheReadTokens": 323819280,
+          "cost": 69.21435249999989,
+          "inputTokens": 3122,
           "modelName": "claude-sonnet-5-5",
-          "outputTokens": 1007757
+          "outputTokens": 1330167
         },
         {
           "cacheCreationTokens": 0,
-          "cacheReadTokens": 520180,
-          "cost": 0.23422950000000003,
-          "inputTokens": 80444,
+          "cacheReadTokens": 8949060,
+          "cost": 1.7979824999999998,
+          "inputTokens": 293002,
           "modelName": "gemini-4-hydrogen",
-          "outputTokens": 4072
+          "outputTokens": 66780
         }
       ],
       "modelsUsed": [
         "claude-sonnet-5-5",
         "gemini-4-hydrogen"
       ],
-      "outputTokens": 1011829,
+      "outputTokens": 1396947,
       "period": "2026-12-18",
-      "totalCost": 55.181345199999996,
-      "totalTokens": 273949823
+      "totalCost": 71.0123349999999,
+      "totalTokens": 342659453
     }
   ],
   "totals": {
-    "cacheCreationTokens": 254931586,
-    "cacheReadTokens": 9247997335,
-    "inputTokens": 233669,
-    "outputTokens": 52725246,
-    "totalCost": 3278.2258231500055,
-    "totalTokens": 9555893704
+    "cacheCreationTokens": 257002402,
+    "cacheReadTokens": 9314018603,
+    "inputTokens": 447105,
+    "outputTokens": 53110364,
+    "totalCost": 3294.0568129500057,
+    "totalTokens": 9624603334
   }
 }
