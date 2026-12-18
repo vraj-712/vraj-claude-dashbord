@@ -1225,9 +1225,9 @@
     },
     {
       "agent": "all",
-      "cacheCreationTokens": 8173182,
-      "cacheReadTokens": 332768340,
-      "inputTokens": 296124,
+      "cacheCreationTokens": 8215083,
+      "cacheReadTokens": 334994679,
+      "inputTokens": 300700,
       "metadata": {
         "agents": [
           "antigravity",
@@ -1237,38 +1237,38 @@
       "modelBreakdowns": [
         {
           "cacheCreation1hTokens": 2061037,
-          "cacheCreationTokens": 8173182,
-          "cacheReadTokens": 323819280,
-          "cost": 69.21435249999989,
-          "inputTokens": 3122,
+          "cacheCreationTokens": 8215083,
+          "cacheReadTokens": 325641081,
+          "cost": 69.7192270999999,
+          "inputTokens": 3158,
           "modelName": "claude-sonnet-5-5",
-          "outputTokens": 1330167
+          "outputTokens": 1351954
         },
         {
           "cacheCreationTokens": 0,
-          "cacheReadTokens": 8949060,
-          "cost": 1.7979824999999998,
-          "inputTokens": 293002,
+          "cacheReadTokens": 9353598,
+          "cost": 1.8381253499999999,
+          "inputTokens": 297542,
           "modelName": "gemini-4-hydrogen",
-          "outputTokens": 66780
+          "outputTokens": 67091
         }
       ],
       "modelsUsed": [
         "claude-sonnet-5-5",
         "gemini-4-hydrogen"
       ],
-      "outputTokens": 1396947,
+      "outputTokens": 1419045,
       "period": "2026-12-18",
-      "totalCost": 71.0123349999999,
-      "totalTokens": 342659453
+      "totalCost": 71.5573524499999,
+      "totalTokens": 344954455
     }
   ],
   "totals": {
-    "cacheCreationTokens": 257002402,
-    "cacheReadTokens": 9314018603,
-    "inputTokens": 447105,
-    "outputTokens": 53110364,
-    "totalCost": 3294.0568129500057,
-    "totalTokens": 9624603334
+    "cacheCreationTokens": 257044303,
+    "cacheReadTokens": 9316244942,
+    "inputTokens": 451681,
+    "outputTokens": 53132462,
+    "totalCost": 3294.6018304000054,
+    "totalTokens": 9626898336
   }
 }
