@@ -1225,9 +1225,9 @@
     },
     {
       "agent": "all",
-      "cacheCreationTokens": 8215083,
-      "cacheReadTokens": 334994679,
-      "inputTokens": 300700,
+      "cacheCreationTokens": 10120491,
+      "cacheReadTokens": 467815482,
+      "inputTokens": 528122,
       "metadata": {
         "agents": [
           "antigravity",
@@ -1236,39 +1236,39 @@
       },
       "modelBreakdowns": [
         {
-          "cacheCreation1hTokens": 2061037,
-          "cacheCreationTokens": 8215083,
-          "cacheReadTokens": 325641081,
-          "cost": 69.7192270999999,
-          "inputTokens": 3158,
+          "cacheCreation1hTokens": 2099189,
+          "cacheCreationTokens": 10120491,
+          "cacheReadTokens": 454806474,
+          "cost": 93.05971639999987,
+          "inputTokens": 4364,
           "modelName": "claude-sonnet-5-5",
-          "outputTokens": 1351954
+          "outputTokens": 1912033
         },
         {
           "cacheCreationTokens": 0,
-          "cacheReadTokens": 9353598,
-          "cost": 1.8381253499999999,
-          "inputTokens": 297542,
+          "cacheReadTokens": 13009008,
+          "cost": 2.8670301000000005,
+          "inputTokens": 523758,
           "modelName": "gemini-4-hydrogen",
-          "outputTokens": 67091
+          "outputTokens": 106749
         }
       ],
       "modelsUsed": [
         "claude-sonnet-5-5",
         "gemini-4-hydrogen"
       ],
-      "outputTokens": 1419045,
+      "outputTokens": 2018782,
       "period": "2026-12-18",
-      "totalCost": 71.5573524499999,
-      "totalTokens": 344954455
+      "totalCost": 95.92674649999987,
+      "totalTokens": 480523557
     }
   ],
   "totals": {
-    "cacheCreationTokens": 257044303,
-    "cacheReadTokens": 9316244942,
-    "inputTokens": 451681,
-    "outputTokens": 53132462,
-    "totalCost": 3294.6018304000054,
-    "totalTokens": 9626898336
+    "cacheCreationTokens": 258949711,
+    "cacheReadTokens": 9449065745,
+    "inputTokens": 679103,
+    "outputTokens": 53732199,
+    "totalCost": 3318.9712244500056,
+    "totalTokens": 9762467438
   }
 }
