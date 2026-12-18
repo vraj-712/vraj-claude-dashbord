@@ -109,6 +109,33 @@ tbody tr:hover td { background: #fff3b0; }
 
 footer { padding: 20px 24px; text-align: center; background: var(--ink); color: var(--paper); font-size: 14px; }
 
+/* Filters & Single-day explorer */
+.filter-bar { margin-top: 22px; background: var(--paper); border: var(--bw) solid var(--ink); box-shadow: var(--sh); padding: 14px 18px; display: flex; flex-direction: column; gap: 12px; }
+.filter-row { display: flex; flex-wrap: wrap; gap: 12px; align-items: flex-end; }
+.filter-field { display: flex; flex-direction: column; gap: 4px; min-width: 140px; flex: 1 1 150px; }
+.filter-field label { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.03em; }
+.filter-field input, .filter-field select { width: 100%; padding: 7px 10px; border: var(--bw) solid var(--ink); background: var(--paper); font: 600 14px inherit; font-family: inherit; color: var(--ink); }
+.filter-field input:focus, .filter-field select:focus { background: #fff9d6; outline: none; }
+.filter-presets { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; }
+.preset-group { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.preset-btn { background: var(--paper); border: 2px solid var(--ink); box-shadow: 2px 2px 0 var(--ink); padding: 4px 11px; font: 700 13px inherit; font-family: inherit; cursor: pointer; }
+.preset-btn:hover { background: #fff3b0; }
+.preset-btn.active { background: var(--yellow); }
+.filter-summary { font-size: 13px; font-weight: 700; background: var(--bg); border: 2px solid var(--ink); padding: 4px 10px; }
+.day-controls { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 16px; }
+.day-controls select { padding: 7px 12px; border: var(--bw) solid var(--ink); background: var(--paper); font: 700 14px inherit; font-family: inherit; min-width: 170px; }
+.day-kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(155px, 1fr)); gap: 12px; margin-bottom: 18px; }
+.day-kpi { background: var(--bg); border: 2px solid var(--ink); padding: 10px 12px; }
+.day-kpi .label { font-size: 12px; font-weight: 700; margin-bottom: 2px; }
+.day-kpi .value { font-size: 18px; font-weight: 700; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.day-subhead { font-size: 14px; font-weight: 700; margin: 16px 0 8px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
+.sub-note { font-size: 12px; font-weight: 500; color: #222; }
+.heatmap-cell { cursor: pointer; }
+.heatmap-cell.selected { outline: 4px solid var(--blue); z-index: 6; }
+#session-controls { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; padding: 12px 18px; border-bottom: var(--bw) solid var(--ink); background: #f8f8f8; }
+#session-controls input, #session-controls select { padding: 6px 10px; border: 2px solid var(--ink); background: var(--paper); font: 600 13px inherit; font-family: inherit; }
+#session-controls input { flex: 1 1 200px; }
+
 @media (max-width: 900px) { .nav-links { display: none; } .num-switch { margin-left: auto; } .grid-2 { grid-template-columns: 1fr; } }
 @media (max-width: 560px) {
   .top-nav { padding: 10px 14px; } .nav-brand { display: none; } .num-switch { margin: 0 auto; }
@@ -126,6 +153,7 @@ footer { padding: 20px 24px; text-align: center; background: var(--ink); color: 
   <div class="nav-links">
     <a href="#overview">Overview</a>
     <a href="#usage">Usage</a>
+    <a href="#day-detail">Day details</a>
     <a href="#mix">Mix</a>
     <a href="#projects">Projects</a>
     <a href="#sessions">Sessions</a>
@@ -142,6 +170,48 @@ footer { padding: 20px 24px; text-align: center; background: var(--ink); color: 
     <h1>Claude Code usage</h1>
     <p id="meta-line"></p>
     <div id="load-error" class="error-box" hidden>Couldn't load data/usage.json. Serve this folder over http (for example, npx serve) because browsers block fetch from file://.</div>
+
+    <section class="filter-bar" aria-label="Dashboard filters">
+      <div class="filter-row">
+        <div class="filter-field">
+          <label for="filter-from">From date</label>
+          <input type="date" id="filter-from">
+        </div>
+        <div class="filter-field">
+          <label for="filter-to">To date</label>
+          <input type="date" id="filter-to">
+        </div>
+        <div class="filter-field">
+          <label for="filter-account">Account</label>
+          <select id="filter-account"><option value="all">All accounts</option></select>
+        </div>
+        <div class="filter-field">
+          <label for="filter-model">Model</label>
+          <select id="filter-model"><option value="all">All models</option></select>
+        </div>
+        <div class="filter-field">
+          <label for="filter-agent">Agent</label>
+          <select id="filter-agent"><option value="all">All agents</option></select>
+        </div>
+        <div class="filter-field">
+          <label for="filter-project">Project (sessions)</label>
+          <select id="filter-project"><option value="all">All projects</option></select>
+        </div>
+        <div>
+          <button type="button" class="btn" id="filter-reset">Reset</button>
+        </div>
+      </div>
+      <div class="filter-presets">
+        <div class="preset-group">
+          <button type="button" class="preset-btn active" data-range="all">All time</button>
+          <button type="button" class="preset-btn" data-range="7">Last 7 days</button>
+          <button type="button" class="preset-btn" data-range="30">Last 30 days</button>
+          <button type="button" class="preset-btn" data-range="month">This month</button>
+          <button type="button" class="preset-btn" data-range="today">Latest day</button>
+        </div>
+        <div class="filter-summary" id="filter-summary">Loading...</div>
+      </div>
+    </section>
   </header>
 
   <h2 class="group-title">Overview</h2>
@@ -157,8 +227,51 @@ footer { padding: 20px 24px; text-align: center; background: var(--ink); color: 
 
   <h2 class="group-title" id="usage">Usage</h2>
   <section class="panel">
-    <div class="panel-head h-blue"><h2>Daily usage</h2><p>Token consumption and cost by day</p></div>
+    <div class="panel-head h-blue"><h2>Daily usage</h2><p>Token consumption and cost by day (click any bar to inspect that day)</p></div>
     <div class="panel-body"><canvas id="daily-chart" class="chart"></canvas></div>
+  </section>
+
+  <section class="panel" id="day-detail">
+    <div class="panel-head h-yellow"><h2>Single-day details</h2><p>Pick a date or click a bar/heatmap cell to inspect per-model tokens and sessions</p></div>
+    <div class="panel-body">
+      <div class="day-controls">
+        <button type="button" class="btn" id="day-prev">&larr; Older</button>
+        <select id="day-select" aria-label="Select day"></select>
+        <button type="button" class="btn" id="day-next">Newer &rarr;</button>
+        <button type="button" class="btn" id="day-lock-btn">Filter dashboard to this day</button>
+      </div>
+      <div class="day-kpis" id="day-kpis"></div>
+      <div class="day-subhead">
+        <span>Model breakdown for <span id="day-label">—</span></span>
+        <span class="sub-note" id="day-meta-note"></span>
+      </div>
+      <div class="table-wrap">
+        <table id="day-models-table">
+          <thead><tr><th>Model</th><th>Input</th><th>Output</th><th>Cache write</th><th>Cache 1h</th><th>Cache read</th><th>Tokens</th><th>Cost</th><th>Share</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <div class="day-subhead">
+        <span>Account breakdown for <span id="day-accounts-label">—</span></span>
+        <span class="sub-note">Per-account share of tokens and cost on this day</span>
+      </div>
+      <div class="table-wrap">
+        <table id="day-accounts-table">
+          <thead><tr><th>Account</th><th>Input</th><th>Output</th><th>Cache write</th><th>Cache 1h</th><th>Cache read</th><th>Tokens</th><th>Cost</th><th>Share</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <div class="day-subhead">
+        <span>Sessions last active on <span id="day-sessions-label">—</span></span>
+        <span class="sub-note">Matched by session last-activity date</span>
+      </div>
+      <div class="table-wrap">
+        <table id="day-sessions-table">
+          <thead><tr><th>Project</th><th>Account</th><th>Agent</th><th>Tokens</th><th>Cost</th><th>Models</th><th>Last active</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </div>
   </section>
 
   <section class="panel" id="mix">
@@ -189,6 +302,10 @@ footer { padding: 20px 24px; text-align: center; background: var(--ink); color: 
       </div>
     </section>
     <section class="panel">
+      <div class="panel-head h-yellow"><h2>Account breakdown</h2><p>Cost, sessions, and tokens by account</p></div>
+      <div class="panel-body"><canvas id="account-chart" class="chart"></canvas></div>
+    </section>
+    <section class="panel">
       <div class="panel-head h-blue"><h2>Agent breakdown</h2><p>Cost by coding agent from the session export</p></div>
       <div class="panel-body"><canvas id="agent-chart" class="chart"></canvas></div>
     </section>
@@ -214,10 +331,18 @@ footer { padding: 20px 24px; text-align: center; background: var(--ink); color: 
 
   <h2 class="group-title" id="sessions">Sessions</h2>
   <section class="panel">
-    <div class="panel-head h-lilac"><h2>Session explorer</h2><p>All sessions ranked by cost</p></div>
+    <div class="panel-head h-lilac"><h2>Session explorer</h2><p>Sessions ranked by cost (respects active filters)</p></div>
+    <div id="session-controls">
+      <input type="search" id="session-search" placeholder="Search project, session ID, or model...">
+      <select id="session-sort">
+        <option value="cost">Sort: Highest cost</option>
+        <option value="tokens">Sort: Most tokens</option>
+        <option value="recent">Sort: Most recent</option>
+      </select>
+    </div>
     <div class="table-wrap">
       <table id="session-table">
-        <thead><tr><th>Project</th><th>Agent</th><th>Input</th><th>Output</th><th>Cache write</th><th>Cache 1h</th><th>Cache read</th><th>Tokens</th><th>Cost</th><th>Models</th><th>Last active</th></tr></thead>
+        <thead><tr><th>Project</th><th>Account</th><th>Agent</th><th>Input</th><th>Output</th><th>Cache write</th><th>Cache 1h</th><th>Cache read</th><th>Tokens</th><th>Cost</th><th>Models</th><th>Last active</th></tr></thead>
         <tbody></tbody>
       </table>
     </div>
@@ -309,8 +434,252 @@ function ax(extra) {
 var BAR = { borderColor: '#000', borderWidth: 2, borderRadius: 0 };
 var LEGEND = { labels: { boxWidth: 16, boxHeight: 16 } };
 
-// ── Data ──
+// ── Data & Filter State ──
 var DATA = null;
+var VIEW = null;
+var FILTERS = { from: '', to: '', account: 'all', model: 'all', agent: 'all', project: 'all', search: '', sort: 'cost' };
+var SELECTED_DAY = '';
+
+function activityDate(s) {
+  var iso = activityStamp(s);
+  return iso ? String(iso).slice(0, 10) : '';
+}
+function sliceByModel(row, model) {
+  if (model === 'all') return row;
+  var mbs = (row.modelBreakdowns || []).filter(function (mb) { return mb.modelName === model; });
+  if (!mbs.length) return null;
+  var inp = 0, out = 0, cc = 0, c1h = 0, cr = 0, cost = 0;
+  mbs.forEach(function (mb) {
+    inp += mb.inputTokens || 0; out += mb.outputTokens || 0;
+    cc += mb.cacheCreationTokens || 0; c1h += mb.cacheCreation1hTokens || 0;
+    cr += mb.cacheReadTokens || 0; cost += mb.cost || 0;
+  });
+  var tot = inp + out + cc + cr;
+  if (!tot && !cost) return null;
+  var copy = Object.assign({}, row);
+  copy.inputTokens = inp; copy.outputTokens = out;
+  copy.cacheCreationTokens = cc; copy.cacheCreation1hTokens = c1h;
+  copy.cacheReadTokens = cr; copy.totalTokens = tot; copy.totalCost = cost;
+  copy.modelsUsed = [model]; copy.modelBreakdowns = mbs;
+  return copy;
+}
+
+function sliceDailyRow(row, account, model) {
+  var base = row;
+  if (account !== 'all') {
+    var ab = (row.accountBreakdowns || []).find(function (x) { return x.account === account; });
+    if (!ab) return null;
+    base = Object.assign({}, row, {
+      inputTokens: ab.inputTokens || 0,
+      outputTokens: ab.outputTokens || 0,
+      cacheCreationTokens: ab.cacheCreationTokens || 0,
+      cacheCreation1hTokens: ab.cacheCreation1hTokens || 0,
+      cacheReadTokens: ab.cacheReadTokens || 0,
+      totalTokens: ab.totalTokens || 0,
+      totalCost: ab.totalCost || 0,
+      modelsUsed: ab.modelsUsed || [],
+      modelBreakdowns: ab.modelBreakdowns || [],
+      accountBreakdowns: [ab],
+      accounts: [ab.account]
+    });
+  }
+  return sliceByModel(base, model);
+}
+
+function populateFilters() {
+  var days = (DATA.daily || []).map(dayKey).filter(Boolean).sort();
+  var minD = days[0] || '', maxD = days[days.length - 1] || '';
+  var fromEl = document.getElementById('filter-from'), toEl = document.getElementById('filter-to');
+  fromEl.min = minD; fromEl.max = maxD; toEl.min = minD; toEl.max = maxD;
+
+  var models = {}, agents = {}, projects = {}, accounts = {};
+  (DATA.daily || []).forEach(function (d) {
+    (d.modelsUsed || []).forEach(function (m) { models[m] = true; });
+    ((d.metadata && d.metadata.agents) || []).forEach(function (a) { agents[a] = true; });
+    (d.accounts || []).forEach(function (a) { accounts[a] = true; });
+  });
+  (DATA.sessions || []).forEach(function (s) {
+    (s.modelsUsed || []).forEach(function (m) { models[m] = true; });
+    if (s.agent) agents[s.agent] = true;
+    if (s.project) projects[s.project] = true;
+    if (s.account) accounts[s.account] = true;
+  });
+
+  function fillSelect(id, allLabel, items, labelFn) {
+    var sel = document.getElementById(id), cur = sel.value || 'all';
+    sel.innerHTML = '<option value="all">' + esc(allLabel) + '</option>' +
+      items.sort().map(function (v) { return '<option value="' + esc(v) + '">' + esc(labelFn ? labelFn(v) : v) + '</option>'; }).join('');
+    sel.value = items.indexOf(cur) !== -1 ? cur : 'all';
+  }
+  fillSelect('filter-account', 'All accounts', Object.keys(accounts));
+  fillSelect('filter-model', 'All models', Object.keys(models), function (m) { return m.replace(/^claude-/, '').replace(/-\d{8}$/, ''); });
+  fillSelect('filter-agent', 'All agents', Object.keys(agents));
+  fillSelect('filter-project', 'All projects', Object.keys(projects));
+
+  var daySel = document.getElementById('day-select');
+  daySel.innerHTML = days.slice().reverse().map(function (d) {
+    return '<option value="' + esc(d) + '">' + esc(d) + '</option>';
+  }).join('');
+  if (!SELECTED_DAY || days.indexOf(SELECTED_DAY) === -1) SELECTED_DAY = maxD;
+  daySel.value = SELECTED_DAY;
+}
+
+function computeView() {
+  var isDefault = !FILTERS.from && !FILTERS.to && FILTERS.account === 'all' && FILTERS.model === 'all' && FILTERS.agent === 'all' && FILTERS.project === 'all';
+  if (isDefault) {
+    VIEW = {
+      daily: DATA.daily || [],
+      sessions: DATA.sessions || [],
+      monthly: DATA.monthly || [],
+      projects: DATA.projects || {},
+      projects_by_machine: DATA.projects_by_machine || {},
+      totals: DATA.totals || {},
+      isFiltered: false
+    };
+    return;
+  }
+
+  var daily = [];
+  (DATA.daily || []).forEach(function (d) {
+    var key = dayKey(d);
+    if (FILTERS.from && key < FILTERS.from) return;
+    if (FILTERS.to && key > FILTERS.to) return;
+    if (FILTERS.agent !== 'all') {
+      var ag = (d.metadata && d.metadata.agents) || [];
+      if (ag.indexOf(FILTERS.agent) === -1 && d.agent !== FILTERS.agent) return;
+    }
+    var row = sliceDailyRow(d, FILTERS.account, FILTERS.model);
+    if (row) daily.push(row);
+  });
+
+  var sessions = [];
+  (DATA.sessions || []).forEach(function (s) {
+    var ad = activityDate(s);
+    if (FILTERS.from && (!ad || ad < FILTERS.from)) return;
+    if (FILTERS.to && (!ad || ad > FILTERS.to)) return;
+    if (FILTERS.account !== 'all' && (s.account || 'Unknown') !== FILTERS.account) return;
+    if (FILTERS.agent !== 'all' && (s.agent || 'unknown') !== FILTERS.agent) return;
+    if (FILTERS.project !== 'all' && (s.project || 'Unknown') !== FILTERS.project) return;
+    var row = sliceByModel(s, FILTERS.model);
+    if (row) sessions.push(row);
+  });
+
+  var monthMap = {};
+  daily.forEach(function (d) {
+    var m = dayKey(d).slice(0, 7);
+    if (!m) return;
+    if (!monthMap[m]) monthMap[m] = { month: m, period: m, totalCost: 0, totalTokens: 0 };
+    monthMap[m].totalCost += d.totalCost || 0;
+    monthMap[m].totalTokens += d.totalTokens || 0;
+  });
+  var monthly = Object.keys(monthMap).sort().map(function (k) { return monthMap[k]; });
+
+  var projects = {}, projectsByMachine = {};
+  sessions.forEach(function (s) {
+    var p = s.project || 'Unknown', m = s._machine || 'Local';
+    if (!projects[p]) projects[p] = { tokens: 0, cost: 0, sessions: 0 };
+    projects[p].tokens += s.totalTokens || 0; projects[p].cost += s.totalCost || 0; projects[p].sessions += 1;
+    if (!projectsByMachine[m]) projectsByMachine[m] = {};
+    if (!projectsByMachine[m][p]) projectsByMachine[m][p] = { tokens: 0, cost: 0, sessions: 0 };
+    projectsByMachine[m][p].tokens += s.totalTokens || 0; projectsByMachine[m][p].cost += s.totalCost || 0; projectsByMachine[m][p].sessions += 1;
+  });
+
+  var totalTokens = 0, totalCost = 0, inp = 0, out = 0, cc = 0, cr = 0, c1h = 0;
+  var peakDay = '', peakCost = 0, modelTotals = {};
+  daily.forEach(function (d) {
+    totalTokens += d.totalTokens || 0;
+    totalCost += d.totalCost || 0;
+    inp += d.inputTokens || 0; out += d.outputTokens || 0;
+    cc += d.cacheCreationTokens || 0; cr += d.cacheReadTokens || 0;
+    c1h += cache1h(d);
+    if ((d.totalCost || 0) >= peakCost) { peakCost = d.totalCost || 0; peakDay = dayKey(d); }
+    (d.modelBreakdowns || []).forEach(function (mb) {
+      var mn = mb.modelName || 'unknown';
+      if (!modelTotals[mn]) modelTotals[mn] = { tokens: 0, cost: 0 };
+      modelTotals[mn].tokens += (mb.inputTokens || 0) + (mb.outputTokens || 0) + (mb.cacheCreationTokens || 0) + (mb.cacheReadTokens || 0);
+      modelTotals[mn].cost += mb.cost || 0;
+    });
+  });
+
+  var agents = {}, accounts = {}, lastActivity = '';
+  daily.forEach(function (d) {
+    (d.accountBreakdowns || []).forEach(function (ab) {
+      if (FILTERS.account !== 'all' && ab.account !== FILTERS.account) return;
+      var sliced = sliceByModel(ab, FILTERS.model);
+      if (!sliced) return;
+      var an = ab.account || 'Unknown';
+      if (!accounts[an]) accounts[an] = { tokens: 0, cost: 0, sessions: 0, days_active: 0 };
+      accounts[an].tokens += sliced.totalTokens || 0;
+      accounts[an].cost += sliced.totalCost || 0;
+      accounts[an].days_active += 1;
+    });
+  });
+  sessions.forEach(function (s) {
+    var an = s.agent || 'unknown';
+    if (!agents[an]) agents[an] = { tokens: 0, cost: 0, sessions: 0 };
+    agents[an].tokens += s.totalTokens || 0; agents[an].cost += s.totalCost || 0; agents[an].sessions += 1;
+    var acc = s.account || 'Unknown';
+    if (!accounts[acc]) accounts[acc] = { tokens: 0, cost: 0, sessions: 0, days_active: 0 };
+    accounts[acc].sessions += 1;
+    var act = activityStamp(s);
+    if (act > lastActivity) lastActivity = act;
+  });
+
+  var daysActive = daily.length;
+  var avgDaily = daysActive ? totalCost / daysActive : 0;
+  var maxPlanPeriod = 200 * (daysActive / 30);
+  var ctx = inp + cc + cr;
+  VIEW = {
+    daily: daily,
+    sessions: sessions,
+    monthly: monthly,
+    projects: projects,
+    projects_by_machine: projectsByMachine,
+    isFiltered: true,
+    totals: {
+      tokens: totalTokens,
+      cost: Math.round(totalCost * 100) / 100,
+      sessions: sessions.length,
+      days_active: daysActive,
+      avg_daily_cost: Math.round(avgDaily * 100) / 100,
+      monthly_projection: Math.round(avgDaily * 30 * 100) / 100,
+      annual_projection: Math.round(avgDaily * 365 * 100) / 100,
+      peak_day: peakDay,
+      peak_day_cost: Math.round(peakCost * 100) / 100,
+      last_activity: lastActivity,
+      cache_hit_rate: ctx ? Math.round(cr / ctx * 1000) / 10 : 0,
+      tokens_per_dollar: totalCost ? Math.round(totalTokens / totalCost) : 0,
+      usage_multiple: maxPlanPeriod ? Math.round(totalCost / maxPlanPeriod * 10) / 10 : 0,
+      model_totals: modelTotals,
+      agents: agents,
+      accounts: accounts,
+      token_types: { cache_create_5m: Math.max(0, cc - c1h), cache_create_1h: c1h }
+    }
+  };
+}
+
+function updateFilterSummary() {
+  var el = document.getElementById('filter-summary');
+  var parts = [VIEW.daily.length + ' days', VIEW.sessions.length + ' sessions'];
+  if (FILTERS.from && FILTERS.to && FILTERS.from === FILTERS.to) parts.unshift('Day: ' + FILTERS.from);
+  else if (FILTERS.from || FILTERS.to) parts.unshift((FILTERS.from || 'start') + ' → ' + (FILTERS.to || 'latest'));
+  if (FILTERS.project !== 'all') parts.push('Project filter applies to Sessions & Projects');
+  el.textContent = (VIEW.isFiltered ? 'Filtered: ' : 'Showing all: ') + parts.join(' · ');
+}
+
+function selectDay(dateStr, scrollToPanel) {
+  if (!dateStr) return;
+  SELECTED_DAY = dateStr;
+  var sel = document.getElementById('day-select');
+  if (sel) sel.value = dateStr;
+  renderDayDetail();
+  renderHeatmap();
+  if (scrollToPanel) {
+    var panel = document.getElementById('day-detail');
+    if (panel) panel.scrollIntoView({ behavior: REDUCED ? 'auto' : 'smooth', block: 'start' });
+  }
+}
+
 async function loadData() {
   try {
     var resp = await fetch('data/usage.json');
@@ -320,19 +689,24 @@ async function loadData() {
     document.getElementById('load-error').hidden = false;
     return;
   }
+  populateFilters();
   renderAll(true);
   FIRST_PAINT = false;
 }
 
 function renderAll(animate) {
+  computeView();
+  updateFilterSummary();
   renderOverview(animate);
   renderStats();
   renderDailyChart();
+  renderDayDetail();
   renderDailyMix();
   renderModelChart();
   renderTokenFlow();
   renderMonthly();
   renderHeatmap();
+  renderAccountChart();
   renderAgentChart();
   renderCacheTtl();
   renderProjectChart(currentMachineView);
@@ -352,7 +726,7 @@ function animateCounter(el, target, prefix) {
   })(start);
 }
 function renderOverview(animate) {
-  var t = DATA.totals || {};
+  var t = VIEW.totals || {};
   [['kpi-tokens', t.tokens, ''], ['kpi-cost', t.cost, '$'], ['kpi-sessions', t.sessions, ''], ['kpi-days', t.days_active, '']].forEach(function (x) {
     var el = document.getElementById(x[0]);
     if (animate && !REDUCED) animateCounter(el, x[1] || 0, x[2]); else el.textContent = fmt(x[1], x[2]);
@@ -365,7 +739,7 @@ function renderOverview(animate) {
   document.getElementById('meta-line').textContent = parts.length ? 'Data sources: ' + parts.join(' · ') : '';
 }
 function renderStats() {
-  var t = DATA.totals || {};
+  var t = VIEW.totals || {};
   var cards = [
     ['Avg daily cost', fmt(t.avg_daily_cost, '$')],
     ['Peak day', esc(t.peak_day || '—')],
@@ -385,9 +759,101 @@ function renderStats() {
   }).join('');
 }
 
+// ── Single-day details ──
+function renderDayDetail() {
+  var allDays = DATA.daily || [];
+  var day = allDays.find(function (d) { return dayKey(d) === SELECTED_DAY; });
+  var sel = document.getElementById('day-select');
+  var idx = sel ? sel.selectedIndex : -1;
+  document.getElementById('day-next').disabled = idx <= 0;
+  document.getElementById('day-prev').disabled = idx < 0 || idx >= allDays.length - 1;
+
+  var locked = FILTERS.from === SELECTED_DAY && FILTERS.to === SELECTED_DAY && SELECTED_DAY;
+  var lockBtn = document.getElementById('day-lock-btn');
+  lockBtn.textContent = locked ? 'Show all dates' : 'Filter dashboard to this day';
+  lockBtn.style.background = locked ? 'var(--yellow)' : '';
+
+  document.getElementById('day-label').textContent = SELECTED_DAY || '—';
+  document.getElementById('day-accounts-label').textContent = SELECTED_DAY || '—';
+  document.getElementById('day-sessions-label').textContent = SELECTED_DAY || '—';
+
+  if (!day) {
+    document.getElementById('day-kpis').innerHTML = '<div class="day-kpi"><div class="label">No data</div><div class="value">Select an active date</div></div>';
+    document.querySelector('#day-models-table tbody').innerHTML = '';
+    document.querySelector('#day-accounts-table tbody').innerHTML = '';
+    document.querySelector('#day-sessions-table tbody').innerHTML = '';
+    document.getElementById('day-meta-note').textContent = '';
+    return;
+  }
+
+  var c1h = cache1h(day), cc = day.cacheCreationTokens || 0, c5m = Math.max(0, cc - c1h);
+  var ctx = (day.inputTokens || 0) + cc + (day.cacheReadTokens || 0);
+  var hit = ctx ? (day.cacheReadTokens || 0) / ctx * 100 : 0;
+  var agents = (day.metadata && day.metadata.agents) || [];
+  var machines = day._machines || [];
+
+  var kpis = [
+    ['Total tokens', fmt(day.totalTokens)],
+    ['Total cost', fmt(day.totalCost, '$', { decimals: 2 })],
+    ['Input', fmt(day.inputTokens)],
+    ['Output', fmt(day.outputTokens)],
+    ['Cache read', fmt(day.cacheReadTokens)],
+    ['Cache write (5m / 1h)', fmt(c5m) + ' / ' + fmt(c1h)],
+    ['Cache hit rate', hit.toFixed(1) + '%'],
+    ['Agents', esc(agents.join(', ') || '—')]
+  ];
+  document.getElementById('day-kpis').innerHTML = kpis.map(function (k) {
+    return '<div class="day-kpi"><div class="label">' + k[0] + '</div><div class="value">' + k[1] + '</div></div>';
+  }).join('');
+  document.getElementById('day-meta-note').textContent = machines.length ? ('Machines: ' + machines.join(', ')) : '';
+
+  var mbs = (day.modelBreakdowns || []).slice().sort(function (a, b) { return (b.cost || 0) - (a.cost || 0); });
+  var totalDayCost = day.totalCost || 0;
+  document.querySelector('#day-models-table tbody').innerHTML = mbs.length ? mbs.map(function (mb) {
+    var tot = (mb.inputTokens || 0) + (mb.outputTokens || 0) + (mb.cacheCreationTokens || 0) + (mb.cacheReadTokens || 0);
+    var share = totalDayCost ? ((mb.cost || 0) / totalDayCost * 100).toFixed(1) + '%' : '0%';
+    return '<tr><td>' + esc((mb.modelName || '').replace(/^claude-/, '').replace(/-\d{8}$/, '')) + '</td>' +
+      '<td class="num-cell">' + fmt(mb.inputTokens) + '</td>' +
+      '<td class="num-cell">' + fmt(mb.outputTokens) + '</td>' +
+      '<td class="num-cell">' + fmt(mb.cacheCreationTokens) + '</td>' +
+      '<td class="num-cell">' + fmt(mb.cacheCreation1hTokens || 0) + '</td>' +
+      '<td class="num-cell">' + fmt(mb.cacheReadTokens) + '</td>' +
+      '<td class="num-cell">' + fmt(tot) + '</td>' +
+      '<td class="num-cell"><strong>' + fmt(mb.cost, '$', { decimals: 2 }) + '</strong></td>' +
+      '<td class="num-cell">' + share + '</td></tr>';
+  }).join('') : '<tr><td colspan="9">No per-model breakdown for this day.</td></tr>';
+
+  var abs = (day.accountBreakdowns || []).slice().sort(function (a, b) { return (b.totalCost || 0) - (a.totalCost || 0); });
+  document.querySelector('#day-accounts-table tbody').innerHTML = abs.length ? abs.map(function (ab) {
+    var share = totalDayCost ? ((ab.totalCost || 0) / totalDayCost * 100).toFixed(1) + '%' : '0%';
+    return '<tr><td>' + esc(ab.account || 'Unknown') + '</td>' +
+      '<td class="num-cell">' + fmt(ab.inputTokens) + '</td>' +
+      '<td class="num-cell">' + fmt(ab.outputTokens) + '</td>' +
+      '<td class="num-cell">' + fmt(ab.cacheCreationTokens) + '</td>' +
+      '<td class="num-cell">' + fmt(ab.cacheCreation1hTokens || 0) + '</td>' +
+      '<td class="num-cell">' + fmt(ab.cacheReadTokens) + '</td>' +
+      '<td class="num-cell">' + fmt(ab.totalTokens) + '</td>' +
+      '<td class="num-cell"><strong>' + fmt(ab.totalCost, '$', { decimals: 2 }) + '</strong></td>' +
+      '<td class="num-cell">' + share + '</td></tr>';
+  }).join('') : '<tr><td colspan="9">No per-account breakdown for this day.</td></tr>';
+
+  var daySessions = (DATA.sessions || []).filter(function (s) {
+    return activityDate(s) === SELECTED_DAY;
+  }).sort(function (a, b) { return (b.totalCost || 0) - (a.totalCost || 0); });
+  document.querySelector('#day-sessions-table tbody').innerHTML = daySessions.length ? daySessions.map(function (s) {
+    var cost = s.totalCost || 0, badge = cost > 500 ? 'cost-high' : cost > 50 ? 'cost-med' : 'cost-low';
+    var name = s.project || s.projectPath || (s.sessionId || '').substring(0, 20) + '...';
+    return '<tr><td>' + esc(name) + '</td><td>' + esc(s.account || '—') + '</td><td>' + esc(s.agent || '—') + '</td>' +
+      '<td class="num-cell">' + fmt(s.totalTokens) + '</td>' +
+      '<td><span class="cost-badge ' + badge + '">' + fmt(cost, '$', { decimals: 2 }) + '</span></td>' +
+      '<td>' + esc(shortModels(s.modelsUsed)) + '</td>' +
+      '<td class="num-cell">' + esc(activityLabel(activityStamp(s))) + '</td></tr>';
+  }).join('') : '<tr><td colspan="7">No sessions had last-activity on ' + esc(SELECTED_DAY) + '.</td></tr>';
+}
+
 // ── Charts ──
 function renderDailyChart() {
-  var daily = DATA.daily || [];
+  var daily = VIEW.daily || [];
   mk('daily-chart', {
     type: 'bar',
     data: { labels: daily.map(dayKey), datasets: [
@@ -395,6 +861,12 @@ function renderDailyChart() {
       Object.assign({ label: 'Tokens', data: daily.map(function (d) { return d.totalTokens; }), backgroundColor: '#5ca9ff', yAxisID: 'y1' }, BAR, { borderWidth: 1 })
     ] },
     options: {
+      onClick: function (_evt, elements) {
+        if (elements && elements.length) {
+          var d = daily[elements[0].index];
+          if (d) selectDay(dayKey(d), true);
+        }
+      },
       plugins: { legend: LEGEND, tooltip: { callbacks: { label: function (c) { return c.dataset.label + ': ' + (c.dataset.yAxisID === 'y' ? fmt(c.raw, '$', { decimals: 2 }) : fmt(c.raw)); } } } },
       scales: {
         x: ax({ ticks: { color: '#000', maxRotation: 45 } }),
@@ -405,7 +877,7 @@ function renderDailyChart() {
   });
 }
 function renderDailyMix() {
-  var daily = DATA.daily || [];
+  var daily = VIEW.daily || [];
   function pct(d, key) {
     var total = (d.inputTokens || 0) + (d.outputTokens || 0) + (d.cacheCreationTokens || 0) + (d.cacheReadTokens || 0);
     return total ? (d[key] || 0) / total * 100 : 0;
@@ -427,8 +899,20 @@ function renderDailyMix() {
     }
   });
 }
+function renderAccountChart() {
+  var accounts = (VIEW.totals || {}).accounts || {};
+  var names = Object.keys(accounts).sort(function (a, b) { return (accounts[b].cost || 0) - (accounts[a].cost || 0); });
+  mk('account-chart', {
+    type: 'bar',
+    data: { labels: names, datasets: [Object.assign({ label: 'Cost ($)', data: names.map(function (n) { return accounts[n].cost; }), backgroundColor: names.map(function (_, i) { return PALETTE[i % PALETTE.length]; }) }, BAR)] },
+    options: {
+      plugins: { legend: { display: false }, tooltip: { callbacks: { label: function (c) { var d = accounts[names[c.dataIndex]]; return fmt(c.raw, '$', { decimals: 2 }) + '  ·  ' + (d.sessions || 0) + ' sessions  ·  ' + fmt(d.tokens) + ' tokens'; } } } },
+      scales: { x: ax(), y: ax({ ticks: { color: '#000', callback: function (v) { return fmt(v, '$'); } } }) }
+    }
+  });
+}
 function renderAgentChart() {
-  var agents = (DATA.totals || {}).agents || {}, names = Object.keys(agents);
+  var agents = (VIEW.totals || {}).agents || {}, names = Object.keys(agents);
   mk('agent-chart', {
     type: 'bar',
     data: { labels: names, datasets: [Object.assign({ label: 'Cost ($)', data: names.map(function (n) { return agents[n].cost; }), backgroundColor: names.map(function (_, i) { return PALETTE[i % PALETTE.length]; }) }, BAR)] },
@@ -439,7 +923,7 @@ function renderAgentChart() {
   });
 }
 function renderCacheTtl() {
-  var types = (DATA.totals || {}).token_types || {};
+  var types = (VIEW.totals || {}).token_types || {};
   var values = [types.cache_create_5m || 0, types.cache_create_1h || 0];
   mk('cache-ttl-chart', {
     type: 'doughnut',
@@ -448,7 +932,7 @@ function renderCacheTtl() {
   });
 }
 function renderModelChart() {
-  var models = (DATA.totals || {}).model_totals || {}, names = Object.keys(models);
+  var models = (VIEW.totals || {}).model_totals || {}, names = Object.keys(models);
   mk('model-chart', {
     type: 'doughnut',
     data: { labels: names.map(function (n) { return n.replace(/^claude-/, '').replace(/-\d{8}$/, ''); }), datasets: [{ data: names.map(function (n) { return models[n].cost; }), backgroundColor: PALETTE, borderColor: '#000', borderWidth: 3 }] },
@@ -457,7 +941,7 @@ function renderModelChart() {
 }
 function renderTokenFlow() {
   var s = [0, 0, 0, 0];
-  (DATA.daily || []).forEach(function (d) { s[0] += d.inputTokens || 0; s[1] += d.outputTokens || 0; s[2] += d.cacheCreationTokens || 0; s[3] += d.cacheReadTokens || 0; });
+  (VIEW.daily || []).forEach(function (d) { s[0] += d.inputTokens || 0; s[1] += d.outputTokens || 0; s[2] += d.cacheCreationTokens || 0; s[3] += d.cacheReadTokens || 0; });
   mk('flow-chart', {
     type: 'bar',
     data: { labels: ['Input', 'Output', 'Cache create', 'Cache read'], datasets: [Object.assign({ label: 'Tokens', data: s, backgroundColor: ['#5ca9ff', '#5be49b', '#b8a2ff', '#ffde59'] }, BAR)] },
@@ -469,7 +953,7 @@ function renderTokenFlow() {
   });
 }
 function renderMonthly() {
-  var m = DATA.monthly || [];
+  var m = VIEW.monthly || [];
   mk('monthly-chart', {
     type: 'bar',
     data: { labels: m.map(function (x) { return x.month || x.period; }), datasets: [Object.assign({ label: 'Cost ($)', data: m.map(function (x) { return x.totalCost; }), backgroundColor: '#ff9f43' }, BAR)] },
@@ -480,15 +964,18 @@ function renderMonthly() {
   });
 }
 function renderHeatmap() {
-  var daily = DATA.daily || [], el = document.getElementById('heatmap');
+  var daily = VIEW.daily || [], el = document.getElementById('heatmap');
   var colors = ['#ffffff', '#fff3b0', '#ffde59', '#ff9f43', '#ff5a4f'];
   var max = Math.max.apply(null, daily.map(function (d) { return d.totalCost; })) || 1;
   el.innerHTML = '';
   daily.forEach(function (d) {
+    var k = dayKey(d);
     var c = document.createElement('div');
-    c.className = 'heatmap-cell';
+    c.className = 'heatmap-cell' + (k === SELECTED_DAY ? ' selected' : '');
     c.style.background = colors[Math.min(Math.floor(d.totalCost / max * colors.length), colors.length - 1)];
-    c.dataset.tooltip = dayKey(d) + ': ' + fmt(d.totalCost, '$');
+    c.dataset.tooltip = k + ': ' + fmt(d.totalCost, '$');
+    c.title = 'Click to inspect ' + k;
+    c.addEventListener('click', function () { selectDay(k, true); });
     el.appendChild(c);
   });
 }
@@ -497,8 +984,8 @@ function renderHeatmap() {
 var currentMachineView = 'combined';
 function renderProjectChart(view) {
   view = view || 'combined'; currentMachineView = view;
-  var projects = (view === 'combined' || !DATA.projects_by_machine) ? (DATA.projects || {}) : (DATA.projects_by_machine[view] || {});
-  var sorted = Object.entries(projects).filter(function (e) { return e[1].cost > 1; }).sort(function (a, b) { return b[1].cost - a[1].cost; });
+  var projects = (view === 'combined' || !VIEW.projects_by_machine) ? (VIEW.projects || {}) : (VIEW.projects_by_machine[view] || {});
+  var sorted = Object.entries(projects).filter(function (e) { return e[1].cost > 0; }).sort(function (a, b) { return b[1].cost - a[1].cost; });
   mk('project-chart', {
     type: 'bar',
     data: { labels: sorted.map(function (e) { return e[0]; }), datasets: [Object.assign({ label: 'Cost ($)', data: sorted.map(function (e) { return e[1].cost; }), backgroundColor: sorted.map(function (_, i) { return PALETTE[i % PALETTE.length]; }) }, BAR)] },
@@ -508,7 +995,7 @@ function renderProjectChart(view) {
       scales: { x: ax({ ticks: { color: '#000', callback: function (v) { return fmt(v, '$'); } } }), y: ax({ grid: { display: false } }) }
     }
   });
-  var names = Object.keys(DATA.projects_by_machine || {});
+  var names = Object.keys(VIEW.projects_by_machine || {});
   if (names.length > 1) {
     var box = document.getElementById('machine-toggle'), wrap = box.querySelector('.seg');
     box.style.display = 'block';
@@ -524,7 +1011,7 @@ function renderProjectChart(view) {
 
 // ── Plan comparison ──
 function renderComparison() {
-  var t = DATA.totals || {}, cost = t.cost || 0, days = t.days_active || 30;
+  var t = VIEW.totals || {}, cost = t.cost || 0, days = t.days_active || 0;
   var maxPlan = Math.round(days / 30 * 200), multiple = t.usage_multiple || (maxPlan ? Math.round(cost / maxPlan) : 0);
   var items = [
     { label: 'Free tier', value: 0, color: 'var(--green)' },
@@ -543,18 +1030,28 @@ function renderComparison() {
 // ── Sessions (paginated; listeners bound once) ──
 var SESSION_PAGE = 0, PER_PAGE = 15;
 function renderSessionPage() {
-  var all = (DATA.sessions || []).slice().sort(function (a, b) { return b.totalCost - a.totalCost; });
+  var q = (FILTERS.search || '').trim().toLowerCase();
+  var all = (VIEW.sessions || []).filter(function (s) {
+    if (!q) return true;
+    var hay = [s.project, s.account, s.sessionId, s.agent, (s.modelsUsed || []).join(' ')].join(' ').toLowerCase();
+    return hay.indexOf(q) !== -1;
+  }).slice().sort(function (a, b) {
+    if (FILTERS.sort === 'tokens') return (b.totalTokens || 0) - (a.totalTokens || 0);
+    if (FILTERS.sort === 'recent') return activityStamp(b).localeCompare(activityStamp(a));
+    return (b.totalCost || 0) - (a.totalCost || 0);
+  });
   var hasM = Object.keys(DATA.sources || {}).length > 1, head = document.querySelector('#session-table thead tr');
   if (hasM && !document.getElementById('th-machine')) {
     var th = document.createElement('th'); th.id = 'th-machine'; th.textContent = 'Machine'; head.insertBefore(th, head.children[1]);
   }
   var pages = Math.max(1, Math.ceil(all.length / PER_PAGE));
   SESSION_PAGE = Math.min(SESSION_PAGE, pages - 1);
-  document.querySelector('#session-table tbody').innerHTML = all.slice(SESSION_PAGE * PER_PAGE, (SESSION_PAGE + 1) * PER_PAGE).map(function (s) {
+  document.querySelector('#session-table tbody').innerHTML = all.length ? all.slice(SESSION_PAGE * PER_PAGE, (SESSION_PAGE + 1) * PER_PAGE).map(function (s) {
     var cost = s.totalCost || 0, badge = cost > 500 ? 'cost-high' : cost > 50 ? 'cost-med' : 'cost-low';
     var name = s.project || s.projectPath || (s.sessionId || '').substring(0, 20) + '...';
     var active = activityStamp(s);
     return '<tr><td>' + esc(name) + '</td>' + (hasM ? '<td>' + esc(s._machine || '?') + '</td>' : '') +
+      '<td>' + esc(s.account || '—') + '</td>' +
       '<td>' + esc(s.agent || '—') + '</td>' +
       '<td class="num-cell">' + fmt(s.inputTokens) + '</td>' +
       '<td class="num-cell">' + fmt(s.outputTokens) + '</td>' +
@@ -564,11 +1061,84 @@ function renderSessionPage() {
       '<td class="num-cell">' + fmt(s.totalTokens) + '</td><td><span class="cost-badge ' + badge + '">' + fmt(cost, '$', { decimals: 2 }) + '</span></td>' +
       '<td>' + esc(shortModels(s.modelsUsed)) + '</td>' +
       '<td class="num-cell" title="' + esc(active) + '">' + esc(activityLabel(active)) + '</td></tr>';
-  }).join('');
+  }).join('') : '<tr><td colspan="13">No sessions match the current filters.</td></tr>';
   document.getElementById('page-info').textContent = 'Page ' + (SESSION_PAGE + 1) + ' of ' + pages + ' (' + all.length + ' sessions)';
   document.getElementById('prev-page').disabled = SESSION_PAGE === 0;
   document.getElementById('next-page').disabled = SESSION_PAGE >= pages - 1;
 }
+
+function applyFilters(presetName) {
+  document.querySelectorAll('.preset-btn').forEach(function (b) {
+    b.classList.toggle('active', presetName ? b.dataset.range === presetName : false);
+  });
+  SESSION_PAGE = 0;
+  if (DATA) renderAll(false);
+}
+
+document.getElementById('filter-from').addEventListener('change', function (e) { FILTERS.from = e.target.value; applyFilters(); });
+document.getElementById('filter-to').addEventListener('change', function (e) { FILTERS.to = e.target.value; applyFilters(); });
+document.getElementById('filter-account').addEventListener('change', function (e) { FILTERS.account = e.target.value; applyFilters(); });
+document.getElementById('filter-model').addEventListener('change', function (e) { FILTERS.model = e.target.value; applyFilters(); });
+document.getElementById('filter-agent').addEventListener('change', function (e) { FILTERS.agent = e.target.value; applyFilters(); });
+document.getElementById('filter-project').addEventListener('change', function (e) { FILTERS.project = e.target.value; applyFilters(); });
+document.getElementById('session-search').addEventListener('input', function (e) { FILTERS.search = e.target.value; SESSION_PAGE = 0; if (DATA) renderSessionPage(); });
+document.getElementById('session-sort').addEventListener('change', function (e) { FILTERS.sort = e.target.value; SESSION_PAGE = 0; if (DATA) renderSessionPage(); });
+
+document.getElementById('filter-reset').addEventListener('click', function () {
+  FILTERS.from = ''; FILTERS.to = ''; FILTERS.account = 'all'; FILTERS.model = 'all'; FILTERS.agent = 'all'; FILTERS.project = 'all'; FILTERS.search = ''; FILTERS.sort = 'cost';
+  ['filter-from', 'filter-to', 'session-search'].forEach(function (id) { document.getElementById(id).value = ''; });
+  ['filter-account', 'filter-model', 'filter-agent', 'filter-project'].forEach(function (id) { document.getElementById(id).value = 'all'; });
+  document.getElementById('session-sort').value = 'cost';
+  applyFilters('all');
+});
+
+document.querySelectorAll('.preset-btn').forEach(function (btn) {
+  btn.addEventListener('click', function () {
+    var range = btn.dataset.range;
+    var days = (DATA && DATA.daily || []).map(dayKey).filter(Boolean).sort();
+    var latest = days[days.length - 1] || '';
+    if (range === 'all') {
+      FILTERS.from = ''; FILTERS.to = '';
+    } else if (range === 'today') {
+      FILTERS.from = latest; FILTERS.to = latest;
+      if (latest) SELECTED_DAY = latest;
+    } else if (range === 'month' && latest) {
+      FILTERS.from = latest.slice(0, 7) + '-01'; FILTERS.to = latest;
+    } else if (latest) {
+      var d = new Date(latest + 'T00:00:00Z');
+      d.setUTCDate(d.getUTCDate() - (Number(range) - 1));
+      FILTERS.from = d.toISOString().slice(0, 10); FILTERS.to = latest;
+    }
+    document.getElementById('filter-from').value = FILTERS.from;
+    document.getElementById('filter-to').value = FILTERS.to;
+    applyFilters(range);
+  });
+});
+
+document.getElementById('day-select').addEventListener('change', function (e) { selectDay(e.target.value, false); });
+document.getElementById('day-prev').addEventListener('click', function () {
+  var sel = document.getElementById('day-select');
+  if (sel.selectedIndex < sel.options.length - 1) selectDay(sel.options[sel.selectedIndex + 1].value, false);
+});
+document.getElementById('day-next').addEventListener('click', function () {
+  var sel = document.getElementById('day-select');
+  if (sel.selectedIndex > 0) selectDay(sel.options[sel.selectedIndex - 1].value, false);
+});
+document.getElementById('day-lock-btn').addEventListener('click', function () {
+  if (!SELECTED_DAY) return;
+  if (FILTERS.from === SELECTED_DAY && FILTERS.to === SELECTED_DAY) {
+    FILTERS.from = ''; FILTERS.to = '';
+    document.getElementById('filter-from').value = '';
+    document.getElementById('filter-to').value = '';
+    applyFilters('all');
+  } else {
+    FILTERS.from = SELECTED_DAY; FILTERS.to = SELECTED_DAY;
+    document.getElementById('filter-from').value = SELECTED_DAY;
+    document.getElementById('filter-to').value = SELECTED_DAY;
+    applyFilters();
+  }
+});
+
 document.getElementById('prev-page').addEventListener('click', function () { if (SESSION_PAGE > 0) { SESSION_PAGE--; renderSessionPage(); } });
 document.getElementById('next-page').addEventListener('click', function () { SESSION_PAGE++; renderSessionPage(); });
 

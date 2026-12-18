@@ -67,6 +67,181 @@ DASHBOARD_KEYWORDS = ['claude-usage-dashboard', 'usage dashboard', 'ccusage', 'm
 QIRA_KEYWORDS = ['qira-website', 'qira-hq', 'qira llc', 'qira.ai']
 
 CLAUDE_PROJECTS_DIR = Path.home() / ".claude" / "projects"
+ACCOUNTS_FILE = Path(__file__).parent / "accounts.json"
+
+
+def load_account_labels():
+    """Load optional friendly account labels from scripts/accounts.json."""
+    if not ACCOUNTS_FILE.is_file():
+        return {}
+    try:
+        data = json.loads(ACCOUNTS_FILE.read_text(encoding="utf-8"))
+        return data if isinstance(data, dict) else {}
+    except Exception:
+        return {}
+
+
+def resolve_account_label(account_uuid, agent, labels):
+    """Resolve a public-safe display label (never emits raw email to usage.json)."""
+    if account_uuid:
+        short = account_uuid[:8]
+        entry = labels.get(account_uuid) or labels.get(short)
+        if isinstance(entry, dict):
+            return entry.get("label") or f"Claude ({short})"
+        if isinstance(entry, str) and entry.strip():
+            return entry.strip()
+        return f"Claude ({short})"
+    if agent == "antigravity":
+        return "Antigravity"
+    return agent.title() if agent and agent != "unknown" else "Unknown"
+
+
+def scan_claude_accounts():
+    """Scan local Claude JSONL logs once for session and daily-model account attribution."""
+    session_accounts = {}
+    msg_tokens = {}
+    if not CLAUDE_PROJECTS_DIR.exists():
+        return session_accounts, {}
+
+    for path in CLAUDE_PROJECTS_DIR.rglob("*.jsonl"):
+        sid = path.stem
+        file_acct = ""
+        file_org = ""
+        try:
+            with path.open("r", encoding="utf-8", errors="ignore") as f:
+                for line in f:
+                    if "accountUuid" not in line and "organizationUuid" not in line and '"usage"' not in line:
+                        continue
+                    try:
+                        obj = json.loads(line)
+                    except json.JSONDecodeError:
+                        continue
+                    acct = obj.get("accountUuid") or ""
+                    org = obj.get("organizationUuid") or ""
+                    if acct and not file_acct:
+                        file_acct = acct
+                    if org and not file_org:
+                        file_org = org
+                    msg = obj.get("message")
+                    if isinstance(msg, dict) and isinstance(msg.get("usage"), dict):
+                        use_acct = acct or file_acct
+                        ts = obj.get("timestamp")
+                        model = msg.get("model") or ""
+                        if use_acct and ts and model:
+                            try:
+                                dt = datetime.fromisoformat(ts.replace("Z", "+00:00")).astimezone()
+                                dkey = dt.strftime("%Y-%m-%d")
+                            except ValueError:
+                                continue
+                            u = msg["usage"]
+                            tot = (
+                                int(u.get("input_tokens") or 0)
+                                + int(u.get("output_tokens") or 0)
+                                + int(u.get("cache_creation_input_tokens") or 0)
+                                + int(u.get("cache_read_input_tokens") or 0)
+                            )
+                            mid = msg.get("id") or obj.get("uuid") or ""
+                            rid = obj.get("requestId") or ""
+                            msg_tokens[(dkey, model, use_acct, mid, rid)] = tot
+        except (OSError, UnicodeDecodeError):
+            continue
+        if file_acct or file_org:
+            prev_acct, prev_org = session_accounts.get(sid, ("", ""))
+            session_accounts[sid] = (file_acct or prev_acct, file_org or prev_org)
+
+    daily_model_acct = {}
+    for (dkey, model, acct, _mid, _rid), tot in msg_tokens.items():
+        bucket = daily_model_acct.setdefault((dkey, model), {})
+        bucket[acct] = bucket.get(acct, 0) + tot
+
+    return session_accounts, daily_model_acct
+
+
+def _allocate_int(total, weights):
+    """Split an integer proportionally across weights, preserving the exact sum."""
+    w_sum = sum(weights)
+    if total <= 0 or w_sum <= 0:
+        return [0] * len(weights)
+    raw = [total * w / w_sum for w in weights]
+    floored = [int(x) for x in raw]
+    rem = total - sum(floored)
+    if rem > 0:
+        order = sorted(range(len(weights)), key=lambda i: (raw[i] - floored[i], weights[i]), reverse=True)
+        for i in order[:rem]:
+            floored[i] += 1
+    return floored
+
+
+def build_daily_account_breakdowns(daily_list, daily_model_acct, labels):
+    """Attach per-account breakdowns (with nested modelBreakdowns) to each daily record."""
+    for d in daily_list:
+        dkey = period_of(d)
+        day_agents = ((d.get("metadata") or {}).get("agents") or [])
+        fallback_agent = day_agents[0] if len(day_agents) == 1 else (day_agents[0] if "antigravity" in day_agents else "unknown")
+        by_acct = {}
+
+        for mb in d.get("modelBreakdowns") or []:
+            model = mb.get("modelName") or "unknown"
+            weights_map = daily_model_acct.get((dkey, model)) or {}
+            if not weights_map:
+                acct_uuid = ""
+                acct_label = resolve_account_label("", fallback_agent, labels)
+                acct_id = "antigravity" if acct_label == "Antigravity" else "unknown"
+                splits = [(acct_label, acct_id, mb)]
+            else:
+                accts = sorted(weights_map.keys())
+                weights = [weights_map[a] for a in accts]
+                w_sum = sum(weights)
+                inps = _allocate_int(int(mb.get("inputTokens") or 0), weights)
+                outs = _allocate_int(int(mb.get("outputTokens") or 0), weights)
+                ccs = _allocate_int(int(mb.get("cacheCreationTokens") or 0), weights)
+                c1hs = _allocate_int(int(mb.get("cacheCreation1hTokens") or 0), weights)
+                crs = _allocate_int(int(mb.get("cacheReadTokens") or 0), weights)
+                total_cost = float(mb.get("cost") or 0)
+                splits = []
+                for idx, acct_uuid in enumerate(accts):
+                    share = weights[idx] / w_sum if w_sum else 0
+                    sub_mb = {
+                        "modelName": model,
+                        "inputTokens": inps[idx],
+                        "outputTokens": outs[idx],
+                        "cacheCreationTokens": ccs[idx],
+                        "cacheCreation1hTokens": c1hs[idx],
+                        "cacheReadTokens": crs[idx],
+                        "cost": total_cost * share,
+                    }
+                    splits.append((resolve_account_label(acct_uuid, "claude", labels), acct_uuid[:8], sub_mb))
+
+            for acct_label, acct_id, sub_mb in splits:
+                entry = by_acct.setdefault(acct_label, {
+                    "account": acct_label,
+                    "accountId": acct_id,
+                    "inputTokens": 0,
+                    "outputTokens": 0,
+                    "cacheCreationTokens": 0,
+                    "cacheCreation1hTokens": 0,
+                    "cacheReadTokens": 0,
+                    "totalTokens": 0,
+                    "totalCost": 0.0,
+                    "modelsUsed": [],
+                    "modelBreakdowns": [],
+                })
+                entry["inputTokens"] += sub_mb.get("inputTokens", 0)
+                entry["outputTokens"] += sub_mb.get("outputTokens", 0)
+                entry["cacheCreationTokens"] += sub_mb.get("cacheCreationTokens", 0)
+                entry["cacheCreation1hTokens"] += sub_mb.get("cacheCreation1hTokens", 0)
+                entry["cacheReadTokens"] += sub_mb.get("cacheReadTokens", 0)
+                entry["totalTokens"] += (
+                    sub_mb.get("inputTokens", 0) + sub_mb.get("outputTokens", 0)
+                    + sub_mb.get("cacheCreationTokens", 0) + sub_mb.get("cacheReadTokens", 0)
+                )
+                entry["totalCost"] += float(sub_mb.get("cost") or 0)
+                if sub_mb["modelName"] not in entry["modelsUsed"]:
+                    entry["modelsUsed"].append(sub_mb["modelName"])
+                entry["modelBreakdowns"].append(sub_mb)
+
+        d["accountBreakdowns"] = sorted(by_acct.values(), key=lambda x: x["totalCost"], reverse=True)
+        d["accounts"] = [x["account"] for x in d["accountBreakdowns"]]
 
 
 def get_session_project_path(session_id):
@@ -613,6 +788,18 @@ def main():
         if not split_done:
             session_list.append(s)
 
+    # ── Account attribution from local Claude JSONL logs ──
+    account_labels = load_account_labels()
+    session_accounts, daily_model_acct = scan_claude_accounts()
+    for s in session_list:
+        base_sid = (s.get("sessionId") or "").split("--")[0]
+        acct_uuid, org_uuid = session_accounts.get(base_sid, ("", ""))
+        s["account"] = resolve_account_label(acct_uuid, s.get("agent") or "unknown", account_labels)
+        s["accountId"] = acct_uuid[:8] if acct_uuid else (s.get("agent") or "unknown")
+        s["organizationId"] = org_uuid[:8] if org_uuid else ""
+
+    build_daily_account_breakdowns(daily_list, daily_model_acct, account_labels)
+
     # ── Calculate totals ──
     total_tokens = sum(d["totalTokens"] for d in daily_list)
     total_cost = sum(d["totalCost"] for d in daily_list)
@@ -655,6 +842,26 @@ def main():
         bucket["cost"] += s.get("totalCost", 0)
         bucket["sessions"] += 1
         bucket["cacheCreation1hTokens"] += s.get("cacheCreation1hTokens", 0)
+
+    accounts = {}
+    for d in daily_list:
+        for ab in d.get("accountBreakdowns") or []:
+            aname = ab["account"]
+            bucket = accounts.setdefault(aname, {
+                "accountId": ab.get("accountId", ""),
+                "tokens": 0, "cost": 0.0, "sessions": 0, "days_active": 0, "cacheCreation1hTokens": 0,
+            })
+            bucket["tokens"] += ab.get("totalTokens", 0)
+            bucket["cost"] += ab.get("totalCost", 0.0)
+            bucket["days_active"] += 1
+            bucket["cacheCreation1hTokens"] += ab.get("cacheCreation1hTokens", 0)
+    for s in session_list:
+        aname = s.get("account") or "Unknown"
+        bucket = accounts.setdefault(aname, {
+            "accountId": s.get("accountId", ""),
+            "tokens": 0, "cost": 0.0, "sessions": 0, "days_active": 0, "cacheCreation1hTokens": 0,
+        })
+        bucket["sessions"] += 1
 
     # Burn rate
     avg_daily = total_cost / max(days_active, 1)
@@ -750,6 +957,7 @@ def main():
             "usage_multiple": round(usage_multiple, 1),
             "model_totals": model_totals,
             "agents": agents,
+            "accounts": accounts,
             "token_types": {
                 "input": input_total,
                 "output": output_total,

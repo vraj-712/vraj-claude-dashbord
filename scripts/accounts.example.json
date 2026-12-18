@@ -1,0 +1,23 @@
+{
+  "4168b3c5": {
+    "label": "Work Account",
+    "owner_name": "Your Name",
+    "email": "work@example.com",
+    "organization_name": "Work Org"
+  },
+  "db23cf76": {
+    "label": "Personal Account",
+    "owner_name": "Your Name",
+    "email": "personal@example.com"
+  },
+  "980342ef": {
+    "label": "Team Account 2",
+    "owner_name": "Teammate Name",
+    "email": "team2@example.com"
+  },
+  "4a883dcb": {
+    "label": "Client Account",
+    "owner_name": "Client Name",
+    "email": "client@example.com"
+  }
+}

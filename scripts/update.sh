@@ -145,6 +145,17 @@ python3 scripts/merge.py "${MERGE_ARGS[@]}"
 log "Usage data merged successfully."
 
 # ------------------------------------------------------------
+# Local Docker PostgreSQL sync
+# ------------------------------------------------------------
+
+log "Syncing usage data to local Docker PostgreSQL..."
+if python3 "$PROJECT_DIR/scripts/pg_sync.py"; then
+    log "PostgreSQL sync step finished."
+else
+    error "PostgreSQL sync failed. Continuing with git."
+fi
+
+# ------------------------------------------------------------
 # Git operations
 # ------------------------------------------------------------
 

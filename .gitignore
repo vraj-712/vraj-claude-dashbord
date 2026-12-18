@@ -1,1 +1,8 @@
 logs/
+.venv/
+.env
+__pycache__/
+scripts/accounts.json
+
+
+
