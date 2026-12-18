@@ -140,11 +140,11 @@
     },
     {
       "agent": "claude",
-      "cacheCreationTokens": 21743266,
-      "cacheReadTokens": 891589978,
-      "inputTokens": 7392,
+      "cacheCreationTokens": 21767276,
+      "cacheReadTokens": 905572484,
+      "inputTokens": 7430,
       "metadata": {
-        "lastActivity": "2026-12-18T11:40:57.797Z"
+        "lastActivity": "2026-12-18T12:40:56.159Z"
       },
       "modelBreakdowns": [
         {
@@ -157,23 +157,23 @@
           "outputTokens": 1615305
         },
         {
-          "cacheCreation1hTokens": 2115551,
-          "cacheCreationTokens": 12346410,
-          "cacheReadTokens": 666088829,
-          "cost": 125.79309839999975,
-          "inputTokens": 5972,
+          "cacheCreation1hTokens": 2139561,
+          "cacheCreationTokens": 12370420,
+          "cacheReadTokens": 680071335,
+          "cost": 127.4164349999998,
+          "inputTokens": 6010,
           "modelName": "claude-sonnet-5-5",
-          "outputTokens": 2513292
+          "outputTokens": 2526189
         }
       ],
       "modelsUsed": [
         "claude-sonnet-5-5",
         "claude-opus-5-5"
       ],
-      "outputTokens": 4128597,
+      "outputTokens": 4141494,
       "period": "b9698cd0-3e6b-4065-aca6-2de84ef732c2",
-      "totalCost": 253.75705120000018,
-      "totalTokens": 917469233
+      "totalCost": 255.3803878000002,
+      "totalTokens": 931488684
     },
     {
       "agent": "claude",
@@ -352,30 +352,30 @@
     },
     {
       "agent": "claude",
-      "cacheCreationTokens": 3980709,
-      "cacheReadTokens": 113070038,
-      "inputTokens": 2366,
+      "cacheCreationTokens": 4087505,
+      "cacheReadTokens": 114445063,
+      "inputTokens": 2402,
       "metadata": {
-        "lastActivity": "2026-12-18T12:18:18.714Z"
+        "lastActivity": "2026-12-18T12:32:22.389Z"
       },
       "modelBreakdowns": [
         {
-          "cacheCreation1hTokens": 142958,
-          "cacheCreationTokens": 3980709,
-          "cacheReadTokens": 113070038,
-          "cost": 30.143515300000004,
-          "inputTokens": 2366,
+          "cacheCreation1hTokens": 198929,
+          "cacheCreationTokens": 4087505,
+          "cacheReadTokens": 114445063,
+          "cost": 30.742506300000002,
+          "inputTokens": 2402,
           "modelName": "claude-sonnet-5-5",
-          "outputTokens": 866557
+          "outputTokens": 877604
         }
       ],
       "modelsUsed": [
         "claude-sonnet-5-5"
       ],
-      "outputTokens": 866557,
+      "outputTokens": 877604,
       "period": "d188c1ad-158a-431c-94b7-56644ac97a2d",
-      "totalCost": 30.143515300000004,
-      "totalTokens": 117919670
+      "totalCost": 30.742506300000002,
+      "totalTokens": 119412574
     },
     {
       "agent": "claude",
@@ -667,6 +667,32 @@
       "totalTokens": 4980691
     },
     {
+      "agent": "antigravity",
+      "cacheCreationTokens": 0,
+      "cacheReadTokens": 8507761,
+      "inputTokens": 519755,
+      "metadata": {
+        "lastActivity": "2026-12-18T12:41:19.950Z"
+      },
+      "modelBreakdowns": [
+        {
+          "cacheCreationTokens": 0,
+          "cacheReadTokens": 8507761,
+          "cost": 2.2796970749999996,
+          "inputTokens": 519755,
+          "modelName": "gemini-4-hydrogen",
+          "outputTokens": 88973
+        }
+      ],
+      "modelsUsed": [
+        "gemini-4-hydrogen"
+      ],
+      "outputTokens": 88973,
+      "period": "392e5725-fcc1-4a1f-a9ee-4f2648385042",
+      "totalCost": 2.2796970749999996,
+      "totalTokens": 9142447
+    },
+    {
       "agent": "claude",
       "cacheCreationTokens": 145964,
       "cacheReadTokens": 8910487,
@@ -800,32 +826,6 @@
       "period": "6cceab07-bf4c-4e37-850d-97450deec8fe",
       "totalCost": 1.4928788,
       "totalTokens": 1922438
-    },
-    {
-      "agent": "antigravity",
-      "cacheCreationTokens": 0,
-      "cacheReadTokens": 3646210,
-      "inputTokens": 236815,
-      "metadata": {
-        "lastActivity": "2026-12-18T11:55:16.745Z"
-      },
-      "modelBreakdowns": [
-        {
-          "cacheCreationTokens": 0,
-          "cacheReadTokens": 3646210,
-          "cost": 1.11447075,
-          "inputTokens": 236815,
-          "modelName": "gemini-4-hydrogen",
-          "outputTokens": 48515
-        }
-      ],
-      "modelsUsed": [
-        "gemini-4-hydrogen"
-      ],
-      "outputTokens": 48515,
-      "period": "392e5725-fcc1-4a1f-a9ee-4f2648385042",
-      "totalCost": 1.11447075,
-      "totalTokens": 3947796
     },
     {
       "agent": "claude",
@@ -1792,11 +1792,11 @@
     }
   ],
   "totals": {
-    "cacheCreationTokens": 260219837,
-    "cacheReadTokens": 9510203157,
-    "inputTokens": 778225,
-    "outputTokens": 54032263,
-    "totalCost": 3331.388127599997,
-    "totalTokens": 9825280884
+    "cacheCreationTokens": 260350643,
+    "cacheReadTokens": 9530422239,
+    "inputTokens": 1061239,
+    "outputTokens": 54096665,
+    "totalCost": 3334.7756815249973,
+    "totalTokens": 9845987890
   }
 }
