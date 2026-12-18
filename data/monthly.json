@@ -107,9 +107,9 @@
     },
     {
       "agent": "all",
-      "cacheCreationTokens": 249939948,
-      "cacheReadTokens": 9035201120,
-      "inputTokens": 652998,
+      "cacheCreationTokens": 251210074,
+      "cacheReadTokens": 9096338532,
+      "inputTokens": 752120,
       "metadata": {
         "agents": [
           "antigravity",
@@ -127,21 +127,21 @@
           "outputTokens": 24973421
         },
         {
-          "cacheCreation1hTokens": 11904350,
-          "cacheCreationTokens": 122235641,
-          "cacheReadTokens": 4305270216,
-          "cost": 1027.4108731000003,
-          "inputTokens": 58952,
+          "cacheCreation1hTokens": 11979103,
+          "cacheCreationTokens": 123505767,
+          "cacheReadTokens": 4363481406,
+          "cost": 1039.0766166000003,
+          "inputTokens": 59862,
           "modelName": "claude-sonnet-5-5",
-          "outputTokens": 27332032
+          "outputTokens": 27587568
         },
         {
           "cacheCreationTokens": 0,
-          "cacheReadTokens": 13009008,
-          "cost": 2.8670301000000005,
-          "inputTokens": 523758,
+          "cacheReadTokens": 15935230,
+          "cost": 3.6181897500000004,
+          "inputTokens": 621970,
           "modelName": "gemini-4-hydrogen",
-          "outputTokens": 106749
+          "outputTokens": 151277
         },
         {
           "cacheCreation1hTokens": 0,
@@ -159,18 +159,18 @@
         "claude-sonnet-5-5",
         "gemini-4-hydrogen"
       ],
-      "outputTokens": 52412626,
+      "outputTokens": 52712690,
       "period": "2026-12",
-      "totalCost": 3178.5699114500057,
-      "totalTokens": 9338247372
+      "totalCost": 3190.9868146000053,
+      "totalTokens": 9401060818
     }
   ],
   "totals": {
-    "cacheCreationTokens": 258949711,
-    "cacheReadTokens": 9449065745,
-    "inputTokens": 679103,
-    "outputTokens": 53732199,
-    "totalCost": 3318.9712244500056,
-    "totalTokens": 9762467438
+    "cacheCreationTokens": 260219837,
+    "cacheReadTokens": 9510203157,
+    "inputTokens": 778225,
+    "outputTokens": 54032263,
+    "totalCost": 3331.388127600005,
+    "totalTokens": 9825280884
   }
 }
