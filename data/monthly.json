@@ -68,9 +68,9 @@
     },
     {
       "agent": "all",
-      "cacheCreationTokens": 8682001,
-      "cacheReadTokens": 412574680,
-      "inputTokens": 4498,
+      "cacheCreationTokens": 5310377,
+      "cacheReadTokens": 175188612,
+      "inputTokens": 2260,
       "metadata": {
         "agents": [
           "claude"
@@ -78,38 +78,38 @@
       },
       "modelBreakdowns": [
         {
-          "cacheCreation1hTokens": 4565661,
-          "cacheCreationTokens": 5100625,
-          "cacheReadTokens": 237695474,
-          "cost": 99.73182279999996,
-          "inputTokens": 2140,
-          "modelName": "claude-opus-5-5",
-          "outputTokens": 649203
+          "cacheCreation1hTokens": 3000301,
+          "cacheCreationTokens": 3000301,
+          "cacheReadTokens": 164746667,
+          "cost": 34.2070727,
+          "inputTokens": 2006,
+          "modelName": "claude-sonnet-5-5",
+          "outputTokens": 572719
         },
         {
-          "cacheCreation1hTokens": 3112047,
-          "cacheCreationTokens": 3581376,
-          "cacheReadTokens": 174879206,
-          "cost": 37.771957099999995,
-          "inputTokens": 2358,
-          "modelName": "claude-sonnet-5-5",
-          "outputTokens": 665781
+          "cacheCreation1hTokens": 2310076,
+          "cacheCreationTokens": 2310076,
+          "cacheReadTokens": 10441945,
+          "cost": 21.517932999999996,
+          "inputTokens": 254,
+          "modelName": "claude-opus-5-5",
+          "outputTokens": 47396
         }
       ],
       "modelsUsed": [
         "claude-opus-5-5",
         "claude-sonnet-5-5"
       ],
-      "outputTokens": 1314984,
+      "outputTokens": 620115,
       "period": "2026-11",
-      "totalCost": 137.50377989999996,
-      "totalTokens": 422576163
+      "totalCost": 55.72500569999999,
+      "totalTokens": 181121364
     },
     {
       "agent": "all",
-      "cacheCreationTokens": 251432530,
-      "cacheReadTokens": 9189095095,
-      "inputTokens": 1310800,
+      "cacheCreationTokens": 251529806,
+      "cacheReadTokens": 9195480816,
+      "inputTokens": 1315438,
       "metadata": {
         "agents": [
           "antigravity",
@@ -127,21 +127,21 @@
           "outputTokens": 24973421
         },
         {
-          "cacheCreation1hTokens": 12150734,
-          "cacheCreationTokens": 123728223,
-          "cacheReadTokens": 4448190045,
-          "cost": 1049.2052930000004,
-          "inputTokens": 60150,
+          "cacheCreation1hTokens": 12248010,
+          "cacheCreationTokens": 123825499,
+          "cacheReadTokens": 4454072721,
+          "cost": 1050.2491426000004,
+          "inputTokens": 60194,
           "modelName": "claude-sonnet-5-5",
-          "outputTokens": 27671933
+          "outputTokens": 27678572
         },
         {
           "cacheCreationTokens": 0,
-          "cacheReadTokens": 23983154,
-          "cost": 5.524072050000002,
-          "inputTokens": 1180362,
+          "cacheReadTokens": 24486199,
+          "cost": 5.576168925000001,
+          "inputTokens": 1184956,
           "modelName": "gemini-4-hydrogen",
-          "outputTokens": 199625
+          "outputTokens": 200589
         },
         {
           "cacheCreation1hTokens": 0,
@@ -159,18 +159,18 @@
         "claude-sonnet-5-5",
         "gemini-4-hydrogen"
       ],
-      "outputTokens": 52845403,
+      "outputTokens": 52853006,
       "period": "2026-12",
-      "totalCost": 3203.0213733000055,
-      "totalTokens": 9494744842
+      "totalCost": 3204.1173197750054,
+      "totalTokens": 9501240113
     }
   ],
   "totals": {
-    "cacheCreationTokens": 260442293,
-    "cacheReadTokens": 9602959720,
-    "inputTokens": 1336905,
-    "outputTokens": 54164976,
-    "totalCost": 3343.4226863000054,
-    "totalTokens": 9918964908
+    "cacheCreationTokens": 257167945,
+    "cacheReadTokens": 9371959373,
+    "inputTokens": 1339305,
+    "outputTokens": 53477710,
+    "totalCost": 3262.739858575005,
+    "totalTokens": 9684005380
   }
 }
