@@ -107,9 +107,9 @@
     },
     {
       "agent": "all",
-      "cacheCreationTokens": 262445449,
-      "cacheReadTokens": 9545899549,
-      "inputTokens": 1322914,
+      "cacheCreationTokens": 263261444,
+      "cacheReadTokens": 9563271501,
+      "inputTokens": 1323276,
       "metadata": {
         "agents": [
           "antigravity",
@@ -127,13 +127,13 @@
           "outputTokens": 25864457
         },
         {
-          "cacheCreation1hTokens": 13279877,
-          "cacheCreationTokens": 131496069,
-          "cacheReadTokens": 4658002064,
-          "cost": 1108.8046964000005,
-          "inputTokens": 64656,
+          "cacheCreation1hTokens": 13506135,
+          "cacheCreationTokens": 131724977,
+          "cacheReadTokens": 4672542387,
+          "cost": 1111.8636097000003,
+          "inputTokens": 64948,
           "modelName": "claude-sonnet-5-5",
-          "outputTokens": 29421519
+          "outputTokens": 29490783
         },
         {
           "cacheCreationTokens": 0,
@@ -142,6 +142,24 @@
           "inputTokens": 1184956,
           "modelName": "gemini-4-hydrogen",
           "outputTokens": 200589
+        },
+        {
+          "cacheCreation1hTokens": 197315,
+          "cacheCreationTokens": 197315,
+          "cacheReadTokens": 609482,
+          "cost": 1.9490323999999997,
+          "inputTokens": 14,
+          "modelName": "claude-opus-5-6",
+          "outputTokens": 12428
+        },
+        {
+          "cacheCreation1hTokens": 0,
+          "cacheCreationTokens": 389772,
+          "cacheReadTokens": 2222147,
+          "cost": 1.7274067000000004,
+          "inputTokens": 56,
+          "modelName": "claude-sonnet-5-6",
+          "outputTokens": 53065
         },
         {
           "cacheCreation1hTokens": 0,
@@ -156,21 +174,23 @@
       "modelsUsed": [
         "claude-haiku-4-5-20251001",
         "claude-opus-5-5",
+        "claude-opus-5-6",
         "claude-sonnet-5-5",
+        "claude-sonnet-5-6",
         "gemini-4-hydrogen"
       ],
-      "outputTokens": 55486989,
+      "outputTokens": 55621746,
       "period": "2026-12",
-      "totalCost": 3332.4179625750053,
-      "totalTokens": 9865215948
+      "totalCost": 3339.1533149750053,
+      "totalTokens": 9883539014
     }
   ],
   "totals": {
-    "cacheCreationTokens": 268083588,
-    "cacheReadTokens": 9722378106,
-    "inputTokens": 1346781,
-    "outputTokens": 56111693,
-    "totalCost": 3391.040501375005,
-    "totalTokens": 10047981215
+    "cacheCreationTokens": 268899583,
+    "cacheReadTokens": 9739750058,
+    "inputTokens": 1347143,
+    "outputTokens": 56246450,
+    "totalCost": 3397.775853775005,
+    "totalTokens": 10066304281
   }
 }
