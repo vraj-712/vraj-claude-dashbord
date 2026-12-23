@@ -940,6 +940,33 @@
     },
     {
       "agent": "claude",
+      "cacheCreationTokens": 181021,
+      "cacheReadTokens": 2196452,
+      "inputTokens": 80,
+      "metadata": {
+        "lastActivity": "2026-12-23T05:19:29.824Z"
+      },
+      "modelBreakdowns": [
+        {
+          "cacheCreation1hTokens": 181021,
+          "cacheCreationTokens": 181021,
+          "cacheReadTokens": 2196452,
+          "cost": 1.0659892,
+          "inputTokens": 80,
+          "modelName": "claude-sonnet-5-6",
+          "outputTokens": 12210
+        }
+      ],
+      "modelsUsed": [
+        "claude-sonnet-5-6"
+      ],
+      "outputTokens": 12210,
+      "period": "c24c8ac9-0b43-4d95-846f-aecc673a5250",
+      "totalCost": 1.0659892,
+      "totalTokens": 2389763
+    },
+    {
+      "agent": "claude",
       "cacheCreationTokens": 72687,
       "cacheReadTokens": 1001233,
       "inputTokens": 32,
@@ -1045,33 +1072,6 @@
       "period": "9b80a5fc-145f-48af-85ef-2ae1b9d44f64",
       "totalCost": 0.7305926000000001,
       "totalTokens": 2611545
-    },
-    {
-      "agent": "claude",
-      "cacheCreationTokens": 87689,
-      "cacheReadTokens": 2073148,
-      "inputTokens": 76,
-      "metadata": {
-        "lastActivity": "2026-12-22T13:35:32.708Z"
-      },
-      "modelBreakdowns": [
-        {
-          "cacheCreation1hTokens": 87689,
-          "cacheCreationTokens": 87689,
-          "cacheReadTokens": 2073148,
-          "cost": 0.6779428,
-          "inputTokens": 76,
-          "modelName": "claude-sonnet-5-6",
-          "outputTokens": 11972
-        }
-      ],
-      "modelsUsed": [
-        "claude-sonnet-5-6"
-      ],
-      "outputTokens": 11972,
-      "period": "c24c8ac9-0b43-4d95-846f-aecc673a5250",
-      "totalCost": 0.6779428,
-      "totalTokens": 2172885
     },
     {
       "agent": "claude",
@@ -1893,11 +1893,11 @@
     }
   ],
   "totals": {
-    "cacheCreationTokens": 272493164,
-    "cacheReadTokens": 9778371312,
-    "inputTokens": 1348007,
-    "outputTokens": 56709049,
-    "totalCost": 3433.8655644749965,
-    "totalTokens": 10108982579
+    "cacheCreationTokens": 272586496,
+    "cacheReadTokens": 9778494616,
+    "inputTokens": 1348011,
+    "outputTokens": 56709287,
+    "totalCost": 3434.253610874997,
+    "totalTokens": 10109199457
   }
 }

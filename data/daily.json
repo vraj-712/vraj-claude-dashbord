@@ -1319,14 +1319,43 @@
       "period": "2026-12-22",
       "totalCost": 53.2634274,
       "totalTokens": 102511508
+    },
+    {
+      "agent": "all",
+      "cacheCreationTokens": 93332,
+      "cacheReadTokens": 123304,
+      "inputTokens": 4,
+      "metadata": {
+        "agents": [
+          "claude"
+        ]
+      },
+      "modelBreakdowns": [
+        {
+          "cacheCreation1hTokens": 93332,
+          "cacheCreationTokens": 93332,
+          "cacheReadTokens": 123304,
+          "cost": 0.3880464,
+          "inputTokens": 4,
+          "modelName": "claude-sonnet-5-6",
+          "outputTokens": 238
+        }
+      ],
+      "modelsUsed": [
+        "claude-sonnet-5-6"
+      ],
+      "outputTokens": 238,
+      "period": "2026-12-23",
+      "totalCost": 0.3880464,
+      "totalTokens": 216878
     }
   ],
   "totals": {
-    "cacheCreationTokens": 272493164,
-    "cacheReadTokens": 9778371312,
-    "inputTokens": 1348007,
-    "outputTokens": 56709049,
-    "totalCost": 3433.8655644750056,
-    "totalTokens": 10108982579
+    "cacheCreationTokens": 272586496,
+    "cacheReadTokens": 9778494616,
+    "inputTokens": 1348011,
+    "outputTokens": 56709287,
+    "totalCost": 3434.253610875005,
+    "totalTokens": 10109199457
   }
 }
