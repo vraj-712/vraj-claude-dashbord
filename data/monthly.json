@@ -107,9 +107,9 @@
     },
     {
       "agent": "all",
-      "cacheCreationTokens": 273851268,
-      "cacheReadTokens": 9711577275,
-      "inputTokens": 1326524,
+      "cacheCreationTokens": 275114500,
+      "cacheReadTokens": 9723500622,
+      "inputTokens": 1326830,
       "metadata": {
         "agents": [
           "antigravity",
@@ -118,13 +118,13 @@
       },
       "modelBreakdowns": [
         {
-          "cacheCreation1hTokens": 25142933,
-          "cacheCreationTokens": 133403005,
-          "cacheReadTokens": 4936039932,
-          "cost": 2258.9624544000035,
-          "inputTokens": 74786,
+          "cacheCreation1hTokens": 25294317,
+          "cacheCreationTokens": 133554389,
+          "cacheReadTokens": 4940265548,
+          "cost": 2261.6030816000034,
+          "inputTokens": 74904,
           "modelName": "claude-opus-5-5",
-          "outputTokens": 26450575
+          "outputTokens": 26479773
         },
         {
           "cacheCreation1hTokens": 13510113,
@@ -136,6 +136,15 @@
           "outputTokens": 29491805
         },
         {
+          "cacheCreation1hTokens": 705271,
+          "cacheCreationTokens": 7244979,
+          "cacheReadTokens": 60128636,
+          "cost": 33.894545599999994,
+          "inputTokens": 1454,
+          "modelName": "claude-sonnet-5-6",
+          "outputTokens": 870842
+        },
+        {
           "cacheCreation1hTokens": 2503051,
           "cacheCreationTokens": 2565848,
           "cacheReadTokens": 25858845,
@@ -143,15 +152,6 @@
           "inputTokens": 538,
           "modelName": "claude-opus-5-6",
           "outputTokens": 289324
-        },
-        {
-          "cacheCreation1hTokens": 602253,
-          "cacheCreationTokens": 6133131,
-          "cacheReadTokens": 52430905,
-          "cost": 29.192099499999987,
-          "inputTokens": 1266,
-          "modelName": "claude-sonnet-5-6",
-          "outputTokens": 771027
         },
         {
           "cacheCreationTokens": 0,
@@ -179,18 +179,18 @@
         "claude-sonnet-5-6",
         "gemini-4-hydrogen"
       ],
-      "outputTokens": 57203744,
+      "outputTokens": 57332757,
       "period": "2026-12",
-      "totalCost": 3436.9687304750055,
-      "totalTokens": 10044019858
+      "totalCost": 3444.3118037750055,
+      "totalTokens": 10057335756
     }
   ],
   "totals": {
-    "cacheCreationTokens": 279489407,
-    "cacheReadTokens": 9888055832,
-    "inputTokens": 1350391,
-    "outputTokens": 57828448,
-    "totalCost": 3495.5912692750053,
-    "totalTokens": 10226785125
+    "cacheCreationTokens": 280752639,
+    "cacheReadTokens": 9899979179,
+    "inputTokens": 1350697,
+    "outputTokens": 57957461,
+    "totalCost": 3502.9343425750053,
+    "totalTokens": 10240101023
   }
 }
