@@ -39,9 +39,9 @@
     },
     {
       "agent": "all",
-      "cacheCreationTokens": 327762,
-      "cacheReadTokens": 1231588,
-      "inputTokens": 72,
+      "cacheCreationTokens": 288201,
+      "cacheReadTokens": 848726,
+      "inputTokens": 52,
       "metadata": {
         "agents": [
           "claude"
@@ -50,27 +50,27 @@
       "modelBreakdowns": [
         {
           "cacheCreation1hTokens": 260261,
-          "cacheCreationTokens": 327762,
-          "cacheReadTokens": 1231588,
-          "cost": 2.7460386,
-          "inputTokens": 72,
+          "cacheCreationTokens": 288201,
+          "cacheReadTokens": 848726,
+          "cost": 2.4492011999999996,
+          "inputTokens": 52,
           "modelName": "claude-opus-5-5",
-          "outputTokens": 3992
+          "outputTokens": 2873
         }
       ],
       "modelsUsed": [
         "claude-opus-5-5"
       ],
-      "outputTokens": 3992,
+      "outputTokens": 2873,
       "period": "2026-10",
-      "totalCost": 2.7460386,
-      "totalTokens": 1563414
+      "totalCost": 2.4492011999999996,
+      "totalTokens": 1139852
     },
     {
       "agent": "all",
-      "cacheCreationTokens": 5310377,
-      "cacheReadTokens": 175188612,
-      "inputTokens": 2260,
+      "cacheCreationTokens": 5258216,
+      "cacheReadTokens": 174986178,
+      "inputTokens": 2252,
       "metadata": {
         "agents": [
           "claude"
@@ -87,29 +87,29 @@
           "outputTokens": 572719
         },
         {
-          "cacheCreation1hTokens": 2310076,
-          "cacheCreationTokens": 2310076,
-          "cacheReadTokens": 10441945,
-          "cost": 21.517932999999996,
-          "inputTokens": 254,
+          "cacheCreation1hTokens": 2257915,
+          "cacheCreationTokens": 2257915,
+          "cacheReadTokens": 10239511,
+          "cost": 21.026806199999996,
+          "inputTokens": 246,
           "modelName": "claude-opus-5-5",
-          "outputTokens": 47396
+          "outputTokens": 45730
         }
       ],
       "modelsUsed": [
         "claude-opus-5-5",
         "claude-sonnet-5-5"
       ],
-      "outputTokens": 620115,
+      "outputTokens": 618449,
       "period": "2026-11",
-      "totalCost": 55.72500569999999,
-      "totalTokens": 181121364
+      "totalCost": 55.233878899999986,
+      "totalTokens": 180865095
     },
     {
       "agent": "all",
-      "cacheCreationTokens": 275114500,
-      "cacheReadTokens": 9723500622,
-      "inputTokens": 1326830,
+      "cacheCreationTokens": 275127242,
+      "cacheReadTokens": 9724411390,
+      "inputTokens": 1326846,
       "metadata": {
         "agents": [
           "antigravity",
@@ -118,13 +118,13 @@
       },
       "modelBreakdowns": [
         {
-          "cacheCreation1hTokens": 25294317,
-          "cacheCreationTokens": 133554389,
-          "cacheReadTokens": 4940265548,
-          "cost": 2261.6030816000034,
-          "inputTokens": 74904,
+          "cacheCreation1hTokens": 25307059,
+          "cacheCreationTokens": 133567131,
+          "cacheReadTokens": 4941176316,
+          "cost": 2262.0253552000036,
+          "inputTokens": 74920,
           "modelName": "claude-opus-5-5",
-          "outputTokens": 26479773
+          "outputTokens": 26486679
         },
         {
           "cacheCreation1hTokens": 13510113,
@@ -179,18 +179,18 @@
         "claude-sonnet-5-6",
         "gemini-4-hydrogen"
       ],
-      "outputTokens": 57332757,
+      "outputTokens": 57339663,
       "period": "2026-12",
-      "totalCost": 3444.3118037750055,
-      "totalTokens": 10057335756
+      "totalCost": 3444.734077375005,
+      "totalTokens": 10058266188
     }
   ],
   "totals": {
-    "cacheCreationTokens": 280752639,
-    "cacheReadTokens": 9899979179,
-    "inputTokens": 1350697,
-    "outputTokens": 57957461,
-    "totalCost": 3502.9343425750053,
-    "totalTokens": 10240101023
+    "cacheCreationTokens": 280673659,
+    "cacheReadTokens": 9900304651,
+    "inputTokens": 1350685,
+    "outputTokens": 57961582,
+    "totalCost": 3502.568651975005,
+    "totalTokens": 10240351624
   }
 }
