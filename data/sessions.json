@@ -251,6 +251,43 @@
     },
     {
       "agent": "claude",
+      "cacheCreationTokens": 25173458,
+      "cacheReadTokens": 173628981,
+      "inputTokens": 3922,
+      "metadata": {
+        "lastActivity": "2026-12-29T09:19:05.589Z"
+      },
+      "modelBreakdowns": [
+        {
+          "cacheCreation1hTokens": 660541,
+          "cacheCreationTokens": 16706541,
+          "cacheReadTokens": 133905743,
+          "cost": 76.05605230000002,
+          "inputTokens": 2972,
+          "modelName": "claude-sonnet-5-6",
+          "outputTokens": 1990237
+        },
+        {
+          "cacheCreation1hTokens": 1904758,
+          "cacheCreationTokens": 8466917,
+          "cacheReadTokens": 39723238,
+          "cost": 72.13408659999995,
+          "inputTokens": 950,
+          "modelName": "claude-opus-5-6",
+          "outputTokens": 806839
+        }
+      ],
+      "modelsUsed": [
+        "claude-sonnet-5-6",
+        "claude-opus-5-6"
+      ],
+      "outputTokens": 2797076,
+      "period": "41fb1f27-f89b-43b8-9b1b-f5c3a432afe1",
+      "totalCost": 148.19013890000005,
+      "totalTokens": 201603437
+    },
+    {
+      "agent": "claude",
       "cacheCreationTokens": 16472035,
       "cacheReadTokens": 249275361,
       "inputTokens": 5410,
@@ -285,43 +322,6 @@
       "period": "038a6f45-3ddc-4b69-b4b3-b3beeae19281",
       "totalCost": 140.24442980000043,
       "totalTokens": 268393268
-    },
-    {
-      "agent": "claude",
-      "cacheCreationTokens": 23012006,
-      "cacheReadTokens": 159466566,
-      "inputTokens": 3600,
-      "metadata": {
-        "lastActivity": "2026-12-29T07:59:46.274Z"
-      },
-      "modelBreakdowns": [
-        {
-          "cacheCreation1hTokens": 1904758,
-          "cacheCreationTokens": 8466917,
-          "cacheReadTokens": 39723238,
-          "cost": 72.13408659999995,
-          "inputTokens": 950,
-          "modelName": "claude-opus-5-6",
-          "outputTokens": 806839
-        },
-        {
-          "cacheCreation1hTokens": 524141,
-          "cacheCreationTokens": 14545089,
-          "cacheReadTokens": 119743328,
-          "cost": 66.68983680000015,
-          "inputTokens": 2650,
-          "modelName": "claude-sonnet-5-6",
-          "outputTokens": 1756127
-        }
-      ],
-      "modelsUsed": [
-        "claude-sonnet-5-6",
-        "claude-opus-5-6"
-      ],
-      "outputTokens": 2562966,
-      "period": "41fb1f27-f89b-43b8-9b1b-f5c3a432afe1",
-      "totalCost": 138.82392340000018,
-      "totalTokens": 185045138
     },
     {
       "agent": "claude",
@@ -1869,11 +1869,11 @@
     }
   ],
   "totals": {
-    "cacheCreationTokens": 317682740,
-    "cacheReadTokens": 10115193525,
-    "inputTokens": 1357183,
-    "outputTokens": 62383330,
-    "totalCost": 3727.3794593749976,
-    "totalTokens": 10496677825
+    "cacheCreationTokens": 319844192,
+    "cacheReadTokens": 10129355940,
+    "inputTokens": 1357505,
+    "outputTokens": 62617440,
+    "totalCost": 3736.745674874997,
+    "totalTokens": 10513236124
   }
 }
